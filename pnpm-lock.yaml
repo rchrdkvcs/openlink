@@ -1059,8 +1059,8 @@ packages:
   es-module-lexer@2.3.2:
     resolution: {integrity: sha512-poHGpORABojJJucnV9KbOavETW8lBVnphkW77ER5/BQ5Fz7oXSoCNek7IH3vR5nRjdsEz926ibFYX8KtLQmdyw==}
 
-  es-toolkit@1.52.0:
-    resolution: {integrity: sha512-XTNEJQh1tY1ZJVcf6ayP/2n4ZPyaHlW2FWs7xvw5ddPuhUVjLD3olQVQS7kf58JbAB48iL0uL/jerTrjtV3lDA==}
+  es-toolkit@1.54.0:
+    resolution: {integrity: sha512-FJGi3boRWj37yPXkjLxSJnz0NZoDrBZbmWFz1EBu4bi57oeiOubUrucPwm4TEF4z5G4RIfD28utqMrXa/evTNQ==}
 
   escalade@3.2.0:
     resolution: {integrity: sha512-WUj2qlxaQtO4g6Pq5c29GTcWGDyd8itL8zTlipgECz3JesAiiOKotd8JU6otB3PACgG6xkJUyVhboMS+bje/jA==}
@@ -1547,13 +1547,13 @@ snapshots:
   '@inertiajs/core@3.11.0':
     dependencies:
       '@jridgewell/trace-mapping': 0.3.31
-      es-toolkit: 1.52.0
+      es-toolkit: 1.54.0
       laravel-precognition: 2.1.1
 
   '@inertiajs/vue3@3.11.0(vue@3.5.45(typescript@6.0.3))':
     dependencies:
       '@inertiajs/core': 3.11.0
-      es-toolkit: 1.52.0
+      es-toolkit: 1.54.0
       laravel-precognition: 2.1.1
       vue: 3.5.45(typescript@6.0.3)
     transitivePeerDependencies:
@@ -2144,7 +2144,7 @@ snapshots:
 
   es-module-lexer@2.3.2: {}
 
-  es-toolkit@1.52.0: {}
+  es-toolkit@1.54.0: {}
 
   escalade@3.2.0: {}
 
@@ -2175,7 +2175,7 @@ snapshots:
 
   laravel-precognition@2.1.1:
     dependencies:
-      es-toolkit: 1.52.0
+      es-toolkit: 1.54.0
 
   laravel-vite-plugin@3.2.1(vite@8.3.8(jiti@2.7.0)):
     dependencies:

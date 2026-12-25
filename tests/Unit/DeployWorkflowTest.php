@@ -6,7 +6,7 @@ use PHPUnit\Framework\TestCase;
 
 class DeployWorkflowTest extends TestCase
 {
-    private const AZURE_WORKFLOW = 'openlink-AutoDeployTrigger-12fff351-7134-403b-be1e-d0f268810fe9.yml';
+    private const AZURE_WORKFLOW = 'deploy-azure.yml';
 
     public function test_published_releases_trigger_image_publication(): void
     {

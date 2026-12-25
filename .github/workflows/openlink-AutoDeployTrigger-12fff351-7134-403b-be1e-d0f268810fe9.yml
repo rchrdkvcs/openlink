@@ -1,29 +1,44 @@
-name: Trigger auto deployment for openlink
+name: Deploy release to Azure
 
-# When this action will be executed
 on:
-  # Automatically trigger it when detected changes in repo
-  push:
-    branches: 
-      [ main ]
-    paths:
-    - '**'
-    - '.github/workflows/openlink-AutoDeployTrigger-12fff351-7134-403b-be1e-d0f268810fe9.yml'
+  workflow_run:
+    workflows:
+      - Publish release image
+    types:
+      - completed
+  workflow_dispatch:
 
-  # Allow manual trigger 
-  workflow_dispatch:      
+permissions:
+  contents: read
 
 jobs:
-  build-and-deploy:
+  select-release:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
-    permissions: 
-      id-token: write #This is required for requesting the OIDC JWT Token
-      contents: read #Required when GH token is used to authenticate with private repo
-
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
     steps:
-      - name: Checkout to the branch
-        uses: actions/checkout@v2
+      - name: Select stable release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISHED_TAG: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          latest_tag="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '.tag_name')"
+          if [ -z "$PUBLISHED_TAG" ] || [ "$PUBLISHED_TAG" = "$latest_tag" ]; then
+            echo "tag=$latest_tag" >> "$GITHUB_OUTPUT"
+          fi
 
+  deploy:
+    needs: select-release
+    if: needs.select-release.outputs.tag != ''
+    runs-on: ubuntu-latest
+    concurrency:
+      group: azure-deployment
+      cancel-in-progress: true
+    permissions:
+      id-token: write
+    steps:
       - name: Azure Login
         uses: azure/login@v2
         with:
@@ -31,19 +46,12 @@ jobs:
           tenant-id: ${{ secrets.OPENLINK_AZURE_TENANT_ID }}
           subscription-id: ${{ secrets.OPENLINK_AZURE_SUBSCRIPTION_ID }}
 
-      - name: Build and push container image to registry
+      - name: Deploy published image
         uses: azure/container-apps-deploy-action@v2
         with:
-          appSourcePath: ${{ github.workspace }}
-          _dockerfilePathKey_: _dockerfilePath_
-          _targetLabelKey_: _targetLabel_
           registryUrl: ghcr.io
           registryUsername: ${{ secrets.OPENLINK_REGISTRY_USERNAME }}
           registryPassword: ${{ secrets.OPENLINK_REGISTRY_PASSWORD }}
           containerAppName: openlink
           resourceGroup: openlink
-          imageToBuild: ghcr.io/openlink:${{ github.sha }}
-          _buildArgumentsKey_: |
-            _buildArgumentsValues_
-
-
+          imageToDeploy: ghcr.io/${{ github.repository }}:${{ needs.select-release.outputs.tag }}

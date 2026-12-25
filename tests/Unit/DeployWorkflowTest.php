@@ -6,6 +6,8 @@ use PHPUnit\Framework\TestCase;
 
 class DeployWorkflowTest extends TestCase
 {
+    private const AZURE_WORKFLOW = 'openlink-AutoDeployTrigger-12fff351-7134-403b-be1e-d0f268810fe9.yml';
+
     public function test_published_releases_trigger_image_publication(): void
     {
         $workflow = file_get_contents(
@@ -72,9 +74,39 @@ class DeployWorkflowTest extends TestCase
         $this->assertStringContainsString('TAG: ${{ github.event.release.tag_name }}', $workflow);
     }
 
-    private function runWorkflowStep(string $name, array $environment): array
+    public function test_azure_deploys_the_image_published_by_a_release(): void
     {
-        $workflow = file_get_contents(dirname(__DIR__, 2).'/.github/workflows/deploy.yml');
+        $workflow = file_get_contents(dirname(__DIR__, 2).'/.github/workflows/'.self::AZURE_WORKFLOW);
+
+        $this->assertStringContainsString("workflow_run:\n    workflows:\n      - Publish release image", $workflow);
+        $this->assertStringContainsString('imageToDeploy: ghcr.io/${{ github.repository }}:', $workflow);
+        $this->assertStringNotContainsString('push:', $workflow);
+        $this->assertStringNotContainsString('imageToBuild:', $workflow);
+    }
+
+    public function test_azure_only_deploys_the_latest_stable_release(): void
+    {
+        $cases = [
+            'latest stable release' => ['v1.6.0', ['tag' => 'v1.6.0']],
+            'manual run' => ['', ['tag' => 'v1.6.0']],
+            'prerelease' => ['v1.7.0-beta.1', []],
+            'older release' => ['v1.5.4', []],
+        ];
+
+        foreach ($cases as $case => [$publishedTag, $expectedOutputs]) {
+            [$outputs] = $this->runWorkflowStep('Select stable release', [
+                'PUBLISHED_TAG' => $publishedTag,
+                'LATEST_RELEASE_ID' => 'v1.6.0',
+                'GITHUB_REPOSITORY' => 'example/openlink',
+            ], self::AZURE_WORKFLOW);
+
+            $this->assertSame($expectedOutputs, $outputs, $case);
+        }
+    }
+
+    private function runWorkflowStep(string $name, array $environment, string $file = 'deploy.yml'): array
+    {
+        $workflow = file_get_contents(dirname(__DIR__, 2).'/.github/workflows/'.$file);
         $matched = preg_match(
             '/      - name: '.preg_quote($name, '/').'\n.*?        run: \|\n((?:          [^\n]*\n|\n)+)/s',
             $workflow,

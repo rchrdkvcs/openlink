@@ -25,7 +25,7 @@ FROM --platform=$BUILDPLATFORM node:24-alpine AS assets
 
 WORKDIR /app
 
-RUN corepack enable && corepack prepare pnpm@12.14.0 --activate
+RUN corepack enable && corepack prepare pnpm@12.30.1 --activate
 
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile --ignore-scripts

@@ -50,7 +50,7 @@ updates, see the [Docker guide](docker/README.md).
 Openlink uses Laravel, Inertia, Vue 3, and TypeScript, with PostgreSQL and Redis.
 The production image runs Octane with FrankenPHP.
 
-Requirements: PHP 8.5.12+, Composer 2, Node.js 24, pnpm 12.14.0, and Docker
+Requirements: PHP 8.5.12+, Composer 2, Node.js 24, pnpm 12.30.1, and Docker
 Compose v2.
 
 ```bash

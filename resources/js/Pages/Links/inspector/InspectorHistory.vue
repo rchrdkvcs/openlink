@@ -186,8 +186,7 @@ async function restore(number: number) {
                 <p>
                   <span class="text-faint">{{
                     revision.action === 'created' || revision.action === 'baseline' ? 'Value: ' : 'After: '
-                  }}</span
-                  >{{ change.after }}
+                  }}</span>{{ change.after }}
                 </p>
               </dd>
             </div>

@@ -1,0 +1,57 @@
+name: Deploy release to Azure
+
+on:
+  workflow_run:
+    workflows:
+      - Publish release image
+    types:
+      - completed
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  select-release:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.release.outputs.tag }}
+    steps:
+      - name: Select stable release
+        id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISHED_TAG: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          latest_tag="$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq '.tag_name')"
+          if [ -z "$PUBLISHED_TAG" ] || [ "$PUBLISHED_TAG" = "$latest_tag" ]; then
+            echo "tag=$latest_tag" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    needs: select-release
+    if: needs.select-release.outputs.tag != ''
+    runs-on: ubuntu-latest
+    concurrency:
+      group: azure-deployment
+      cancel-in-progress: true
+    permissions:
+      id-token: write
+    steps:
+      - name: Azure Login
+        uses: azure/login@v3.1.1
+        with:
+          client-id: ${{ secrets.OPENLINK_AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.OPENLINK_AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.OPENLINK_AZURE_SUBSCRIPTION_ID }}
+
+      - name: Deploy published image
+        uses: azure/container-apps-deploy-action@v2
+        with:
+          registryUrl: ghcr.io
+          registryUsername: ${{ secrets.OPENLINK_REGISTRY_USERNAME }}
+          registryPassword: ${{ secrets.OPENLINK_REGISTRY_PASSWORD }}
+          containerAppName: openlink
+          resourceGroup: openlink
+          imageToDeploy: ghcr.io/${{ github.repository }}:${{ needs.select-release.outputs.tag }}

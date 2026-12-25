@@ -18,7 +18,7 @@ Thank you for helping improve Openlink.
 Requirements:
 
 - PHP 8.5.12+ and Composer 2
-- Node.js 24 and pnpm 12.14.0
+- Node.js 24 and pnpm 12.30.1
 - Docker Compose v2
 - PHP extensions required by Composer, including `pdo_pgsql`
 

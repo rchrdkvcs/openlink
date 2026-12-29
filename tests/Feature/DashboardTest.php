@@ -32,10 +32,10 @@ class DashboardTest extends TestCase
 
         foreach ([
             'dashboard' => 'Dashboard',
-            'links.index' => 'Links/Index',
-            'domains.index' => 'Domains/Index',
-            'members.index' => 'Members/Index',
-            'settings.index' => 'Settings/Index',
+            'links.index' => 'links/Index',
+            'domains.index' => 'settings/domains/Index',
+            'members.index' => 'settings/members/Index',
+            'settings.index' => 'settings/Index',
         ] as $route => $component) {
             $this->actingAs($user)
                 ->withHeader('Host', 'localhost')

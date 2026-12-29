@@ -38,7 +38,7 @@ class ProfileController extends Controller
                 'created_at' => $account->created_at,
             ]);
 
-        return Inertia::render('Profile/Edit', [
+        return Inertia::render('settings/profile/Edit', [
             'mustVerifyEmail' => $request->user() instanceof MustVerifyEmail,
             'status' => session('status'),
             'profileAvatar' => [

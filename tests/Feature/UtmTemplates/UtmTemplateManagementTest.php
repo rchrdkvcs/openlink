@@ -178,7 +178,7 @@ class UtmTemplateManagementTest extends TestCase
             ->get(route('utm-templates.index'))
             ->assertOk()
             ->assertInertia(fn ($page) => $page
-                ->component('UtmTemplates/Index')
+                ->component('utm-templates/Index')
                 ->has('templates', 2)
                 ->where('templates.0.name', 'Email')
                 ->where('templates.1.utm_source', 'social'));

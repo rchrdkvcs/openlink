@@ -27,12 +27,12 @@ class RegisteredUserController extends Controller
 
         $inviteAllowsRegistration = $registration->acceptsInvite($inviteLink);
         if (! $registration->allowsNewUser($inviteLink)) {
-            return Inertia::render('Auth/RegistrationUnavailable', [
+            return Inertia::render('auth/RegistrationUnavailable', [
                 'mode' => $settings->get('registration_mode'),
             ]);
         }
 
-        return Inertia::render('Auth/Register', [
+        return Inertia::render('auth/Register', [
             'invite' => $inviteAllowsRegistration ? [
                 'token' => $inviteLink->token,
                 'workspace' => $inviteLink->workspace->name,

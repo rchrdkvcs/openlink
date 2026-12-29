@@ -28,7 +28,7 @@ class PublicLinkPageController extends Controller
             return $responder->toResponse($request, $resolution->resolve($request, $entry));
         }
 
-        return Inertia::render('Public/LinkPage', ['page' => $payload->visitor($linkPage)])
+        return Inertia::render('public/LinkPage', ['page' => $payload->visitor($linkPage)])
             ->toResponse($request)
             ->header('X-Robots-Tag', 'noarchive');
     }

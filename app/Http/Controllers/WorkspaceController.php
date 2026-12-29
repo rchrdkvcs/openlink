@@ -69,7 +69,7 @@ class WorkspaceController extends Controller
             return redirect()->route('profile.edit');
         }
 
-        return Inertia::render('Settings/Workspace', [
+        return Inertia::render('settings/Workspace', [
             'domains' => $domains->forWorkspace($workspace)
                 ->filter(fn (array $domain) => $domain['is_default'] || $domain['status'] === 'active')
                 ->values(),

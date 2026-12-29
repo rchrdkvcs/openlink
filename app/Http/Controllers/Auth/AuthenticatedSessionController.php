@@ -22,7 +22,7 @@ class AuthenticatedSessionController extends Controller
 {
     public function create(OAuthProviderRegistry $providers, AccountRegistration $registration): Response
     {
-        return Inertia::render('Auth/Login', [
+        return Inertia::render('auth/Login', [
             'canResetPassword' => Route::has('password.request'),
             'canRegister' => $registration->allowsNewUser(),
             'oauthProviders' => $providers->availableProviders(),
@@ -54,7 +54,7 @@ class AuthenticatedSessionController extends Controller
             return redirect()->route('login');
         }
 
-        return Inertia::render('Auth/TwoFactorChallenge');
+        return Inertia::render('auth/TwoFactorChallenge');
     }
 
     public function storeTwoFactor(Request $request): RedirectResponse

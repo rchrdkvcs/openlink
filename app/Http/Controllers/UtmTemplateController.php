@@ -21,7 +21,7 @@ class UtmTemplateController extends Controller
         $workspace = $current->require();
         Gate::authorize('manage', $workspace);
 
-        return Inertia::render('UtmTemplates/Index', [
+        return Inertia::render('utm-templates/Index', [
             'templates' => $workspace->utmTemplates()->orderBy('name')->get(),
         ]);
     }

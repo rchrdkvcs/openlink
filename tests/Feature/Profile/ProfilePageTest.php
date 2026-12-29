@@ -36,7 +36,7 @@ class ProfilePageTest extends TestCase
             ->get(route('profile.edit'))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
-                ->component('Profile/Edit')
+                ->component('settings/profile/Edit')
                 ->where('currentWorkspace.id', $current->id)
                 ->has('workspaces', 2)
                 ->where('workspaces.0.id', $current->id)
@@ -54,7 +54,7 @@ class ProfilePageTest extends TestCase
             ->get(route('profile.edit'))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
-                ->component('Profile/Edit')
+                ->component('settings/profile/Edit')
                 ->where('profileAvatar.url', 'https://cdn.example.test/ada.png')
                 ->where('connectedIdentities.0.is_valid', true)
                 ->where('connectedIdentities.0.is_avatar_source', true)

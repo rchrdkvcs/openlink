@@ -163,7 +163,7 @@ class UnarchiveShortLinkTest extends TestCase
             if ($resolves) {
                 $response->assertRedirect($link->destination_url);
             } elseif ($slug === 'scheduled') {
-                $response->assertOk()->assertInertia(fn (Assert $page) => $page->component('Public/Scheduled'));
+                $response->assertOk()->assertInertia(fn (Assert $page) => $page->component('public/Scheduled'));
             } else {
                 $response->assertStatus(404);
             }

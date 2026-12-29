@@ -19,7 +19,7 @@ class AppAssociationController extends Controller
     {
         Gate::authorize('manage', $domain);
 
-        return Inertia::render('Domains/Apps', $payload->forDomain($domain));
+        return Inertia::render('settings/domains/Apps', $payload->forDomain($domain));
     }
 
     public function store(StoreAppAssociationRequest $request, Domain $domain, ManageAppAssociations $associations): RedirectResponse

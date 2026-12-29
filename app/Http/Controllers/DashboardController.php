@@ -46,7 +46,7 @@ class DashboardController extends Controller
         $page = $links->paginate($workspace, $filters);
         $inspected = $links->inspected($workspace, $request->integer('link') ?: null, $filters);
 
-        return Inertia::render('Links/Index', [
+        return Inertia::render('links/Index', [
             'domains' => $domains->forWorkspace($workspace),
             'folders' => $workspace->folders()->orderBy('name')->get(),
             'tags' => $workspace->tags()->orderBy('name')->get(),
@@ -62,7 +62,7 @@ class DashboardController extends Controller
 
     public function domains(CurrentWorkspace $current, DomainPayload $domains): Response
     {
-        return Inertia::render('Domains/Index', [
+        return Inertia::render('settings/domains/Index', [
             'domains' => $domains->forWorkspace($current->require()),
         ]);
     }
@@ -71,7 +71,7 @@ class DashboardController extends Controller
     {
         $workspace = $current->require();
 
-        return Inertia::render('Members/Index', [
+        return Inertia::render('settings/members/Index', [
             'members' => MemberRows::for($workspace),
             'inviteLinks' => $request->user()->can('manage', $workspace) ? InviteLinkPayload::active($workspace) : [],
         ]);
@@ -82,7 +82,7 @@ class DashboardController extends Controller
         $current->require();
         $isAdmin = $request->user()->can('administer-instance');
 
-        return Inertia::render('Settings/Index', [
+        return Inertia::render('settings/Index', [
             'settings' => $isAdmin ? $settings->all() : [],
             'updateStatus' => $isAdmin ? $updates->get() : null,
             'managedDnsTarget' => $isAdmin && $target->isManagedByEdge() ? $target->value() : null,

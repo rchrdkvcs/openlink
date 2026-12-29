@@ -8,7 +8,7 @@
         <link rel="alternate icon" href="{{ asset('favicon.ico') }}">
 
         @fonts
-        @vite(['resources/js/app.ts', "resources/js/Pages/{$page['component']}.vue"])
+        @vite(['resources/js/app.ts', "resources/js/pages/{$page['component']}.vue"])
         <x-inertia::head>
             <title>{{ config('app.name', 'Openlink') }}</title>
         </x-inertia::head>

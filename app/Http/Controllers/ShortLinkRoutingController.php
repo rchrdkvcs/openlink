@@ -18,7 +18,7 @@ class ShortLinkRoutingController extends Controller
     {
         Gate::authorize('view', $shortLink);
 
-        return Inertia::render('Links/Routing', [
+        return Inertia::render('links/Routing', [
             'link' => $payload->handle($shortLink),
             'routingSchema' => $routing->editorPayload(),
         ]);

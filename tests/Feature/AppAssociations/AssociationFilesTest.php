@@ -161,7 +161,7 @@ class AssociationFilesTest extends TestCase
 
         $this->get('https://go.shop.test/secret')
             ->assertOk()
-            ->assertInertia(fn (AssertableInertia $page) => $page->component('Public/Password'));
+            ->assertInertia(fn (AssertableInertia $page) => $page->component('public/Password'));
         $this->get('https://go.shop.test/once')->assertRedirect('https://example.com/landing');
         $this->get('https://go.shop.test/once')->assertNotFound();
         $this->get('https://go.shop.test/old')->assertNotFound();

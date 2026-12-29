@@ -89,7 +89,7 @@ class EmailVerificationTest extends TestCase
 
         $this->get($intendedUrl)
             ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Profile/Edit')
+                ->component('settings/profile/Edit')
                 ->hasFlash('emailVerified', true));
 
         $this->get($intendedUrl)
@@ -109,7 +109,7 @@ class EmailVerificationTest extends TestCase
         $this->get('/dashboard')->assertRedirect(route('onboarding.show'));
         $this->get(route('onboarding.show'))
             ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Onboarding/Index')
+                ->component('onboarding/Index')
                 ->hasFlash('emailVerified', true));
     }
 

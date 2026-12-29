@@ -43,7 +43,7 @@ class QrCodeStudioTest extends TestCase
             ->get(route('qr-codes.show', $qrCode))
             ->assertOk()
             ->assertInertia(fn ($page) => $page
-                ->component('QrCodes/Show')
+                ->component('qr-codes/Show')
                 ->where('qr.token', $qrCode->token)
                 ->where('qr.public_url', 'https://go.example.test/qr/'.$qrCode->token)
                 ->where('qr.short_link.short_url', 'https://go.example.test/promo')

@@ -17,7 +17,7 @@ class DestinationHealthController extends Controller
 {
     public function index(CurrentWorkspace $current, DestinationHealthPayload $payload, InstanceSettings $settings): Response
     {
-        return Inertia::render('Links/Issues', [
+        return Inertia::render('links/Issues', [
             'issues' => $payload->issues($current->require()),
             'monitoringEnabled' => (bool) $settings->get('destination_monitoring'),
         ]);

@@ -7,7 +7,7 @@ import Input from '@/Components/ui/Input.vue';
 import { displayUrl } from '@/lib/links';
 import { shortLinks as linkPagesShortLinks } from '@/routes/link-pages';
 
-import { useShortLinkSearch } from '../QrCodes/useShortLinkSearch';
+import { useShortLinkRequest, useShortLinkSearch } from '../QrCodes/useShortLinkSearch';
 import type { LinkPageShortLinkOption } from './types';
 
 const props = defineProps<{
@@ -18,16 +18,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{ add: [link: LinkPageShortLinkOption] }>();
 
-async function fetchLinks(term: string): Promise<LinkPageShortLinkOption[] | null> {
-  const response = await fetch(linkPagesShortLinks.url({ query: { search: term } }), {
-    headers: { Accept: 'application/json' },
-  });
-  if (!response.ok) return null;
-
-  return ((await response.json()) as { data: LinkPageShortLinkOption[] }).data;
-}
-
-const { search, links } = useShortLinkSearch(props.initial, ref(''), fetchLinks);
+const { search, links } = useShortLinkSearch(props.initial, ref(''), useShortLinkRequest(linkPagesShortLinks()));
 const options = computed(() => links.value as LinkPageShortLinkOption[]);
 
 const available = computed(() => options.value.filter((link) => !props.selectedIds.includes(link.id)));

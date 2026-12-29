@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { useForm, usePage } from '@inertiajs/vue3';
+import { useForm, useHttp, usePage } from '@inertiajs/vue3';
 import { Copy, Link2 } from '@lucide/vue';
 import { computed, ref } from 'vue';
 
@@ -10,7 +10,6 @@ import IconButton from '@/Components/ui/IconButton.vue';
 import Input from '@/Components/ui/Input.vue';
 import Select from '@/Components/ui/Select.vue';
 import WorkspaceIconPicker from '@/Components/Workspaces/WorkspaceIconPicker.vue';
-import { fetchJson, HttpError } from '@/lib/http';
 import { type AssignableRole, defaultInviteRole, roleOptions } from '@/lib/permissions';
 import { copyToClipboard } from '@/lib/toast';
 import { store as inviteLinksStore } from '@/routes/invite-links';
@@ -28,10 +27,9 @@ const createdWorkspace = ref<Pick<WorkspaceSummary, 'id' | 'name'> | null>(null)
 
 const form = useForm({ name: '', icon: '' });
 
-const inviteRole = ref<AssignableRole>(defaultInviteRole);
+const inviteForm = useHttp<{ role: AssignableRole }, { url: string }>({ role: defaultInviteRole });
 const inviteUrl = ref<string | null>(null);
 const inviteError = ref<string | null>(null);
-const generating = ref(false);
 
 const title = computed(() =>
   step.value === 'details' ? 'New workspace' : `Invite people to ${createdWorkspace.value?.name ?? 'your workspace'}`,
@@ -61,23 +59,16 @@ function submit() {
 async function generateInvite() {
   if (!createdWorkspace.value) return;
 
-  generating.value = true;
   inviteError.value = null;
 
   try {
-    const payload = await fetchJson<{ url: string }>(inviteLinksStore.url(), {
-      method: 'POST',
+    await inviteForm.submit(inviteLinksStore(), {
       headers: { 'X-Workspace-Id': String(createdWorkspace.value.id) },
-      body: JSON.stringify({ role: inviteRole.value }),
+      onSuccess: ({ url }) => (inviteUrl.value = url),
+      onError: () => (inviteError.value = 'Choose a valid role.'),
     });
-    inviteUrl.value = payload.url;
-  } catch (error) {
-    inviteError.value =
-      error instanceof HttpError && error.status === 422
-        ? 'Choose a valid role.'
-        : 'Couldn’t create an invite link. You can create one later in Settings.';
-  } finally {
-    generating.value = false;
+  } catch {
+    inviteError.value = 'Couldn’t create an invite link. You can create one later in Settings.';
   }
 }
 
@@ -93,7 +84,7 @@ function close() {
     createdWorkspace.value = null;
     form.reset();
     form.clearErrors();
-    inviteRole.value = defaultInviteRole;
+    inviteForm.role = defaultInviteRole;
     inviteUrl.value = null;
     inviteError.value = null;
   }, 250);
@@ -127,9 +118,9 @@ function onOpenChange(value: boolean) {
       <div class="grid gap-3 px-5 pt-4 pb-5">
         <div class="flex items-end gap-2">
           <Field label="Role" class="min-w-0 flex-1">
-            <Select v-model="inviteRole" :options="roleOptions" />
+            <Select v-model="inviteForm.role" :options="roleOptions" />
           </Field>
-          <Button variant="secondary" type="button" :loading="generating" @click="generateInvite">
+          <Button variant="secondary" type="button" :loading="inviteForm.processing" @click="generateInvite">
             <Link2 class="h-4 w-4" /> {{ inviteUrl ? 'New link' : 'Create link' }}
           </Button>
         </div>

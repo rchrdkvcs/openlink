@@ -1,10 +1,9 @@
+import { http } from '@inertiajs/vue3';
 import { describe, expect, it, vi } from 'vitest';
 import { ref } from 'vue';
 
-import { HttpError } from '@/lib/http';
-
 import type { ReadabilityRequest, ReadabilityResult } from '../qrReadability';
-import { failureMessage, postReadability, useReadabilityCheck } from './useReadabilityCheck';
+import { useReadabilityCheck, useReadabilityRequest } from './useReadabilityCheck';
 
 function request(url: string): ReadabilityRequest {
   return { url, body: { size: 1024 }, version: 0 };
@@ -94,35 +93,45 @@ describe('useReadabilityCheck', () => {
 
     blocked.value = null;
     const running = check();
-    calls[0].reject(new HttpError(500, null));
+    calls[0].reject(new Error('The check failed.'));
     await running;
 
-    expect(state.value).toEqual({
-      status: 'failed',
-      message: 'The readability check is unavailable right now. Try again in a moment.',
-    });
-  });
-
-  it('explains validation and throttling failures', () => {
-    expect(failureMessage(new HttpError(422, { message: 'The size must be at least 128.' }))).toBe(
-      'The size must be at least 128.',
-    );
-    expect(failureMessage(new HttpError(429, null))).toMatch(/Too many checks/);
+    expect(state.value).toEqual({ status: 'failed', message: 'The check failed.' });
   });
 });
 
-describe('postReadability', () => {
+describe('useReadabilityRequest', () => {
+  function respondWith(status: number, body: unknown) {
+    const send = vi.fn(async (_config: { method: string; url: string; data?: unknown }) => ({
+      status,
+      data: JSON.stringify(body),
+      headers: {},
+    }));
+    http.setClient({ request: send });
+
+    return send;
+  }
+
   it('sends the draft as a JSON POST body instead of a query string', async () => {
-    const fetchMock = vi.fn(async () => new Response(JSON.stringify(result('a')), { status: 200 }));
-    vi.stubGlobal('fetch', fetchMock);
-    vi.stubGlobal('document', { cookie: '' });
+    const send = respondWith(200, result('a'));
+    const body = { payload: { password: 'secret' } };
 
-    await postReadability({ url: '/qr-codes/abc/readability', body: { payload: { password: 'secret' } }, version: 2 });
-
-    expect(fetchMock).toHaveBeenCalledWith(
-      '/qr-codes/abc/readability',
-      expect.objectContaining({ method: 'POST', body: JSON.stringify({ payload: { password: 'secret' } }) }),
+    await expect(useReadabilityRequest()({ url: '/qr-codes/abc/readability', body, version: 2 })).resolves.toEqual(
+      result('a'),
     );
-    vi.unstubAllGlobals();
+    expect(send).toHaveBeenCalledWith(
+      expect.objectContaining({ method: 'post', url: '/qr-codes/abc/readability', data: JSON.stringify(body) }),
+    );
+  });
+
+  it('explains validation, throttling and server failures', async () => {
+    respondWith(422, { errors: { size: ['The size must be at least 128.'] } });
+    await expect(useReadabilityRequest()(request('/check'))).rejects.toThrow('The size must be at least 128.');
+
+    respondWith(429, null);
+    await expect(useReadabilityRequest()(request('/check'))).rejects.toThrow(/Too many checks/);
+
+    respondWith(500, null);
+    await expect(useReadabilityRequest()(request('/check'))).rejects.toThrow(/unavailable right now/);
   });
 });

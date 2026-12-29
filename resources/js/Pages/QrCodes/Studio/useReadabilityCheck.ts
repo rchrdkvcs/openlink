@@ -1,6 +1,5 @@
+import { useHttp } from '@inertiajs/vue3';
 import { computed, ref, shallowRef, type Ref } from 'vue';
-
-import { fetchJson, HttpError } from '@/lib/http';
 
 import type { ReadabilityRequest, ReadabilityResult } from '../qrReadability';
 import { createLatestOnly } from '../useShortLinkSearch';
@@ -17,24 +16,34 @@ export type ReadabilityState =
 
 type Settled = { key: string; result: ReadabilityResult } | { key: string; message: string };
 
-export function postReadability(request: ReadabilityRequest): Promise<ReadabilityResult> {
-  return fetchJson<ReadabilityResult>(request.url, { method: 'POST', body: JSON.stringify(request.body) });
-}
+export function useReadabilityRequest(): ReadabilityFetcher {
+  const http = useHttp<object, ReadabilityResult>({});
 
-export function failureMessage(error: unknown): string {
-  if (error instanceof HttpError && error.status === 422) {
-    const body = error.body as { message?: string } | null;
-    return body?.message ?? 'Fix the highlighted settings before checking.';
-  }
-  if (error instanceof HttpError && error.status === 429) return 'Too many checks. Wait a minute and try again.';
+  return async ({ url, body }) => {
+    let failure = 'The readability check is unavailable right now. Try again in a moment.';
 
-  return 'The readability check is unavailable right now. Try again in a moment.';
+    const result = await http
+      .transform(() => body)
+      .post(url, {
+        onError: (errors) => {
+          failure = Object.values(errors)[0] ?? 'Fix the highlighted settings before checking.';
+        },
+        onHttpException: ({ status }) => {
+          if (status === 429) failure = 'Too many checks. Wait a minute and try again.';
+        },
+      })
+      .catch(() => null);
+
+    if (!result) throw new Error(failure);
+
+    return result;
+  };
 }
 
 export function useReadabilityCheck(
   request: Ref<ReadabilityRequest>,
   blocked: Ref<string | null>,
-  fetcher: ReadabilityFetcher = postReadability,
+  fetcher: ReadabilityFetcher = useReadabilityRequest(),
 ) {
   const key = computed(() => JSON.stringify(request.value));
   const settled = shallowRef<Settled | null>(null);
@@ -66,7 +75,7 @@ export function useReadabilityCheck(
       const result = await fetcher(target);
       if (requests.isLatest(sequence)) settled.value = { key: targetKey, result };
     } catch (error) {
-      if (requests.isLatest(sequence)) settled.value = { key: targetKey, message: failureMessage(error) };
+      if (requests.isLatest(sequence)) settled.value = { key: targetKey, message: (error as Error).message };
     } finally {
       if (requests.isLatest(sequence)) pendingKey.value = null;
     }

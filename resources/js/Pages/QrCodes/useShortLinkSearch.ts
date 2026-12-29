@@ -1,6 +1,8 @@
+import { useHttp } from '@inertiajs/vue3';
 import { onUnmounted, ref, watch, type Ref } from 'vue';
 
 import { shortLinks as qrCodesShortLinks } from '@/routes/qr-codes';
+import type { RouteDefinition } from '@/wayfinder';
 
 import type { ShortLinkOption } from './types';
 
@@ -18,13 +20,15 @@ export function keepSelected(
   return selected && !results.some((link) => link.id === selected.id) ? [selected, ...results] : results;
 }
 
-async function fetchShortLinks(term: string): Promise<ShortLinkOption[] | null> {
-  const response = await fetch(qrCodesShortLinks.url({ query: { search: term } }), {
-    headers: { Accept: 'application/json' },
-  });
-  if (!response.ok) return null;
+export function useShortLinkRequest(endpoint: RouteDefinition<'get'>): ShortLinkFetcher {
+  const http = useHttp<{ search: string }, { data: ShortLinkOption[] }>({ search: '' });
 
-  return ((await response.json()) as { data: ShortLinkOption[] }).data;
+  return async (term) => {
+    http.search = term;
+    const response = await http.submit(endpoint);
+
+    return response?.data ?? null;
+  };
 }
 
 export function createLatestOnly() {
@@ -39,7 +43,7 @@ export function createLatestOnly() {
 export function useShortLinkSearch(
   initial: ShortLinkOption[],
   selectedId: Ref<string | number>,
-  fetcher: ShortLinkFetcher = fetchShortLinks,
+  fetcher: ShortLinkFetcher = useShortLinkRequest(qrCodesShortLinks()),
 ) {
   const search = ref('');
   const links = ref(initial);

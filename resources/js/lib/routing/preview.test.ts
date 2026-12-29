@@ -3,7 +3,6 @@ import { describe, expect, it } from 'vitest';
 import {
   availabilityReasons,
   newPreviewContext,
-  previewErrors,
   previewRequest,
   randomSeed,
   timeWasShifted,
@@ -81,12 +80,5 @@ describe('routing preview', () => {
       'The link is disabled.',
       'go.example.com is not active yet.',
     ]);
-  });
-
-  it('flattens validation errors', () => {
-    expect(
-      previewErrors({ errors: { 'routing_rules.0.destination_url': ['Needs a URL.'], 'context.timezone': ['Bad.'] } }),
-    ).toEqual(['Needs a URL.', 'Bad.']);
-    expect(previewErrors(null)).toEqual([]);
   });
 });

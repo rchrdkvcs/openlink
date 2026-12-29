@@ -1,12 +1,11 @@
 <script setup lang="ts">
-import { router } from '@inertiajs/vue3';
+import { router, useHttp } from '@inertiajs/vue3';
 import { ArrowLeft } from '@lucide/vue';
 import { onMounted, onUnmounted, ref, watch } from 'vue';
 
 import Button from '@/Components/ui/Button.vue';
 import { confirmAction } from '@/lib/confirm';
 import { relativeTime, shortDate } from '@/lib/datetime';
-import { fetchJson } from '@/lib/http';
 import { useShell } from '@/lib/shell';
 import { actionLabel, actorLabel, channelLabel, describeChange, revisionSummary } from '@/lib/shortLinks/history';
 import { toast } from '@/lib/toast';
@@ -35,13 +34,17 @@ const preview = ref<LinkRevisionDetail | null>(null);
 const previewing = ref<number | null>(null);
 const restoring = ref(false);
 
+const historyRequest = useHttp<{ page: number }, LinkRevisionPage>({ page: 1 });
+const detailRequest = useHttp<Record<string, never>, { data: LinkRevisionDetail }>({});
+
 async function load(nextPage: number) {
   if (loading.value) return;
   const version = requestVersion;
   loading.value = true;
   failed.value = false;
   try {
-    const result = await fetchJson<LinkRevisionPage>(`${shortLinksRevisionsIndex.url(props.link.id)}?page=${nextPage}`);
+    historyRequest.page = nextPage;
+    const result = await historyRequest.submit(shortLinksRevisionsIndex(props.link.id));
     if (version !== requestVersion) return;
     revisions.value = nextPage === 1 ? result.data : [...revisions.value, ...result.data];
     page.value = result.meta.current_page;
@@ -83,7 +86,7 @@ async function showPreview(number: number) {
   }
   previewing.value = number;
   try {
-    const result = await fetchJson<{ data: LinkRevisionDetail }>(shortLinksRevisionsShow.url([props.link.id, number]));
+    const result = await detailRequest.submit(shortLinksRevisionsShow([props.link.id, number]));
     if (version === previewVersion) preview.value = result.data;
   } catch {
     if (version !== previewVersion) return;

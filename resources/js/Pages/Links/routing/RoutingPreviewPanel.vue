@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useHttp } from '@inertiajs/vue3';
 import { Check, CornerDownRight, FlaskConical, Lock, Shuffle, TriangleAlert, X } from '@lucide/vue';
 import { computed, onUnmounted, ref, watch } from 'vue';
 
@@ -7,13 +8,11 @@ import Button from '@/Components/ui/Button.vue';
 import Field from '@/Components/ui/Field.vue';
 import Input from '@/Components/ui/Input.vue';
 import Select from '@/Components/ui/Select.vue';
-import { fetchJson, HttpError } from '@/lib/http';
 import { conditionSummary } from '@/lib/routing';
 import {
   availabilityReasons,
   type PreviewContext,
   type PreviewDraft,
-  previewErrors,
   previewRequest,
   randomSeed,
   timeWasShifted,
@@ -38,6 +37,9 @@ const result = defineModel<RoutingPreview | null>('result', { required: true });
 const requestedTime = defineModel<string>('requestedTime', { required: true });
 const errors = ref<string[]>([]);
 const running = ref(false);
+const previewForm = useHttp<ReturnType<typeof previewRequest>, RoutingPreview>(() =>
+  previewRequest(context.value, props.draft),
+).withAllErrors();
 let request = 0;
 
 const deviceOptions = computed(() => [
@@ -102,18 +104,18 @@ async function run() {
   requestedTime.value = context.value.occurred_at;
 
   try {
-    const response = await fetchJson<RoutingPreview>(shortLinksRoutingPreview.url(props.linkId), {
-      method: 'POST',
-      body: JSON.stringify(previewRequest(context.value, props.draft)),
-    });
-    if (current === request) result.value = response;
-  } catch (error) {
+    const response = await previewForm
+      .transform(() => previewRequest(context.value, props.draft))
+      .submit(shortLinksRoutingPreview(props.linkId), {
+        onError: (messages) => {
+          if (current === request) errors.value = Object.values(messages).flat();
+        },
+      });
+    if (current === request) result.value = response ?? null;
+  } catch {
     if (current !== request) return;
     result.value = null;
-    errors.value =
-      error instanceof HttpError && error.status === 422
-        ? previewErrors(error.body)
-        : ['Couldn’t test routing. Try again.'];
+    errors.value = ['Couldn’t test routing. Try again.'];
   } finally {
     if (current === request) running.value = false;
   }

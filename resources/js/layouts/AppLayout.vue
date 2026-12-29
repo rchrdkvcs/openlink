@@ -22,7 +22,7 @@ const resizingSidebar = ref(false);
 const paletteOpen = ref(false);
 const showCreateWorkspace = ref(false);
 
-const { workspace } = useShell();
+const { page, workspace } = useShell();
 
 function openPalette() {
   paletteOpen.value = true;
@@ -50,6 +50,7 @@ onUnmounted(() => {
 
 <template>
   <SidebarProvider
+    :default-open="page.props.sidebarOpen"
     class="min-h-screen bg-background text-foreground lg:h-dvh lg:min-h-0 lg:overflow-hidden"
     :data-resizing="resizingSidebar"
     :style="{ '--sidebar-width': `${sidebarWidth}px`, '--sidebar-width-icon': '3.5rem' }"

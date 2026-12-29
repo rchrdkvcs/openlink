@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@import 'vue-sonner/style.css' layer(components);
 
 @plugin '@tailwindcss/forms' {
   strategy: class;

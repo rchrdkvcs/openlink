@@ -22,6 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->prepend(ApplyEdgeHeaders::class);
         $middleware->alias(['verified' => EnsureEmailIsVerifiedWhenRequired::class]);
+        $middleware->encryptCookies(except: ['sidebar_state']);
         $middleware->trustProxies(headers: Request::HEADER_X_FORWARDED_TRAEFIK);
 
         $middleware->web(append: [

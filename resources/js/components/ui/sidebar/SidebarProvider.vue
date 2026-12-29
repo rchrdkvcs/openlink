@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { defaultDocument, useEventListener, useMediaQuery, useVModel } from '@vueuse/core';
+import { useEventListener, useMediaQuery, useVModel } from '@vueuse/core';
 import { TooltipProvider } from 'reka-ui';
 import type { HTMLAttributes, Ref } from 'vue';
 import { computed, ref } from 'vue';
@@ -22,7 +22,7 @@ const props = withDefaults(
     class?: HTMLAttributes['class'];
   }>(),
   {
-    defaultOpen: !defaultDocument?.cookie.includes(`${SIDEBAR_COOKIE_NAME}=false`),
+    defaultOpen: true,
     open: undefined,
   },
 );

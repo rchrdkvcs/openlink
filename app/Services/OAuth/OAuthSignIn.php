@@ -8,6 +8,7 @@ use App\Models\InviteLink;
 use App\Models\SocialAccount;
 use App\Models\User;
 use App\Services\Registration\AccountRegistration;
+use Illuminate\Auth\Events\Registered;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -106,7 +107,7 @@ class OAuthSignIn
         });
 
         if ($created) {
-            $this->registration->dispatchRegisteredAfterResponse($user);
+            event(new Registered($user));
         }
 
         return $user;

@@ -6,8 +6,6 @@ use App\Actions\Domains\DomainLifecycle;
 use App\Models\InviteLink;
 use App\Models\User;
 use App\Services\InstanceSettings;
-use Illuminate\Auth\Events\Registered;
-use Throwable;
 
 class AccountRegistration
 {
@@ -43,16 +41,5 @@ class AccountRegistration
         }
 
         return $user;
-    }
-
-    public function dispatchRegisteredAfterResponse(User $user): void
-    {
-        app()->terminating(function () use ($user): void {
-            try {
-                event(new Registered($user));
-            } catch (Throwable $exception) {
-                report($exception);
-            }
-        });
     }
 }

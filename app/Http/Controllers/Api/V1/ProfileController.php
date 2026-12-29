@@ -7,10 +7,12 @@ use App\Http\Requests\ProfileUpdateRequest;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules\Password;
-use PragmaRX\Google2FA\Google2FA;
+use Laravel\Fortify\Actions\ConfirmTwoFactorAuthentication;
+use Laravel\Fortify\Actions\DisableTwoFactorAuthentication;
+use Laravel\Fortify\Actions\EnableTwoFactorAuthentication;
+use Laravel\Fortify\Fortify;
 use Throwable;
 
 class ProfileController extends Controller
@@ -24,7 +26,7 @@ class ProfileController extends Controller
                 ...$user->only(['id', 'name', 'email', 'email_verified_at', 'is_instance_admin']),
                 'profile_avatar_url' => $user->profileAvatarUrl(),
             ],
-            'two_factor_enabled' => (bool) $user->two_factor_confirmed_at,
+            'two_factor_enabled' => $user->hasEnabledTwoFactorAuthentication(),
             'workspaces' => $user->workspaces()
                 ->orderBy('workspaces.created_at')
                 ->orderBy('workspaces.id')
@@ -98,50 +100,41 @@ class ProfileController extends Controller
         return response()->json(['message' => 'Account deleted.']);
     }
 
-    public function prepareTwoFactor(Request $request): JsonResponse
+    public function prepareTwoFactor(Request $request, EnableTwoFactorAuthentication $enable): JsonResponse
     {
-        $secret = (new Google2FA)->generateSecretKey();
+        $user = $request->user();
 
-        $request->user()->forceFill([
-            'two_factor_secret' => Crypt::encryptString($secret),
-            'two_factor_confirmed_at' => null,
-        ])->save();
+        abort_if($user->hasEnabledTwoFactorAuthentication(), 422, 'Two-factor authentication is already enabled.');
+
+        $enable($user, true);
 
         return response()->json([
-            'secret' => $secret,
-            'otpauth_url' => (new Google2FA)->getQRCodeUrl(config('app.name'), $request->user()->email, $secret),
+            'secret' => Fortify::currentEncrypter()->decrypt($user->two_factor_secret),
+            'otpauth_url' => $user->twoFactorQrCodeUrl(),
         ]);
     }
 
-    public function confirmTwoFactor(Request $request): JsonResponse
+    public function confirmTwoFactor(Request $request, ConfirmTwoFactorAuthentication $confirm): JsonResponse
     {
         $data = $request->validate([
             'code' => ['required', 'string'],
         ]);
 
-        $user = $request->user();
-        abort_unless($user->two_factor_secret, 422);
+        $confirm($request->user(), $data['code']);
 
-        $secret = Crypt::decryptString($user->two_factor_secret);
-        abort_unless((new Google2FA)->verifyKey($secret, $data['code']), 422);
-
-        $user->forceFill([
-            'two_factor_confirmed_at' => now(),
-        ])->save();
-
-        return response()->json(['message' => 'Two-factor authentication enabled.']);
+        return response()->json([
+            'message' => 'Two-factor authentication enabled.',
+            'recovery_codes' => $request->user()->recoveryCodes(),
+        ]);
     }
 
-    public function disableTwoFactor(Request $request): JsonResponse
+    public function disableTwoFactor(Request $request, DisableTwoFactorAuthentication $disable): JsonResponse
     {
         $request->validate([
             'password' => ['required', 'current_password'],
         ]);
 
-        $request->user()->forceFill([
-            'two_factor_secret' => null,
-            'two_factor_confirmed_at' => null,
-        ])->save();
+        $disable($request->user());
 
         return response()->json(['message' => 'Two-factor authentication disabled.']);
     }

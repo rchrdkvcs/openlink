@@ -126,14 +126,13 @@ class OAuthController extends Controller
             return $this->backToLogin((string) $message);
         }
 
-        if ($user->two_factor_confirmed_at) {
-            $request->session()->put('login.two_factor', [
-                'user_id' => $user->id,
-                'remember' => false,
-                'via' => 'oauth',
+        if ($user->hasEnabledTwoFactorAuthentication()) {
+            $request->session()->put([
+                'login.id' => $user->getKey(),
+                'login.remember' => false,
             ]);
 
-            return redirect()->route('login.two-factor');
+            return redirect()->route('two-factor.login');
         }
 
         Auth::login($user, remember: false);

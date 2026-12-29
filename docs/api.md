@@ -75,8 +75,8 @@ All routes below require `Authorization: Bearer <token>`. They also require a ve
 | `PATCH` | `/api/v1/me` | Update name/email |
 | `PUT` | `/api/v1/me/password` | Change password (`current_password`, `password`, `password_confirmation`) |
 | `DELETE` | `/api/v1/me` | Delete account (requires `password`) |
-| `POST` | `/api/v1/me/two-factor` | Start 2FA setup (returns secret + otpauth URL) |
-| `POST` | `/api/v1/me/two-factor/confirm` | Confirm 2FA with `code` |
+| `POST` | `/api/v1/me/two-factor` | Start 2FA setup (returns secret + otpauth URL); `422` when 2FA is already enabled |
+| `POST` | `/api/v1/me/two-factor/confirm` | Confirm 2FA with `code` (returns `recovery_codes`) |
 | `DELETE` | `/api/v1/me/two-factor` | Disable 2FA (requires `password`) |
 
 ### Workspaces

@@ -5,7 +5,6 @@ namespace Tests\Feature\Api;
 use App\Models\User;
 use App\Services\InstanceSettings;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Crypt;
 use Illuminate\Testing\TestResponse;
 use PragmaRX\Google2FA\Google2FA;
 use Tests\TestCase;
@@ -51,11 +50,7 @@ class ApiTokenTest extends TestCase
         $google2fa = new Google2FA;
         $secret = $google2fa->generateSecretKey();
 
-        $user = User::factory()->create([
-            'password' => 'secret-password',
-            'two_factor_secret' => Crypt::encryptString($secret),
-            'two_factor_confirmed_at' => now(),
-        ]);
+        $user = User::factory()->withTwoFactor($secret)->create(['password' => 'secret-password']);
 
         $this->requestToken($user, 'secret-password')
             ->assertUnprocessable()

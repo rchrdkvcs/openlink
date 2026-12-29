@@ -10,6 +10,7 @@ import PageHeader from '@/Components/ui/PageHeader.vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { displayUrl } from '@/lib/links';
 import { useShell } from '@/lib/shell';
+import { show as linkPagesShow } from '@/routes/link-pages';
 
 import CreateLinkPageDialog from './CreateLinkPageDialog.vue';
 import type { LinkPageSummary } from './types';
@@ -61,7 +62,7 @@ function linkCount(count: number) {
     <ul v-else class="mt-6 divide-y rounded-xl border bg-surface">
       <li v-for="linkPage in linkPages" :key="linkPage.id">
         <Link
-          :href="route('link-pages.show', linkPage.id)"
+          :href="linkPagesShow(linkPage.id)"
           class="flex items-center gap-4 px-4 py-3 transition-colors hover:bg-elevated/50 focus-visible:bg-elevated/50 focus-visible:outline-none"
         >
           <span class="min-w-0 flex-1">

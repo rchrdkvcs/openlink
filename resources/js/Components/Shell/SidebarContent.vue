@@ -16,7 +16,15 @@ import {
   SidebarTrigger,
   useSidebar,
 } from '@/Components/ui/sidebar';
+import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import { isMac, useShell } from '@/lib/shell';
+import { dashboard } from '@/routes';
+import { index as analyticsIndex } from '@/routes/analytics';
+import { index as destinationIssuesIndex } from '@/routes/destination-issues';
+import { index as linkPagesIndex } from '@/routes/link-pages';
+import { index as linksIndex } from '@/routes/links';
+import { index as qrCodesIndex } from '@/routes/qr-codes';
+import { index as utmTemplatesIndex } from '@/routes/utm-templates';
 
 const emit = defineEmits<{ search: []; createWorkspace: [] }>();
 
@@ -37,10 +45,11 @@ function createWorkspace() {
   emit('createWorkspace');
 }
 
-const { navigation, query, canManage, isCurrentRoute } = useShell();
+const { navigation, query, canManage } = useShell();
+const { isCurrentUrl, isCurrentOrParentUrl } = useCurrentUrl();
 
 const allLinksActive = computed(
-  () => isCurrentRoute('links.index') && !query.value.get('folder') && query.value.get('status') !== 'archived',
+  () => isCurrentUrl(linksIndex()) && !query.value.get('folder') && query.value.get('status') !== 'archived',
 );
 
 const modifier = isMac() ? '⌘' : 'Ctrl';
@@ -72,9 +81,9 @@ const modifier = isMac() ? '⌘' : 'Ctrl';
     <SidebarContent class="gap-0">
       <nav class="mt-4 min-h-0 flex-1 px-3 pb-3" aria-label="Main">
         <SidebarMenu class="gap-px">
-          <SidebarItem :href="route('dashboard')" :icon="Home" label="Home" :active="isCurrentRoute('dashboard')" />
+          <SidebarItem :href="dashboard()" :icon="Home" label="Home" :active="isCurrentUrl(dashboard())" />
           <SidebarItem
-            :href="route('links.index')"
+            :href="linksIndex()"
             :icon="Link2"
             label="Links"
             :count="navigation?.links_count ?? null"
@@ -82,36 +91,36 @@ const modifier = isMac() ? '⌘' : 'Ctrl';
           />
           <SidebarItem
             v-if="navigation?.destination_issues_count"
-            :href="route('destination-issues.index')"
+            :href="destinationIssuesIndex()"
             :icon="TriangleAlert"
             label="Issues"
             :count="navigation.destination_issues_count"
-            :active="isCurrentRoute('destination-issues.index')"
+            :active="isCurrentUrl(destinationIssuesIndex())"
           />
           <SidebarItem
-            :href="route('qr-codes.index')"
+            :href="qrCodesIndex()"
             :icon="QrCode"
             label="QR codes"
-            :active="isCurrentRoute('qr-codes.*')"
+            :active="isCurrentOrParentUrl(qrCodesIndex())"
           />
           <SidebarItem
-            :href="route('link-pages.index')"
+            :href="linkPagesIndex()"
             :icon="LayoutList"
             label="Link pages"
-            :active="isCurrentRoute('link-pages.*')"
+            :active="isCurrentOrParentUrl(linkPagesIndex())"
           />
           <SidebarItem
             v-if="canManage"
-            :href="route('utm-templates.index')"
+            :href="utmTemplatesIndex()"
             :icon="Megaphone"
             label="UTM templates"
-            :active="isCurrentRoute('utm-templates.*')"
+            :active="isCurrentOrParentUrl(utmTemplatesIndex())"
           />
           <SidebarItem
-            :href="route('analytics.index')"
+            :href="analyticsIndex()"
             :icon="BarChart3"
             label="Analytics"
-            :active="isCurrentRoute('analytics.*')"
+            :active="isCurrentOrParentUrl(analyticsIndex())"
           />
         </SidebarMenu>
 

@@ -18,6 +18,7 @@ import { useDestinationHealthPolling } from '@/lib/useDestinationHealthPolling';
 import { useServerFilters } from '@/lib/useServerFilters';
 import { useNumericUrlParam } from '@/lib/useUrlParam';
 import type { LinksPageProps } from '@/Pages/Links/types';
+import { exportMethod as linksExport, index as linksIndex } from '@/routes/links';
 import type { ShortLink } from '@/types/shortLinks';
 
 import { exportQuery } from './csv/linkCsv';
@@ -46,7 +47,7 @@ const props = defineProps<LinksPageProps>();
 const { navigation, canEdit, workspace } = useShell();
 
 const { filters, goToPage, update } = useServerFilters({
-  url: () => route('links.index'),
+  url: () => linksIndex.url(),
   source: () => props.filters,
   only: ['links', 'linksPagination', 'filters', 'navigation'],
   debounced: ['search', 'status', 'tag'],
@@ -92,7 +93,7 @@ const { countdownFor } = useActivationCountdownWithReload(() => props.links);
 const importing = ref(false);
 
 function exportLinks() {
-  window.location.href = route('links.export') + '?' + new URLSearchParams(exportQuery(props.filters)).toString();
+  window.location.href = linksExport.url() + '?' + new URLSearchParams(exportQuery(props.filters)).toString();
 }
 
 const health = computed(() => healthByUrl(props.destinationHealth));

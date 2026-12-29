@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { computed, createSSRApp, defineComponent, h, ref } from 'vue';
 import { renderToString } from 'vue/server-renderer';
 
@@ -24,10 +24,6 @@ vi.mock('@inertiajs/vue3', async (importOriginal) => {
   );
 
   return { ...(await importOriginal<object>()), Head: slot, Link: slot };
-});
-
-beforeAll(() => {
-  vi.stubGlobal('route', () => '/link-pages');
 });
 
 const linkPage: LinkPageRecord = {
@@ -63,7 +59,6 @@ async function render(editable: boolean) {
   const app = createSSRApp({
     render: () => h(Show, { linkPage, shortLinks: [], pathPrefix: 'https://openlink.test/p/' }),
   });
-  app.config.globalProperties.route = route;
 
   return renderToString(app);
 }

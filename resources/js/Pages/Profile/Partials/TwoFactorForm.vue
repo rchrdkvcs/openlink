@@ -11,6 +11,12 @@ import Input from '@/Components/ui/Input.vue';
 import SettingsGroup from '@/Components/ui/SettingsGroup.vue';
 import SettingsRow from '@/Components/ui/SettingsRow.vue';
 import { copyToClipboard, toast } from '@/lib/toast';
+import { edit as profileEdit } from '@/routes/profile';
+import {
+  confirm as profileTwoFactorConfirm,
+  disable as profileTwoFactorDisable,
+  prepare as profileTwoFactorPrepare,
+} from '@/routes/profile/two-factor';
 
 defineProps<{
   twoFactor: {
@@ -26,11 +32,11 @@ const disableForm = useForm({ password: '' });
 const disableOpen = ref(false);
 
 function returnToSecurity() {
-  router.replace({ url: route('profile.edit', { tab: 'security' }), preserveScroll: true, preserveState: true });
+  router.replace({ url: profileEdit.url({ query: { tab: 'security' } }), preserveScroll: true, preserveState: true });
 }
 
 function prepare() {
-  prepareForm.post(route('profile.two-factor.prepare'), {
+  prepareForm.submit(profileTwoFactorPrepare(), {
     preserveScroll: true,
     preserveState: true,
     onSuccess: returnToSecurity,
@@ -38,7 +44,7 @@ function prepare() {
 }
 
 function confirm() {
-  confirmForm.post(route('profile.two-factor.confirm'), {
+  confirmForm.submit(profileTwoFactorConfirm(), {
     preserveScroll: true,
     preserveState: true,
     onSuccess: () => {
@@ -56,7 +62,7 @@ function openDisable() {
 }
 
 function disable() {
-  disableForm.delete(route('profile.two-factor.disable'), {
+  disableForm.submit(profileTwoFactorDisable(), {
     preserveScroll: true,
     preserveState: true,
     onSuccess: () => {

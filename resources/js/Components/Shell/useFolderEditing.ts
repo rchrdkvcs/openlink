@@ -4,6 +4,8 @@ import { nextTick, ref, type Ref } from 'vue';
 import { folderDeleteMessage, folderRename } from '@/Components/Shell/folders';
 import { confirmAction } from '@/lib/confirm';
 import { toast } from '@/lib/toast';
+import { destroy as foldersDestroy, store as foldersStore, update as foldersUpdate } from '@/routes/folders';
+import { index as linksIndex } from '@/routes/links';
 import type { NavigationFolder } from '@/types';
 
 export function useFolderEditing(activeFolder: Ref<string | null>) {
@@ -26,7 +28,7 @@ export function useFolderEditing(activeFolder: Ref<string | null>) {
     if (!name) return;
 
     router.post(
-      route('folders.store'),
+      foldersStore(),
       { name },
       {
         preserveScroll: true,
@@ -52,7 +54,7 @@ export function useFolderEditing(activeFolder: Ref<string | null>) {
     renamingId.value = null;
     if (!name) return;
 
-    router.patch(route('folders.update', folder.id), { name }, { preserveScroll: true, preserveState: true });
+    router.patch(foldersUpdate(folder.id), { name }, { preserveScroll: true, preserveState: true });
   }
 
   async function remove(folder: NavigationFolder) {
@@ -64,11 +66,11 @@ export function useFolderEditing(activeFolder: Ref<string | null>) {
     });
     if (!confirmed) return;
 
-    router.delete(route('folders.destroy', folder.id), {
+    router.delete(foldersDestroy(folder.id), {
       preserveScroll: true,
       onSuccess: () => {
         toast({ title: 'Folder deleted' });
-        if (activeFolder.value === String(folder.id)) router.visit(route('links.index'));
+        if (activeFolder.value === String(folder.id)) router.visit(linksIndex());
       },
     });
   }

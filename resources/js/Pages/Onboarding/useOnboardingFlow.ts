@@ -3,6 +3,9 @@ import { computed, ref, watch } from 'vue';
 
 import { type AssignableRole, defaultInviteRole } from '@/lib/permissions';
 import { copyToClipboard } from '@/lib/toast';
+import { store as inviteLinksStore } from '@/routes/invite-links';
+import { complete as onboardingComplete, workspace as onboardingWorkspace } from '@/routes/onboarding';
+import { store as shortLinksStore } from '@/routes/short-links';
 import type { Domain, InviteLink, WorkspaceSummary } from '@/types/payloads';
 
 import {
@@ -79,7 +82,7 @@ export function useOnboardingFlow(props: OnboardingProps) {
 
   function finish() {
     router.post(
-      route('onboarding.complete'),
+      onboardingComplete(),
       {},
       {
         onStart: () => (finishing.value = true),
@@ -96,9 +99,9 @@ export function useOnboardingFlow(props: OnboardingProps) {
   function submit() {
     if (completed.value) return advance();
 
-    if (step.value === 1) return workspaceForm.post(route('onboarding.workspace'));
-    if (step.value === 2) return linkForm.post(route('short-links.store'), { preserveScroll: true });
-    return inviteForm.post(route('invite-links.store'), { preserveScroll: true });
+    if (step.value === 1) return workspaceForm.submit(onboardingWorkspace());
+    if (step.value === 2) return linkForm.submit(shortLinksStore(), { preserveScroll: true });
+    return inviteForm.submit(inviteLinksStore(), { preserveScroll: true });
   }
 
   return {

@@ -3,6 +3,12 @@ import { router } from '@inertiajs/vue3';
 import { confirmAction } from '@/lib/confirm';
 import { roleLabel } from '@/lib/permissions';
 import { toast } from '@/lib/toast';
+import {
+  destroy as membersDestroy,
+  leave as membersLeave,
+  transferOwnership as membersTransferOwnership,
+  update as membersUpdate,
+} from '@/routes/members';
 import type { Member } from '@/types/payloads';
 
 export function useMemberActions(workspaceName: () => string) {
@@ -11,7 +17,7 @@ export function useMemberActions(workspaceName: () => string) {
     const label = roleLabel(role);
 
     router.patch(
-      route('members.update', member.id),
+      membersUpdate(member.id),
       { role },
       {
         preserveScroll: true,
@@ -30,7 +36,7 @@ export function useMemberActions(workspaceName: () => string) {
 
     if (!confirmed) return;
 
-    router.delete(route('members.destroy', member.id), {
+    router.delete(membersDestroy(member.id), {
       preserveScroll: true,
       onSuccess: () => toast({ title: `${member.user.name} removed` }),
     });
@@ -46,7 +52,7 @@ export function useMemberActions(workspaceName: () => string) {
     if (!confirmed) return;
 
     router.post(
-      route('members.transfer-ownership', member.id),
+      membersTransferOwnership(member.id),
       {},
       {
         preserveScroll: true,
@@ -63,7 +69,7 @@ export function useMemberActions(workspaceName: () => string) {
       destructive: true,
     });
 
-    if (confirmed) router.post(route('members.leave'));
+    if (confirmed) router.post(membersLeave());
   }
 
   return { changeRole, removeMember, transferOwnership, leaveWorkspace };

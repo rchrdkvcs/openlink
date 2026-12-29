@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { redirect as oauthRedirect } from '@/routes/oauth';
+
 defineProps<{
   providers: Record<string, boolean>;
   intent: 'login' | 'register';
@@ -24,7 +26,7 @@ const providerButtonClass =
       <a
         v-for="provider in providerEntries(providers)"
         :key="provider"
-        :href="route('oauth.redirect', { provider, intent, invite })"
+        :href="oauthRedirect.url(provider, { query: { intent, invite } })"
         :class="providerButtonClass"
       >
         <svg v-if="provider === 'google'" class="h-4 w-4" viewBox="0 0 18 18" aria-hidden="true">

@@ -8,6 +8,7 @@ import Field from '@/Components/ui/Field.vue';
 import Select from '@/Components/ui/Select.vue';
 import type { WorkspaceOption } from '@/lib/domains';
 import { toast } from '@/lib/toast';
+import { transfer as domainsTransfer } from '@/routes/domains';
 import type { Domain } from '@/types/payloads';
 
 const props = defineProps<{ options: WorkspaceOption[] }>();
@@ -34,7 +35,7 @@ function submit() {
   if (!target) return;
   const workspace = props.options.find((option) => option.value === form.workspace_id);
 
-  form.post(route('domains.transfer', target.id), {
+  form.submit(domainsTransfer(target.id), {
     preserveScroll: true,
     onSuccess: () => {
       domain.value = null;

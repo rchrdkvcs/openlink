@@ -2,6 +2,7 @@ import { useForm, type InertiaForm } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 
 import { toast } from '@/lib/toast';
+import { update as qrCodesUpdate } from '@/routes/qr-codes';
 
 import { hasPendingLogoChange, initialEditorFields, toUpdatePayload, type QrEditorFields } from '../qrForm';
 import { panelForErrors, type Panel } from '../qrPanels';
@@ -34,7 +35,7 @@ export function useQrCodeEditor(qr: QrCodeRecord, descriptors: PayloadDescriptor
 
     form
       .transform((data) => withTemplateDesign(toUpdatePayload(data), appliedTemplate.value))
-      .post(route('qr-codes.update', qr.token), {
+      .post(qrCodesUpdate.url(qr.token), {
         preserveScroll: true,
         onSuccess: () => {
           clearLogoChange();

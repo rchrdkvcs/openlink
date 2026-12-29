@@ -6,6 +6,7 @@ import Button from '@/Components/ui/Button.vue';
 import Dialog from '@/Components/ui/Dialog.vue';
 import Field from '@/Components/ui/Field.vue';
 import Input from '@/Components/ui/Input.vue';
+import { store as domainsStore } from '@/routes/domains';
 
 const open = defineModel<boolean>('open', { default: false });
 
@@ -18,7 +19,7 @@ watch(open, (value) => {
 });
 
 function submit() {
-  form.post(route('domains.store'), {
+  form.submit(domainsStore(), {
     onSuccess: () => {
       open.value = false;
     },

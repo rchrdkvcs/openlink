@@ -68,7 +68,7 @@ describe('navigationCommands', () => {
     commands.find((command) => command.id === 'ws-2')?.run();
 
     expect(commands.find((command) => command.id === 'folder-7')?.hint).toBe('1 link');
-    expect(actions.visit).toHaveBeenCalledWith('links.index', { folder: 7 });
+    expect(actions.visit).toHaveBeenCalledWith({ url: '/links?folder=7', method: 'get' });
     expect(actions.switchWorkspace).toHaveBeenCalledWith(2);
   });
 });

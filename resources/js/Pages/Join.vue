@@ -9,6 +9,8 @@ import AuthLink from '@/Components/Auth/AuthLink.vue';
 import Button from '@/Components/ui/Button.vue';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
 import { roleLabel } from '@/lib/permissions';
+import { home, login, register } from '@/routes';
+import { store as joinStore } from '@/routes/join';
 
 defineOptions({ layout: GuestLayout });
 
@@ -35,7 +37,7 @@ const title = computed(() => {
 });
 
 function join() {
-  router.post(route('join.store', props.invite.token));
+  router.post(joinStore(props.invite.token));
 }
 </script>
 
@@ -75,11 +77,11 @@ function join() {
           class="w-full"
           size="lg"
           type="button"
-          @click="router.visit(route('register', { invite: invite.token }))"
+          @click="router.visit(register({ query: { invite: invite.token } }))"
         >
           Create an account
         </Button>
-        <Button class="w-full" size="lg" variant="secondary" type="button" @click="router.visit(route('login'))">
+        <Button class="w-full" size="lg" variant="secondary" type="button" @click="router.visit(login())">
           Sign in
         </Button>
       </div>
@@ -93,7 +95,7 @@ function join() {
     </template>
 
     <template v-if="!invite.usable" #footer>
-      <AuthLink :href="route('home')">Back to Openlink</AuthLink>
+      <AuthLink :href="home()">Back to Openlink</AuthLink>
     </template>
   </AuthCard>
 </template>

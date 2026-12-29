@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DropdownMenuContent, DropdownMenuPortal, DropdownMenuRoot, DropdownMenuTrigger } from 'radix-vue';
+import { DropdownMenuContent, DropdownMenuPortal, DropdownMenuRoot, DropdownMenuTrigger } from 'reka-ui';
 
 import { cn } from '@/lib/utils';
 
@@ -29,7 +29,7 @@ const open = defineModel<boolean>('open', { default: false });
         :collision-padding="8"
         :class="
           cn(
-            'z-[90] origin-[var(--radix-dropdown-menu-content-transform-origin)] rounded-xl bg-overlay p-1 shadow-popover outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-[0.97] data-[state=open]:zoom-in-[0.97]',
+            'z-[90] origin-[var(--reka-dropdown-menu-content-transform-origin)] rounded-xl bg-overlay p-1 shadow-popover outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-[0.97] data-[state=open]:zoom-in-[0.97]',
             width,
             contentClass,
           )

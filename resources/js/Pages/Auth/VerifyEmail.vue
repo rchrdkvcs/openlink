@@ -8,6 +8,8 @@ import AuthIcon from '@/Components/Auth/AuthIcon.vue';
 import AuthNotice from '@/Components/Auth/AuthNotice.vue';
 import Button from '@/Components/ui/Button.vue';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
+import { logout } from '@/routes';
+import { send as verificationSend } from '@/routes/verification';
 
 defineOptions({ layout: GuestLayout });
 
@@ -18,7 +20,7 @@ const props = defineProps<{
 const form = useForm<{ email?: string }>({});
 
 const submit = () => {
-  form.post(route('verification.send'));
+  form.submit(verificationSend());
 };
 
 const verificationLinkSent = computed(() => props.status === 'verification-link-sent');
@@ -42,7 +44,7 @@ const verificationLinkSent = computed(() => props.status === 'verification-link-
     <template #footer>
       Wrong account?
       <Link
-        :href="route('logout')"
+        :href="logout()"
         method="post"
         as="button"
         class="rounded-sm font-medium text-foreground underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-accent/25 focus-visible:outline-none"

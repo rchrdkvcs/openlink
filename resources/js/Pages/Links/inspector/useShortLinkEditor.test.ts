@@ -27,7 +27,6 @@ const original: ShortLink = {
 const scopes: ReturnType<typeof effectScope>[] = [];
 
 function setup(initial = original) {
-  vi.stubGlobal('route', () => '/short-links/1');
   const patch = vi.spyOn(router, 'patch').mockImplementation(() => {});
   const current = ref(initial);
   const scope = effectScope();

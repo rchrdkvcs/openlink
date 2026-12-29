@@ -12,6 +12,8 @@ import Input from '@/Components/ui/Input.vue';
 import PasswordInput from '@/Components/ui/PasswordInput.vue';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
 import { roleLabel } from '@/lib/permissions';
+import { login } from '@/routes';
+import { store as registerStore } from '@/routes/register';
 
 defineOptions({ layout: GuestLayout });
 
@@ -33,7 +35,7 @@ const form = useForm({
 });
 
 const submit = () => {
-  form.post(route('register'), {
+  form.submit(registerStore(), {
     onFinish: () => {
       form.reset('password', 'password_confirmation');
     },
@@ -109,6 +111,6 @@ const submit = () => {
       </Button>
     </form>
 
-    <template #footer> Already have an account? <AuthLink :href="route('login')">Sign in</AuthLink> </template>
+    <template #footer> Already have an account? <AuthLink :href="login()">Sign in</AuthLink> </template>
   </AuthCard>
 </template>

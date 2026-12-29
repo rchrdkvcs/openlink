@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { defaultDocument, useEventListener, useMediaQuery, useVModel } from '@vueuse/core';
-import { TooltipProvider } from 'radix-vue';
+import { TooltipProvider } from 'reka-ui';
 import type { HTMLAttributes, Ref } from 'vue';
 import { computed, ref } from 'vue';
 

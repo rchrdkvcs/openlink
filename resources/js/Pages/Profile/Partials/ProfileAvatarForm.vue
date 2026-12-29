@@ -7,6 +7,7 @@ import Badge from '@/Components/ui/Badge.vue';
 import SettingsGroup from '@/Components/ui/SettingsGroup.vue';
 import UserAvatar from '@/Components/UserAvatar.vue';
 import { toast } from '@/lib/toast';
+import { update as profileAvatarUpdate } from '@/routes/profile/avatar';
 import type { PageProps } from '@/types';
 
 type ConnectedIdentity = {
@@ -44,7 +45,7 @@ function select(identity: ConnectedIdentity | null) {
   if (id === props.profileAvatar.source_id || form.processing) return;
 
   form.profile_avatar_social_account_id = id;
-  form.patch(route('profile.avatar.update'), {
+  form.submit(profileAvatarUpdate(), {
     preserveScroll: true,
     onSuccess: () => toast({ title: 'Avatar updated', tone: 'success' }),
   });

@@ -1,12 +1,13 @@
 import { computed } from 'vue';
 
 import { useServerFilters } from '@/lib/useServerFilters';
+import { index as qrCodesIndex } from '@/routes/qr-codes';
 
 const QR_SEARCH_DEBOUNCE = 300;
 
 export function useQrCodeQuery(source: () => { search: string }) {
   const { filters, goToPage } = useServerFilters({
-    url: () => route('qr-codes.index'),
+    url: () => qrCodesIndex.url(),
     source,
     only: ['qrCodes', 'qrPagination', 'qrFilters'],
     debounced: ['search'],

@@ -2,6 +2,7 @@ import { Search, Sparkles } from '@lucide/vue';
 
 import type { Command, CommandActions } from '@/Components/Shell/commands';
 import { displayUrl, isLikelyUrl, normalizeUrl } from '@/lib/links';
+import { index as linksIndex } from '@/routes/links';
 
 export type IndexedCommand = { command: Command; index: number };
 
@@ -35,7 +36,7 @@ export function queryCommands(
       group: 'Search',
       label: `Search links for “${query.trim()}”`,
       icon: Search,
-      run: () => actions.visit('links.index', { search: query.trim() }),
+      run: () => actions.visit(linksIndex({ query: { search: query.trim() } })),
     });
   }
 

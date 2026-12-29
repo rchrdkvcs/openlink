@@ -6,6 +6,7 @@ import Button from '@/Components/ui/Button.vue';
 import Dialog from '@/Components/ui/Dialog.vue';
 import Field from '@/Components/ui/Field.vue';
 import Input from '@/Components/ui/Input.vue';
+import { store as linkPagesStore } from '@/routes/link-pages';
 
 import { normalizePath } from './linkPageItems';
 
@@ -41,7 +42,7 @@ function onOpenChange(value: boolean) {
 }
 
 function submit() {
-  form.post(route('link-pages.store'), { preserveScroll: true, onSuccess: () => close() });
+  form.submit(linkPagesStore(), { preserveScroll: true, onSuccess: () => close() });
 }
 </script>
 

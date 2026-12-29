@@ -14,6 +14,12 @@ import MenuSeparator from '@/Components/ui/MenuSeparator.vue';
 import { viewMatches, viewPeriod, type ActiveView, type SavedView } from '@/lib/analyticsViews';
 import { confirmAction } from '@/lib/confirm';
 import { toast } from '@/lib/toast';
+import { index as analyticsIndex } from '@/routes/analytics';
+import {
+  destroy as analyticsViewsDestroy,
+  store as analyticsViewsStore,
+  update as analyticsViewsUpdate,
+} from '@/routes/analytics-views';
 
 const props = defineProps<{
   views: SavedView[];
@@ -48,15 +54,15 @@ function submit() {
   };
 
   if (dialog.value === 'rename' && current.value) {
-    form.transform((data) => ({ name: data.name })).patch(route('analytics-views.update', current.value.id), options);
+    form.transform((data) => ({ name: data.name })).submit(analyticsViewsUpdate(current.value.id), options);
     return;
   }
 
-  form.transform((data) => ({ name: data.name, filters: props.query })).post(route('analytics-views.store'), options);
+  form.transform((data) => ({ name: data.name, filters: props.query })).submit(analyticsViewsStore(), options);
 }
 
 function open(view: SavedView) {
-  router.get(route('analytics.index', { view: view.id }));
+  router.get(analyticsIndex.url({ query: { view: view.id } }));
 }
 
 async function destroy() {
@@ -70,8 +76,7 @@ async function destroy() {
     destructive: true,
   });
 
-  if (confirmed)
-    router.delete(route('analytics-views.destroy', view.id), { onSuccess: () => toast({ title: 'View deleted' }) });
+  if (confirmed) router.delete(analyticsViewsDestroy(view.id), { onSuccess: () => toast({ title: 'View deleted' }) });
 }
 </script>
 

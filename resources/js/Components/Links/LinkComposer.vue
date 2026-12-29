@@ -14,6 +14,7 @@ import {
   toPayload,
 } from '@/lib/shortLinks/shortLinkForm';
 import { copyToClipboard } from '@/lib/toast';
+import { store as shortLinksStore } from '@/routes/short-links';
 import type { Domain, Folder } from '@/types/payloads';
 
 import type { ComposerLink } from './composerLink';
@@ -58,7 +59,7 @@ function onFocusOut() {
   requestAnimationFrame(() => {
     const active = document.activeElement;
     const insideForm = Boolean(active && root.value?.contains(active));
-    const insidePopover = Boolean(active?.closest('[data-radix-popper-content-wrapper]'));
+    const insidePopover = Boolean(active?.closest('[data-reka-popper-content-wrapper]'));
     focused.value = insideForm || insidePopover;
   });
 }
@@ -74,7 +75,7 @@ function submit() {
 
   form
     .transform((data) => toPayload(data))
-    .post(route('short-links.store'), {
+    .submit(shortLinksStore(), {
       preserveScroll: true,
       preserveState: true,
       onSuccess: async (page) => {

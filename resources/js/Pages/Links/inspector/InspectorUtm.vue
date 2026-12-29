@@ -8,6 +8,7 @@ import IconButton from '@/Components/ui/IconButton.vue';
 import Input from '@/Components/ui/Input.vue';
 import Select from '@/Components/ui/Select.vue';
 import { UTM_FIELDS, type UtmTemplate } from '@/lib/utm';
+import { index as utmTemplatesIndex } from '@/routes/utm-templates';
 
 import InspectorRow from './InspectorRow.vue';
 import { useUtmBuilder } from './useUtmBuilder';
@@ -89,7 +90,7 @@ const {
     </div>
     <p v-else class="text-xs text-faint">
       No UTM templates yet.
-      <Link v-if="showCreateTemplateLink" :href="route('utm-templates.index')" class="text-accent hover:underline">
+      <Link v-if="showCreateTemplateLink" :href="utmTemplatesIndex()" class="text-accent hover:underline">
         Create a UTM template.
       </Link>
     </p>

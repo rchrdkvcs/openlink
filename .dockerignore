@@ -4,6 +4,9 @@
 node_modules
 vendor
 public/build
+resources/js/actions
+resources/js/routes
+resources/js/wayfinder
 bootstrap/cache/*
 !bootstrap/cache/.gitignore
 storage/*.key

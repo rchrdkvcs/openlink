@@ -8,6 +8,7 @@ import Field from '@/Components/ui/Field.vue';
 import Input from '@/Components/ui/Input.vue';
 import SettingsGroup from '@/Components/ui/SettingsGroup.vue';
 import SettingsRow from '@/Components/ui/SettingsRow.vue';
+import { destroy as profileDestroy } from '@/routes/profile';
 
 const open = ref(false);
 const passwordInput = ref<InstanceType<typeof Input> | null>(null);
@@ -31,7 +32,7 @@ function setOpen(value: boolean) {
 }
 
 function deleteUser() {
-  form.delete(route('profile.destroy'), {
+  form.submit(profileDestroy(), {
     preserveScroll: true,
     onSuccess: () => setOpen(false),
     onError: () => passwordInput.value?.focus(),

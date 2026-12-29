@@ -8,6 +8,7 @@ import Dialog from '@/Components/ui/Dialog.vue';
 import Field from '@/Components/ui/Field.vue';
 import Input from '@/Components/ui/Input.vue';
 import { toast } from '@/lib/toast';
+import { store as webhookEndpointsStore, update as webhookEndpointsUpdate } from '@/routes/webhook-endpoints';
 import type { WebhookEndpoint, WebhookEventOption } from '@/types/payloads';
 
 import { endpointRequest, toggleEvent } from './webhooks';
@@ -43,9 +44,9 @@ function submit() {
   if (props.endpoint) {
     form
       .transform((data) => ({ ...endpointRequest(data), is_enabled: props.endpoint?.is_enabled ?? true }))
-      .patch(route('webhook-endpoints.update', props.endpoint.id), options);
+      .submit(webhookEndpointsUpdate(props.endpoint.id), options);
   } else {
-    form.transform((data) => endpointRequest(data)).post(route('webhook-endpoints.store'), options);
+    form.transform((data) => endpointRequest(data)).submit(webhookEndpointsStore(), options);
   }
 }
 </script>

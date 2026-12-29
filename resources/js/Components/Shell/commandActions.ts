@@ -3,18 +3,22 @@ import { router } from '@inertiajs/vue3';
 import type { CommandActions } from '@/Components/Shell/commands';
 import { displayUrl } from '@/lib/links';
 import { copyToClipboard, toast, writeClipboard } from '@/lib/toast';
+import { index as linksIndex } from '@/routes/links';
+import { store as shortLinksStore } from '@/routes/short-links';
+import { switchMethod as workspacesSwitch } from '@/routes/workspaces';
+import type { RouteDefinition } from '@/wayfinder';
 
-function visit(name: string, params?: Record<string, unknown>) {
-  router.visit(route(name, params));
+function visit(href: RouteDefinition<'get'>) {
+  router.visit(href);
 }
 
 function switchWorkspace(workspaceId: number) {
-  router.post(route('workspaces.switch', workspaceId), { destination: 'dashboard' }, { preserveState: false });
+  router.post(workspacesSwitch(workspaceId), { destination: 'dashboard' }, { preserveState: false });
 }
 
 function shorten(url: string) {
   router.post(
-    route('short-links.store'),
+    shortLinksStore(),
     { destination_url: url, is_enabled: true },
     {
       preserveScroll: true,
@@ -29,7 +33,7 @@ function shorten(url: string) {
           tone: 'success',
           duration: 6000,
           action: copied
-            ? { label: 'Show', run: () => visit('links.index', { link: link.id }) }
+            ? { label: 'Show', run: () => visit(linksIndex({ query: { link: link.id } })) }
             : { label: 'Copy', run: () => void copyToClipboard(link.short_url) },
         });
       },

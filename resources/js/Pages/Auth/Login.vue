@@ -12,6 +12,9 @@ import Field from '@/Components/ui/Field.vue';
 import Input from '@/Components/ui/Input.vue';
 import PasswordInput from '@/Components/ui/PasswordInput.vue';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
+import { register } from '@/routes';
+import { store as loginStore } from '@/routes/login';
+import { request as passwordRequest } from '@/routes/password';
 
 defineOptions({ layout: GuestLayout });
 
@@ -29,7 +32,7 @@ const form = useForm({
 });
 
 const submit = () => {
-  form.post(route('login'), {
+  form.submit(loginStore(), {
     onFinish: () => {
       form.reset('password');
     },
@@ -65,7 +68,7 @@ const submit = () => {
           <label for="password" class="text-[13px] font-medium text-foreground">Password</label>
           <Link
             v-if="canResetPassword"
-            :href="route('password.request')"
+            :href="passwordRequest()"
             class="rounded-sm text-xs text-muted transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent/25 focus-visible:outline-none"
           >
             Forgot password?
@@ -94,7 +97,7 @@ const submit = () => {
     </form>
 
     <template v-if="canRegister" #footer>
-      New to Openlink? <AuthLink :href="route('register')">Create an account</AuthLink>
+      New to Openlink? <AuthLink :href="register()">Create an account</AuthLink>
     </template>
   </AuthCard>
 </template>

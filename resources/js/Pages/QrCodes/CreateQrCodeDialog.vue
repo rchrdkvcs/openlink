@@ -7,6 +7,7 @@ import Dialog from '@/Components/ui/Dialog.vue';
 import Field from '@/Components/ui/Field.vue';
 import Input from '@/Components/ui/Input.vue';
 import SegmentedControl from '@/Components/ui/SegmentedControl.vue';
+import { store as qrCodesStore } from '@/routes/qr-codes';
 
 import PayloadEditor from './PayloadEditor.vue';
 import { TARGET_OPTIONS } from './qrOptions';
@@ -73,7 +74,7 @@ function onOpenChange(value: boolean) {
 function submit() {
   form
     .transform((data) => toTargetPayload(data, 'create'))
-    .post(route('qr-codes.store'), {
+    .submit(qrCodesStore(), {
       preserveScroll: true,
       onSuccess: () => close(),
     });

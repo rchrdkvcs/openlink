@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Check, Link2, Search } from '@lucide/vue';
-import { PopoverContent, PopoverPortal, PopoverRoot } from 'radix-vue';
+import { PopoverContent, PopoverPortal, PopoverRoot } from 'reka-ui';
 import { computed, nextTick, ref, useId, watch } from 'vue';
 
 import {
@@ -89,7 +89,7 @@ function onKeydown(event: KeyboardEvent) {
         align="start"
         :side-offset="6"
         :collision-padding="12"
-        class="z-[90] w-[22rem] max-w-[calc(100vw-2rem)] origin-[var(--radix-popover-content-transform-origin)] overflow-hidden rounded-xl bg-overlay shadow-popover outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.97] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97]"
+        class="z-[90] w-[22rem] max-w-[calc(100vw-2rem)] origin-[var(--reka-popover-content-transform-origin)] overflow-hidden rounded-xl bg-overlay shadow-popover outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.97] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97]"
         @open-auto-focus.prevent
       >
         <div class="flex items-center gap-2 border-b px-3">

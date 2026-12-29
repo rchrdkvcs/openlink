@@ -19,6 +19,9 @@ import {
 import { displayUrl } from '@/lib/links';
 import { useShell } from '@/lib/shell';
 import { useDestinationHealthPolling } from '@/lib/useDestinationHealthPolling';
+import { retry as destinationChecksRetry } from '@/routes/destination-checks';
+import { index as linksIndex } from '@/routes/links';
+import { show as qrCodesShow } from '@/routes/qr-codes';
 
 defineOptions({ layout: AuthenticatedLayout });
 
@@ -42,7 +45,7 @@ useDestinationHealthPolling(() => pending.value, ['issues', 'navigation']);
 function retry(issue: DestinationIssue) {
   error.value = null;
   router.post(
-    route('destination-checks.retry', issue.id),
+    destinationChecksRetry(issue.id),
     {},
     {
       preserveScroll: true,
@@ -104,7 +107,7 @@ function traffic(count: number): string {
               class="flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px]"
             >
               <Link
-                :href="route('links.index', { link: reference.short_link.id })"
+                :href="linksIndex({ query: { link: reference.short_link.id } })"
                 class="font-medium text-foreground hover:text-accent"
                 >{{ displayUrl(reference.short_link.short_url) }}</Link
               >
@@ -112,7 +115,7 @@ function traffic(count: number): string {
               <Link
                 v-for="qrCode in reference.qr_codes"
                 :key="qrCode.id"
-                :href="route('qr-codes.show', qrCode.token)"
+                :href="qrCodesShow(qrCode.token)"
                 class="inline-flex items-center gap-1 text-xs text-muted hover:text-accent"
               >
                 <QrCode class="h-3 w-3" />{{ qrCode.name }}

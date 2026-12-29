@@ -8,7 +8,12 @@
   "rules": {
     "unicorn/consistent-function-scoping": "off"
   },
-  "ignorePatterns": ["public/build/**"],
+  "ignorePatterns": [
+    "public/build/**",
+    "resources/js/actions/**",
+    "resources/js/routes/**",
+    "resources/js/wayfinder/**"
+  ],
   "env": {
     "builtin": true
   }

@@ -73,7 +73,6 @@ const qr: QrCodeRecord = {
 
 function render() {
   const app = createSSRApp(Show, { qr, payloadTypes: {}, payloadDescriptors: {}, shortLinks: [], templates: [] });
-  app.config.globalProperties.route = (() => '/qr-codes') as typeof route;
   return renderToString(app);
 }
 

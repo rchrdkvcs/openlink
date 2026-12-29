@@ -9,6 +9,7 @@ import MenuSeparator from '@/Components/ui/MenuSeparator.vue';
 import { confirmAction } from '@/lib/confirm';
 import { useShell } from '@/lib/shell';
 import { copyToClipboard } from '@/lib/toast';
+import { destroy as qrCodesDestroy } from '@/routes/qr-codes';
 
 import { downloadQrCode } from '../qrUrls';
 import type { ExportFormat } from '../types';
@@ -31,7 +32,7 @@ async function destroy() {
     confirmLabel: 'Delete QR code',
     destructive: true,
   });
-  if (confirmed) router.delete(route('qr-codes.destroy', props.qr.token));
+  if (confirmed) router.delete(qrCodesDestroy(props.qr.token));
 }
 </script>
 

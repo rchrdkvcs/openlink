@@ -8,6 +8,7 @@ import IconButton from '@/Components/ui/IconButton.vue';
 import SettingsGroup from '@/Components/ui/SettingsGroup.vue';
 import { confirmAction } from '@/lib/confirm';
 import { copyToClipboard, toast } from '@/lib/toast';
+import { destroy as inviteLinksDestroy } from '@/routes/invite-links';
 import type { InviteLink } from '@/types/payloads';
 
 import { inviteLinkMeta } from './inviteLinks';
@@ -25,7 +26,7 @@ async function revokeLink(link: InviteLink) {
 
   if (!confirmed) return;
 
-  router.delete(route('invite-links.destroy', link.token), {
+  router.delete(inviteLinksDestroy(link.token), {
     preserveScroll: true,
     onSuccess: () => toast({ title: 'Invite link revoked' }),
   });

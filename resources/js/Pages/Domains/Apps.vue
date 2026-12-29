@@ -23,6 +23,11 @@ import {
 } from '@/lib/appAssociations';
 import { confirmAction } from '@/lib/confirm';
 import { copyToClipboard, toast } from '@/lib/toast';
+import { index as domainsIndex } from '@/routes/domains';
+import {
+  destroy as domainsAppAssociationsDestroy,
+  store as domainsAppAssociationsStore,
+} from '@/routes/domains/app-associations';
 import type { AppAssociation, AppAssociationFile } from '@/types/payloads';
 
 defineOptions({ layout: settingsLayout });
@@ -46,7 +51,7 @@ const publishedFiles = computed(() => [
 function submit() {
   form
     .transform((draft) => associationInput(draft))
-    .post(route('domains.app-associations.store', props.domain.id), {
+    .submit(domainsAppAssociationsStore(props.domain.id), {
       preserveScroll: true,
       onSuccess: () => {
         const platform = form.platform;
@@ -67,7 +72,7 @@ async function remove(association: AppAssociation) {
 
   if (!confirmed) return;
 
-  router.delete(route('domains.app-associations.destroy', [props.domain.id, association.id]), {
+  router.delete(domainsAppAssociationsDestroy([props.domain.id, association.id]), {
     preserveScroll: true,
     onSuccess: () => toast({ title: 'App removed' }),
   });
@@ -82,7 +87,7 @@ async function remove(association: AppAssociation) {
     description="Let your own iOS or Android app open short URLs on this domain."
   >
     <template #actions>
-      <Link :href="route('domains.index')">
+      <Link :href="domainsIndex()">
         <Button variant="ghost" size="sm" type="button"><ArrowLeft class="h-4 w-4" /> Domains</Button>
       </Link>
     </template>

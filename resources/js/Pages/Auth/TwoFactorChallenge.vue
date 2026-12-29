@@ -9,6 +9,8 @@ import Button from '@/Components/ui/Button.vue';
 import Field from '@/Components/ui/Field.vue';
 import Input from '@/Components/ui/Input.vue';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
+import { login } from '@/routes';
+import { store as loginTwoFactorStore } from '@/routes/login/two-factor';
 
 defineOptions({ layout: GuestLayout });
 
@@ -17,7 +19,7 @@ const form = useForm({
 });
 
 const submit = () => {
-  form.post(route('login.two-factor'), {
+  form.submit(loginTwoFactorStore(), {
     onFinish: () => form.reset('one_time_password'),
   });
 };
@@ -52,6 +54,6 @@ const submit = () => {
       <Button class="mt-1 w-full" size="lg" :loading="form.processing">Verify</Button>
     </form>
 
-    <template #footer> Not your account? <AuthLink :href="route('login')">Back to sign in</AuthLink> </template>
+    <template #footer> Not your account? <AuthLink :href="login()">Back to sign in</AuthLink> </template>
   </AuthCard>
 </template>

@@ -10,10 +10,6 @@ export function useShell() {
   const query = computed(() => new URL(page.url, window.location.origin).searchParams);
   const role = computed(() => page.props.role ?? null);
 
-  function isCurrentRoute(pattern: string) {
-    return page.url !== '' && route().current(pattern);
-  }
-
   return {
     page,
     user: computed(() => page.props.auth.user),
@@ -26,7 +22,6 @@ export function useShell() {
     canEdit: computed(() => Boolean(page.props.canEditWorkspace)),
     domainEdge: computed(() => page.props.domainEdge ?? 'direct'),
     query,
-    isCurrentRoute,
   };
 }
 

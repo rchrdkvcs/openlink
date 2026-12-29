@@ -5,6 +5,7 @@ import { computed, onMounted, onUnmounted, ref } from 'vue';
 import Button from '@/Components/ui/Button.vue';
 import SettingsGroup from '@/Components/ui/SettingsGroup.vue';
 import SettingsRow from '@/Components/ui/SettingsRow.vue';
+import { store as instanceUpdateStore } from '@/routes/instance-update';
 
 import { isUpdateInProgress, updateMessage, type UpdateStatus } from './instanceUpdates';
 
@@ -28,7 +29,7 @@ onUnmounted(() => {
 function requestUpdate() {
   requestingUpdate.value = true;
   router.post(
-    route('instance-update.store'),
+    instanceUpdateStore(),
     {},
     {
       preserveScroll: true,

@@ -6,6 +6,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue';
 import Button from '@/Components/ui/Button.vue';
 import { dnsRecordRequirements, domainEdge } from '@/lib/domains';
 import { useShell } from '@/lib/shell';
+import { verify as domainsVerify } from '@/routes/domains';
 import type { DomainSetup } from '@/types/payloads';
 
 import DnsRecordCard from './DnsRecordCard.vue';
@@ -23,11 +24,7 @@ const checking = ref(false);
 function checkNow() {
   if (checking.value) return;
   checking.value = true;
-  router.post(
-    route('domains.verify', props.domain.id),
-    {},
-    { preserveScroll: true, onFinish: () => (checking.value = false) },
-  );
+  router.post(domainsVerify(props.domain.id), {}, { preserveScroll: true, onFinish: () => (checking.value = false) });
 }
 
 let pollTimer: ReturnType<typeof setInterval> | null = null;

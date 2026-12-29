@@ -2,6 +2,7 @@
 import { ChevronRight, Route } from '@lucide/vue';
 import { computed } from 'vue';
 
+import { routing as linksRouting } from '@/routes/links';
 import type { RoutingRuleDraft } from '@/types/shortLinks';
 
 const props = defineProps<{
@@ -9,7 +10,7 @@ const props = defineProps<{
   linkId: number;
 }>();
 
-const editorUrl = computed(() => route('links.routing', props.linkId));
+const editorUrl = computed(() => linksRouting.url(props.linkId));
 
 const emit = defineEmits<{ open: [] }>();
 

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "vue-tsc && vite build",
+    "build": "vite build",
     "check": "pnpm run lint && pnpm run format:check && pnpm run typecheck && pnpm run test",
     "dev": "vite",
     "format": "oxfmt resources/js resources/css vite.config.js vitest.config.js tsconfig.json components.json package.json .oxlintrc.json .oxfmtrc.json",
@@ -22,12 +22,13 @@
     "@vueuse/core": "^15.1.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "radix-vue": "^1.9.17",
+    "reka-ui": "^2.13.1",
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
     "@inertiajs/vite": "^3.12.0",
     "@inertiajs/vue3": "^3.12.0",
+    "@laravel/vite-plugin-wayfinder": "^0.1.15",
     "@tailwindcss/forms": "^0.5.11",
     "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-vue": "^6.1.2",

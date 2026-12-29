@@ -1,3 +1,4 @@
+import { show as faviconsShow } from '@/routes/favicons';
 export function randomSlug(length = 7): string {
   const alphabet = '23456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
   const cryptoObj = globalThis.crypto;
@@ -58,5 +59,5 @@ export function displayUrl(url: string): string {
 export function faviconFor(url: string): string | null {
   const origin = originOf(url);
 
-  return origin ? route('favicons.show', { url: origin }) : null;
+  return origin ? faviconsShow.url({ query: { url: origin } }) : null;
 }

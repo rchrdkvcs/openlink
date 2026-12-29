@@ -14,6 +14,7 @@ import { newPreviewContext, type RoutingPreview } from '@/lib/routing/preview';
 import { useShell } from '@/lib/shell';
 import { toast } from '@/lib/toast';
 import { useSaveShortcut } from '@/lib/useSaveShortcut';
+import { update as shortLinksRoutingUpdate } from '@/routes/short-links/routing';
 import type { RoutingRuleDraft, RoutingSchema, ShortLink } from '@/types/shortLinks';
 
 import RoutingGraph from './graph/RoutingGraph.vue';
@@ -132,7 +133,7 @@ function save() {
 
   form
     .transform((data) => ({ ...data, destination_url: normalizeUrl(data.destination_url) }))
-    .put(route('short-links.routing.update', props.link.id), {
+    .submit(shortLinksRoutingUpdate(props.link.id), {
       preserveScroll: true,
       preserveState: true,
       onSuccess: (page) => {

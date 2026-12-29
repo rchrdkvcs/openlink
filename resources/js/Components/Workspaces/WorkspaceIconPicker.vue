@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Search } from '@lucide/vue';
-import { PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'radix-vue';
+import { PopoverContent, PopoverPortal, PopoverRoot, PopoverTrigger } from 'reka-ui';
 import { computed, ref, watch } from 'vue';
 
 import Input from '@/Components/ui/Input.vue';
@@ -69,7 +69,7 @@ function remove() {
         :align="align"
         :side-offset="6"
         :collision-padding="12"
-        class="z-[90] w-72 origin-[var(--radix-popover-content-transform-origin)] rounded-xl bg-overlay shadow-popover outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.97] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97]"
+        class="z-[90] w-72 origin-[var(--reka-popover-content-transform-origin)] rounded-xl bg-overlay shadow-popover outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.97] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97]"
         @open-auto-focus="onOpenAutoFocus"
       >
         <div class="flex items-center gap-1.5 border-b p-2">

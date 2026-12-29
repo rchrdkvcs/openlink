@@ -9,6 +9,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { useShell } from '@/lib/shell';
 import { toast } from '@/lib/toast';
 import { useSaveShortcut } from '@/lib/useSaveShortcut';
+import { index as qrCodesIndex } from '@/routes/qr-codes';
 
 import { studioDescription, targetLabel } from './qrLabels';
 import { PANELS } from './qrPanels';
@@ -103,7 +104,7 @@ useSaveShortcut(() => {
       <PageHeader :title="qr.name" :description="description">
         <template #eyebrow>
           <Link
-            :href="route('qr-codes.index')"
+            :href="qrCodesIndex()"
             class="mb-1 inline-flex items-center gap-1 text-xs font-medium text-faint transition-colors hover:text-foreground"
           >
             <ArrowLeft class="h-3.5 w-3.5" /> QR codes

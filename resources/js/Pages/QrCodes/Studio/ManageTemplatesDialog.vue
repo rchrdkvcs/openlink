@@ -10,6 +10,7 @@ import MenuItem from '@/Components/ui/MenuItem.vue';
 import MenuSeparator from '@/Components/ui/MenuSeparator.vue';
 import { confirmAction } from '@/lib/confirm';
 import { toast } from '@/lib/toast';
+import { destroy as qrCodeTemplatesDestroy, update as qrCodeTemplatesUpdate } from '@/routes/qr-code-templates';
 
 import type { QrCodeTemplate } from '../types';
 
@@ -32,7 +33,7 @@ async function replace(template: QrCodeTemplate) {
   if (!confirmed) return;
 
   router.patch(
-    route('qr-code-templates.update', template.id),
+    qrCodeTemplatesUpdate(template.id),
     { qr_code: props.qrToken },
     {
       preserveScroll: true,
@@ -50,7 +51,7 @@ async function destroy(template: QrCodeTemplate) {
   });
   if (!confirmed) return;
 
-  router.delete(route('qr-code-templates.destroy', template.id), {
+  router.delete(qrCodeTemplatesDestroy(template.id), {
     preserveScroll: true,
   });
 }

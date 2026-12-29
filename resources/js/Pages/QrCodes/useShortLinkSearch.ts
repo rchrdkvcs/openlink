@@ -1,5 +1,7 @@
 import { onUnmounted, ref, watch, type Ref } from 'vue';
 
+import { shortLinks as qrCodesShortLinks } from '@/routes/qr-codes';
+
 import type { ShortLinkOption } from './types';
 
 export type ShortLinkFetcher = (term: string) => Promise<ShortLinkOption[] | null>;
@@ -17,7 +19,7 @@ export function keepSelected(
 }
 
 async function fetchShortLinks(term: string): Promise<ShortLinkOption[] | null> {
-  const response = await fetch(route('qr-codes.short-links', { search: term }), {
+  const response = await fetch(qrCodesShortLinks.url({ query: { search: term } }), {
     headers: { Accept: 'application/json' },
   });
   if (!response.ok) return null;

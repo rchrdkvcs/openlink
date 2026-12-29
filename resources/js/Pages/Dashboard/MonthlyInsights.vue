@@ -9,6 +9,7 @@ import EmptyState from '@/Components/ui/EmptyState.vue';
 import SectionCard from '@/Components/ui/SectionCard.vue';
 import { formatNumber } from '@/lib/analytics';
 import { displayUrl } from '@/lib/links';
+import { index as analyticsIndex } from '@/routes/analytics';
 
 import type { DashboardAnalytics, LinkCounts } from './types';
 
@@ -27,7 +28,7 @@ const hasTraffic = computed(() => summary.value.visits + summary.value.scans > 0
         <h2 class="text-[15px] font-semibold tracking-[-0.01em]">Last 30 days</h2>
       </div>
       <Link
-        :href="route('analytics.index')"
+        :href="analyticsIndex()"
         class="inline-flex items-center gap-1 text-[13px] font-medium text-muted transition-colors hover:text-foreground"
       >
         Analytics <ArrowRight class="h-3.5 w-3.5" />

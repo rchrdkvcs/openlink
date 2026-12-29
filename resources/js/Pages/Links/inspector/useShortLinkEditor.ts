@@ -11,6 +11,7 @@ import {
   toPayload,
 } from '@/lib/shortLinks/shortLinkForm';
 import { toast } from '@/lib/toast';
+import { update as shortLinksUpdate } from '@/routes/short-links';
 import type { ShortLink } from '@/types/shortLinks';
 
 import { changedFields, type RoutingSaveReceipt } from '../routing/inspectorDraft';
@@ -74,7 +75,7 @@ export function useShortLinkEditor(link: () => ShortLink, canEdit: () => boolean
       ...toPayload(data, { hasPassword: target.has_password }),
       expected_revision: target.revision,
     }));
-    const url = route('short-links.update', target.id);
+    const url = shortLinksUpdate.url(target.id);
 
     if (needsMultipart(form)) request.post(url, options);
     else request.patch(url, options);

@@ -1,3 +1,5 @@
+import { exportMethod as qrCodesExport, preview as qrCodesPreview } from '@/routes/qr-codes';
+
 import { asFlag, type QrEditorFields } from './qrForm';
 import type { ExportFormat, QrAppearance } from './types';
 
@@ -34,7 +36,7 @@ export function previewQuery(appearance: PreviewDesign, version: number): Record
 }
 
 export function thumbnailUrl(token: string): string {
-  return route('qr-codes.preview', token);
+  return qrCodesPreview.url(token);
 }
 
 export function previewUrl(token: string, appearance: PreviewDesign, version: number): string {
@@ -42,7 +44,7 @@ export function previewUrl(token: string, appearance: PreviewDesign, version: nu
 }
 
 function exportUrl(token: string, format: ExportFormat, size?: number): string {
-  return withQuery(route('qr-codes.export', [token, format]), size === undefined ? {} : { size });
+  return withQuery(qrCodesExport.url([token, format]), size === undefined ? {} : { size });
 }
 
 export function downloadQrCode(token: string, format: ExportFormat, size?: number): void {

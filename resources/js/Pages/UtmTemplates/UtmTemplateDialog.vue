@@ -8,6 +8,7 @@ import Field from '@/Components/ui/Field.vue';
 import Input from '@/Components/ui/Input.vue';
 import { toast } from '@/lib/toast';
 import { templateForm, UTM_FIELDS, type UtmTemplate } from '@/lib/utm';
+import { store as utmTemplatesStore, update as utmTemplatesUpdate } from '@/routes/utm-templates';
 
 const props = defineProps<{ template: UtmTemplate | null }>();
 const open = defineModel<boolean>('open', { required: true });
@@ -31,8 +32,8 @@ function submit() {
     },
   };
 
-  if (props.template) form.patch(route('utm-templates.update', props.template.id), options);
-  else form.post(route('utm-templates.store'), options);
+  if (props.template) form.submit(utmTemplatesUpdate(props.template.id), options);
+  else form.submit(utmTemplatesStore(), options);
 }
 </script>
 

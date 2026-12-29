@@ -17,6 +17,13 @@ import {
 } from '@/lib/domains';
 import { useShell } from '@/lib/shell';
 import { toast } from '@/lib/toast';
+import {
+  apps as domainsApps,
+  destroy as domainsDestroy,
+  disable as domainsDisable,
+  setup as domainsSetup,
+  verify as domainsVerify,
+} from '@/routes/domains';
 import type { Domain } from '@/types/payloads';
 
 const props = defineProps<{ domain: Domain; canTransfer: boolean }>();
@@ -29,7 +36,7 @@ const needsSetup = computed(() => domainNeedsSetup(props.domain));
 const canAct = computed(() => canManage.value && !props.domain.is_default);
 
 function verify() {
-  router.post(route('domains.verify', props.domain.id), {}, { preserveScroll: true });
+  router.post(domainsVerify(props.domain.id), {}, { preserveScroll: true });
 }
 
 async function disable() {
@@ -44,7 +51,7 @@ async function disable() {
   if (!confirmed) return;
 
   router.post(
-    route('domains.disable', id),
+    domainsDisable(id),
     {},
     {
       preserveScroll: true,
@@ -64,7 +71,7 @@ async function destroy() {
 
   if (!confirmed) return;
 
-  router.delete(route('domains.destroy', id), {
+  router.delete(domainsDestroy(id), {
     preserveScroll: true,
     onSuccess: () => toast({ title: `${hostname} deleted` }),
   });
@@ -89,7 +96,7 @@ async function destroy() {
     </div>
     <Link
       v-if="canManage && needsSetup"
-      :href="route('domains.setup', domain.id)"
+      :href="domainsSetup(domain.id)"
       class="hidden h-8 items-center rounded-lg border bg-elevated/60 px-3 text-[13px] font-medium text-foreground transition-colors hover:border-border-strong hover:bg-elevated sm:inline-flex"
     >
       {{ setupActionLabel(domain) }}
@@ -106,14 +113,10 @@ async function destroy() {
         </button>
       </template>
       <MenuItem :icon="RefreshCw" @select="verify">Check DNS now</MenuItem>
-      <MenuItem v-if="needsSetup" :icon="Settings2" @select="router.visit(route('domains.setup', domain.id))">
+      <MenuItem v-if="needsSetup" :icon="Settings2" @select="router.visit(domainsSetup(domain.id))">
         {{ setupActionLabel(domain) }}
       </MenuItem>
-      <MenuItem
-        v-if="domain.status === 'active'"
-        :icon="Smartphone"
-        @select="router.visit(route('domains.apps', domain.id))"
-      >
+      <MenuItem v-if="domain.status === 'active'" :icon="Smartphone" @select="router.visit(domainsApps(domain.id))">
         Mobile apps
       </MenuItem>
       <MenuItem :icon="ArrowRightLeft" :disabled="!canTransfer" @select="emit('transfer', domain)"

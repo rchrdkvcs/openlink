@@ -7,11 +7,14 @@ import MenuItem from '@/Components/ui/MenuItem.vue';
 import MenuSeparator from '@/Components/ui/MenuSeparator.vue';
 import UserAvatar from '@/Components/UserAvatar.vue';
 import { useShell } from '@/lib/shell';
+import { logout } from '@/routes';
+import { edit as profileEdit } from '@/routes/profile';
+import { index as settingsIndex } from '@/routes/settings';
 
 const { user } = useShell();
 
 function account(tab: string) {
-  router.visit(route('profile.edit', { tab }));
+  router.visit(profileEdit({ query: { tab } }));
 }
 </script>
 
@@ -36,10 +39,10 @@ function account(tab: string) {
     <MenuItem :icon="User" @select="account('profile')">Profile</MenuItem>
     <MenuItem :icon="ShieldCheck" @select="account('security')">Security</MenuItem>
     <MenuItem :icon="KeyRound" @select="account('api-tokens')">API tokens</MenuItem>
-    <MenuItem v-if="user.is_instance_admin" :icon="Server" @select="router.visit(route('settings.index'))">
+    <MenuItem v-if="user.is_instance_admin" :icon="Server" @select="router.visit(settingsIndex())">
       Instance settings
     </MenuItem>
     <MenuSeparator />
-    <MenuItem :icon="LogOut" @select="router.post(route('logout'))">Log out</MenuItem>
+    <MenuItem :icon="LogOut" @select="router.post(logout())">Log out</MenuItem>
   </Menu>
 </template>

@@ -10,6 +10,8 @@ import Button from '@/Components/ui/Button.vue';
 import Field from '@/Components/ui/Field.vue';
 import Input from '@/Components/ui/Input.vue';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
+import { login } from '@/routes';
+import { email as passwordEmail } from '@/routes/password';
 
 defineOptions({ layout: GuestLayout });
 
@@ -22,7 +24,7 @@ const form = useForm({
 });
 
 const submit = () => {
-  form.post(route('password.email'));
+  form.submit(passwordEmail());
 };
 </script>
 
@@ -54,6 +56,6 @@ const submit = () => {
       <Button class="mt-1 w-full" size="lg" :loading="form.processing">Send reset link</Button>
     </form>
 
-    <template #footer> Remembered it? <AuthLink :href="route('login')">Back to sign in</AuthLink> </template>
+    <template #footer> Remembered it? <AuthLink :href="login()">Back to sign in</AuthLink> </template>
   </AuthCard>
 </template>

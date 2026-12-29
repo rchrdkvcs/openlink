@@ -1,3 +1,5 @@
+import { readability as qrCodesReadability } from '@/routes/qr-codes';
+
 import { hasPendingLogoChange, type QrEditorFields } from './qrForm';
 import { EXPORT_SIZE_OPTIONS } from './qrOptions';
 import type { ExportFormat, QrAppearance, QrCodeRecord } from './types';
@@ -125,7 +127,7 @@ export function readabilityRequest(
   printWidthMm: number | null,
   version: number,
 ): ReadabilityRequest {
-  return { url: route('qr-codes.readability', token), body: readabilityBody(form, exportSize, printWidthMm), version };
+  return { url: qrCodesReadability.url(token), body: readabilityBody(form, exportSize, printWidthMm), version };
 }
 
 export function readableFixes(

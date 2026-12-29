@@ -168,8 +168,8 @@ jobs:
       - name: Audit JavaScript dependencies
         run: pnpm audit
 
-      - name: Check frontend code
-        run: pnpm run check
-
       - name: Build frontend assets
         run: pnpm run build
+
+      - name: Check frontend code
+        run: pnpm run check

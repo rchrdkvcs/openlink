@@ -13,6 +13,7 @@ import { settingsLayout } from '@/Layouts/settingsLayout';
 import type { SelectOption } from '@/lib/controls';
 import { toast } from '@/lib/toast';
 import { initialTimezone, statusLines, type SummaryStatus } from '@/lib/workspaceSummary';
+import { update as workspaceSummaryUpdate } from '@/routes/workspace-summary';
 
 defineOptions({ layout: settingsLayout });
 
@@ -46,7 +47,7 @@ function toggleRecipient(id: number, checked: boolean) {
 }
 
 function save() {
-  form.put(route('workspace-summary.update'), {
+  form.submit(workspaceSummaryUpdate(), {
     preserveScroll: true,
     onSuccess: () => {
       form.defaults();

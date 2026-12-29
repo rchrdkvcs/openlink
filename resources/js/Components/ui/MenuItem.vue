@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { Check } from '@lucide/vue';
-import { DropdownMenuItem } from 'radix-vue';
+import { DropdownMenuItem } from 'reka-ui';
 
 withDefaults(
   defineProps<{

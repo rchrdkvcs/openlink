@@ -6,6 +6,7 @@ import { computed } from 'vue';
 import PublicStateLayout from '@/Components/PublicState/PublicStateLayout.vue';
 import RegistrationArtwork from '@/Components/PublicState/RegistrationArtwork.vue';
 import StateBadge from '@/Components/PublicState/StateBadge.vue';
+import { login } from '@/routes';
 
 const props = defineProps<{
   mode: 'closed' | 'invite_only';
@@ -34,7 +35,7 @@ const description = computed(() =>
     </template>
 
     <Link
-      :href="route('login')"
+      :href="login()"
       class="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-foreground px-4 text-sm font-medium text-background transition-colors hover:bg-foreground/90 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none"
     >
       Sign in to Openlink

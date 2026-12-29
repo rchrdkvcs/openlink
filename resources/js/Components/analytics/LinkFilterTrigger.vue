@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ChevronDown, Link2, X } from '@lucide/vue';
-import { PopoverAnchor, PopoverTrigger } from 'radix-vue';
+import { PopoverAnchor, PopoverTrigger } from 'reka-ui';
 
 import Favicon from '@/Components/Links/Favicon.vue';
 import { shortLabel, type LinkOption } from '@/lib/analytics';

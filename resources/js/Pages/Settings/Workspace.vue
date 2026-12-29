@@ -15,6 +15,7 @@ import { confirmAction } from '@/lib/confirm';
 import type { SelectOption } from '@/lib/controls';
 import { useShell } from '@/lib/shell';
 import { toast } from '@/lib/toast';
+import { destroy as workspacesDestroy, update as workspacesUpdate } from '@/routes/workspaces';
 import type { Domain, WorkspaceSummary } from '@/types/payloads';
 
 defineOptions({ layout: settingsLayout });
@@ -49,7 +50,7 @@ function save() {
       icon: data.icon || null,
       preferred_domain_id: data.preferred_domain_id || null,
     }))
-    .patch(route('workspaces.update', props.currentWorkspace.id), {
+    .submit(workspacesUpdate(props.currentWorkspace.id), {
       preserveScroll: true,
       onSuccess: () => {
         form.defaults();
@@ -72,7 +73,7 @@ async function destroy() {
     destructive: true,
   });
 
-  if (confirmed) router.delete(route('workspaces.destroy', props.currentWorkspace.id));
+  if (confirmed) router.delete(workspacesDestroy(props.currentWorkspace.id));
 }
 </script>
 

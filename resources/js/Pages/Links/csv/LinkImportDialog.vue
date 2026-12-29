@@ -8,6 +8,9 @@ import Button from '@/Components/ui/Button.vue';
 import Dialog from '@/Components/ui/Dialog.vue';
 import Field from '@/Components/ui/Field.vue';
 import Select from '@/Components/ui/Select.vue';
+import { example as linksImportExample } from '@/routes/links/import';
+import { importMethod as shortLinksImport } from '@/routes/short-links';
+import { preview as shortLinksImportPreview } from '@/routes/short-links/import';
 import type { Domain } from '@/types/payloads';
 
 import {
@@ -62,21 +65,21 @@ function choose(event: Event) {
   preview.value = null;
   result.value = null;
   selection.value = {};
-  submit('short-links.import.preview');
+  submit(shortLinksImportPreview);
 }
 
-function submit(name: 'short-links.import.preview' | 'short-links.import') {
+function submit(action: typeof shortLinksImport | typeof shortLinksImportPreview) {
   if (!file.value || processing.value) return;
 
   const mapping = preview.value ? mappingPayload(selection.value) : undefined;
   router.post(
-    route(name),
+    action(),
     { file: file.value, domain_id: domainId.value || null, ...(mapping ? { mapping } : {}) },
     {
       forceFormData: true,
       preserveScroll: true,
       preserveState: true,
-      only: name === 'short-links.import' ? ['links', 'linksPagination', 'folders', 'tags', 'navigation'] : ['filters'],
+      only: action === shortLinksImport ? ['links', 'linksPagination', 'folders', 'tags', 'navigation'] : ['filters'],
       onStart: () => {
         processing.value = true;
         errors.value = {};
@@ -144,9 +147,7 @@ function badge(row: ImportRow): { variant: 'success' | 'danger' | 'default'; lab
         <div class="space-y-1.5">
           <p>
             Use UTF-8, one link per row and a header row. Up to 1,000 links and 1 MB per file. Start from the
-            <a :href="route('links.import.example')" class="text-accent underline-offset-2 hover:underline"
-              >example file</a
-            >
+            <a :href="linksImportExample.url()" class="text-accent underline-offset-2 hover:underline">example file</a>
             or an Openlink export.
           </p>
           <p>
@@ -172,7 +173,7 @@ function badge(row: ImportRow): { variant: 'success' | 'danger' | 'default'; lab
             size="sm"
             type="button"
             :loading="processing"
-            @click="submit('short-links.import.preview')"
+            @click="submit(shortLinksImportPreview)"
           >
             Update preview
           </Button>
@@ -216,7 +217,7 @@ function badge(row: ImportRow): { variant: 'success' | 'danger' | 'default'; lab
           type="button"
           :loading="processing"
           :disabled="stale || preview.summary.ready === 0"
-          @click="submit('short-links.import')"
+          @click="submit(shortLinksImport)"
         >
           Import {{ preview.summary.ready.toLocaleString() }} link{{ preview.summary.ready === 1 ? '' : 's' }}
         </Button>

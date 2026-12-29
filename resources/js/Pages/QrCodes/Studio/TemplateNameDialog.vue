@@ -7,6 +7,7 @@ import Dialog from '@/Components/ui/Dialog.vue';
 import Field from '@/Components/ui/Field.vue';
 import Input from '@/Components/ui/Input.vue';
 import { toast } from '@/lib/toast';
+import { store as qrCodeTemplatesStore, update as qrCodeTemplatesUpdate } from '@/routes/qr-code-templates';
 
 import type { QrCodeTemplate } from '../types';
 
@@ -42,9 +43,9 @@ function submit() {
   };
 
   if (props.template) {
-    form.transform(({ name }) => ({ name })).patch(route('qr-code-templates.update', props.template.id), options);
+    form.transform(({ name }) => ({ name })).submit(qrCodeTemplatesUpdate(props.template.id), options);
   } else {
-    form.transform((data) => data).post(route('qr-code-templates.store'), options);
+    form.transform((data) => data).submit(qrCodeTemplatesStore(), options);
   }
 }
 </script>

@@ -11,6 +11,7 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { confirmAction } from '@/lib/confirm';
 import { toast } from '@/lib/toast';
 import { templateSummary, type UtmTemplate } from '@/lib/utm';
+import { destroy as utmTemplatesDestroy } from '@/routes/utm-templates';
 
 import UtmTemplateDialog from './UtmTemplateDialog.vue';
 
@@ -36,7 +37,7 @@ async function destroy(template: UtmTemplate) {
 
   if (!confirmed) return;
 
-  router.delete(route('utm-templates.destroy', template.id), {
+  router.delete(utmTemplatesDestroy(template.id), {
     preserveScroll: true,
     onSuccess: () => toast({ title: 'Template deleted' }),
   });

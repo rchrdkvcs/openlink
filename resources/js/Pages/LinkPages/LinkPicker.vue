@@ -5,6 +5,7 @@ import { computed, ref } from 'vue';
 import LinkPageIcon from '@/Components/LinkPages/LinkPageIcon.vue';
 import Input from '@/Components/ui/Input.vue';
 import { displayUrl } from '@/lib/links';
+import { shortLinks as linkPagesShortLinks } from '@/routes/link-pages';
 
 import { useShortLinkSearch } from '../QrCodes/useShortLinkSearch';
 import type { LinkPageShortLinkOption } from './types';
@@ -18,7 +19,7 @@ const props = defineProps<{
 const emit = defineEmits<{ add: [link: LinkPageShortLinkOption] }>();
 
 async function fetchLinks(term: string): Promise<LinkPageShortLinkOption[] | null> {
-  const response = await fetch(route('link-pages.short-links', { search: term }), {
+  const response = await fetch(linkPagesShortLinks.url({ query: { search: term } }), {
     headers: { Accept: 'application/json' },
   });
   if (!response.ok) return null;

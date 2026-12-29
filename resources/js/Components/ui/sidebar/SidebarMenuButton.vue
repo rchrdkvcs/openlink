@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { reactiveOmit } from '@vueuse/core';
-import { TooltipRoot as Tooltip, TooltipContent, TooltipTrigger, TooltipPortal } from 'radix-vue';
+import { TooltipRoot as Tooltip, TooltipContent, TooltipTrigger, TooltipPortal } from 'reka-ui';
 import type { Component } from 'vue';
 
 import type { SidebarMenuButtonProps } from './SidebarMenuButtonChild.vue';

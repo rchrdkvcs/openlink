@@ -9,6 +9,10 @@ import SettingsGroup from '@/Components/ui/SettingsGroup.vue';
 import { settingsLayout } from '@/Layouts/settingsLayout';
 import { relativeTime, shortDate } from '@/lib/datetime';
 import { toast } from '@/lib/toast';
+import {
+  recheck as instanceDiagnosticsRecheck,
+  testMail as instanceDiagnosticsTestMail,
+} from '@/routes/instance-diagnostics';
 
 import {
   attentionSummary,
@@ -45,7 +49,7 @@ function failureMessage(errors: Record<string, string>, fallback: string): strin
 function recheck() {
   rechecking.value = true;
   router.post(
-    route('instance-diagnostics.recheck'),
+    instanceDiagnosticsRecheck(),
     {},
     {
       preserveScroll: true,
@@ -61,7 +65,7 @@ function recheck() {
 function sendTestMail() {
   sendingMail.value = true;
   router.post(
-    route('instance-diagnostics.test-mail'),
+    instanceDiagnosticsTestMail(),
     {},
     {
       preserveScroll: true,

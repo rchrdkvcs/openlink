@@ -15,6 +15,7 @@ import {
   linkDestinations,
 } from '@/lib/destinationHealth';
 import { displayUrl } from '@/lib/links';
+import { store as shortLinksDestinationChecksStore } from '@/routes/short-links/destination-checks';
 import type { ShortLink } from '@/types/shortLinks';
 
 import InspectorRow from './InspectorRow.vue';
@@ -58,7 +59,7 @@ function check() {
   requesting.value = true;
   error.value = null;
   router.post(
-    route('short-links.destination-checks.store', props.link.id),
+    shortLinksDestinationChecksStore(props.link.id),
     {},
     {
       preserveScroll: true,

@@ -7,6 +7,7 @@ import Input from '@/Components/ui/Input.vue';
 import SettingsGroup from '@/Components/ui/SettingsGroup.vue';
 import SettingsRow from '@/Components/ui/SettingsRow.vue';
 import { toast } from '@/lib/toast';
+import { update as passwordUpdate } from '@/routes/password';
 
 const passwordInput = ref<InstanceType<typeof Input> | null>(null);
 const currentPasswordInput = ref<InstanceType<typeof Input> | null>(null);
@@ -18,7 +19,7 @@ const form = useForm({
 });
 
 function updatePassword() {
-  form.put(route('password.update'), {
+  form.submit(passwordUpdate(), {
     preserveScroll: true,
     onSuccess: () => {
       form.reset();

@@ -11,6 +11,13 @@ import Switch from '@/Components/ui/Switch.vue';
 import { confirmAction } from '@/lib/confirm';
 import { relativeTime } from '@/lib/datetime';
 import { toast } from '@/lib/toast';
+import { retry as webhookDeliveriesRetry } from '@/routes/webhook-deliveries';
+import {
+  destroy as webhookEndpointsDestroy,
+  rotateSecret as webhookEndpointsRotateSecret,
+  test as webhookEndpointsTest,
+  update as webhookEndpointsUpdate,
+} from '@/routes/webhook-endpoints';
 import type { WebhookDelivery, WebhookEndpoint, WebhookEventOption } from '@/types/payloads';
 
 import {
@@ -27,7 +34,7 @@ const emit = defineEmits<{ edit: [endpoint: WebhookEndpoint] }>();
 
 function setEnabled(enabled: boolean) {
   router.patch(
-    route('webhook-endpoints.update', props.endpoint.id),
+    webhookEndpointsUpdate(props.endpoint.id),
     { url: props.endpoint.url, events: props.endpoint.events, is_enabled: enabled },
     {
       preserveScroll: true,
@@ -38,7 +45,7 @@ function setEnabled(enabled: boolean) {
 
 function sendTest() {
   router.post(
-    route('webhook-endpoints.test', props.endpoint.id),
+    webhookEndpointsTest(props.endpoint.id),
     {},
     {
       preserveScroll: true,
@@ -58,7 +65,7 @@ async function rotateSecret() {
 
   if (!confirmed) return;
 
-  router.post(route('webhook-endpoints.rotate-secret', props.endpoint.id), {}, { preserveScroll: true });
+  router.post(webhookEndpointsRotateSecret(props.endpoint.id), {}, { preserveScroll: true });
 }
 
 async function destroy() {
@@ -71,7 +78,7 @@ async function destroy() {
 
   if (!confirmed) return;
 
-  router.delete(route('webhook-endpoints.destroy', props.endpoint.id), {
+  router.delete(webhookEndpointsDestroy(props.endpoint.id), {
     preserveScroll: true,
     onSuccess: () => toast({ title: 'Endpoint deleted' }),
   });
@@ -79,7 +86,7 @@ async function destroy() {
 
 function retry(delivery: WebhookDelivery) {
   router.post(
-    route('webhook-deliveries.retry', delivery.id),
+    webhookDeliveriesRetry(delivery.id),
     {},
     {
       preserveScroll: true,

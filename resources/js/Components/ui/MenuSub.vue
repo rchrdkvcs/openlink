@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ChevronRight } from '@lucide/vue';
-import { DropdownMenuPortal, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger } from 'radix-vue';
+import { DropdownMenuPortal, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger } from 'reka-ui';
 
 import { cn } from '@/lib/utils';
 
@@ -30,7 +30,7 @@ withDefaults(
         :collision-padding="8"
         :class="
           cn(
-            'z-[91] max-h-[min(var(--radix-dropdown-menu-content-available-height),18rem)] overflow-y-auto rounded-xl bg-overlay p-1 shadow-popover outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
+            'z-[91] max-h-[min(var(--reka-dropdown-menu-content-available-height),18rem)] overflow-y-auto rounded-xl bg-overlay p-1 shadow-popover outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0',
             width,
             contentClass,
           )

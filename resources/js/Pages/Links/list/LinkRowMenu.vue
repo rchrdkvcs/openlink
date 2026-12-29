@@ -12,7 +12,7 @@ import {
   QrCode,
   Trash2,
 } from '@lucide/vue';
-import { DropdownMenuPortal, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger } from 'radix-vue';
+import { DropdownMenuPortal, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger } from 'reka-ui';
 
 import Menu from '@/Components/ui/Menu.vue';
 import MenuItem from '@/Components/ui/MenuItem.vue';

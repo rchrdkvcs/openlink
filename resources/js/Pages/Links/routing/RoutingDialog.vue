@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { DialogContent, DialogDescription, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from 'radix-vue';
+import { DialogContent, DialogDescription, DialogOverlay, DialogPortal, DialogRoot, DialogTitle } from 'reka-ui';
 import { watch } from 'vue';
 
 const props = withDefaults(defineProps<{ open: boolean; title: string; description?: string; alert?: boolean }>(), {

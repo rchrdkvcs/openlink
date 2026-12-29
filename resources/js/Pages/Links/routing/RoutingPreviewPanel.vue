@@ -21,6 +21,7 @@ import {
   ruleStatus,
   skippedReason,
 } from '@/lib/routing/preview';
+import { routingPreview as shortLinksRoutingPreview } from '@/routes/short-links';
 import type { RoutingSchema } from '@/types/shortLinks';
 
 import { linkStatusLabel } from '../linkStatus';
@@ -101,7 +102,7 @@ async function run() {
   requestedTime.value = context.value.occurred_at;
 
   try {
-    const response = await fetchJson<RoutingPreview>(route('short-links.routing-preview', props.linkId), {
+    const response = await fetchJson<RoutingPreview>(shortLinksRoutingPreview.url(props.linkId), {
       method: 'POST',
       body: JSON.stringify(previewRequest(context.value, props.draft)),
     });

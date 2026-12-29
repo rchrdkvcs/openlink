@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 import { initialEditorFields } from './qrForm';
 import {
@@ -61,10 +61,6 @@ const linkSummary: ReadabilitySummary['short_link'] = {
   successful_visits: 0,
   has_password: false,
 };
-
-beforeAll(() => {
-  vi.stubGlobal('route', (name: string, token: string) => `/qr-codes/${token}/${name.split('.').pop()}`);
-});
 
 describe('readabilityBody', () => {
   it('sends the export size, print width, draft appearance, and native payload in the request body', () => {

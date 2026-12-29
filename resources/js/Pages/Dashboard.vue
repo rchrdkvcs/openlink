@@ -9,6 +9,7 @@ import UserAvatar from '@/Components/UserAvatar.vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { greetingFor } from '@/lib/greetings';
 import { useShell } from '@/lib/shell';
+import { index as linksIndex } from '@/routes/links';
 import type { Domain, Folder } from '@/types/payloads';
 
 import MonthlyInsights from './Dashboard/MonthlyInsights.vue';
@@ -31,7 +32,7 @@ const firstName = computed(() => user.value.name.split(' ')[0]);
 const greeting = greetingFor(firstName.value);
 
 function openLink(id: number) {
-  router.visit(route('links.index', { link: id }));
+  router.visit(linksIndex({ query: { link: id } }));
 }
 
 function onEdit(link: ComposerLink) {

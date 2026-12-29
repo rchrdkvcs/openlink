@@ -9,7 +9,9 @@ import Menu from '@/Components/ui/Menu.vue';
 import MenuItem from '@/Components/ui/MenuItem.vue';
 import MenuSeparator from '@/Components/ui/MenuSeparator.vue';
 import { SidebarMenu, SidebarMenuItem, useSidebar } from '@/Components/ui/sidebar';
+import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import { useShell } from '@/lib/shell';
+import { index as linksIndex } from '@/routes/links';
 
 const { setOpen, isMobile } = useSidebar();
 
@@ -17,9 +19,10 @@ function expandFolders() {
   if (!isMobile.value) setOpen(true);
 }
 
-const { navigation, canManage, query, isCurrentRoute } = useShell();
+const { navigation, canManage, query } = useShell();
+const { isCurrentUrl } = useCurrentUrl();
 
-const onLinks = computed(() => isCurrentRoute('links.index'));
+const onLinks = computed(() => isCurrentUrl(linksIndex()));
 const activeFolder = computed(() => (onLinks.value ? (query.value.get('folder') ?? '') : null));
 const activeStatus = computed(() => (onLinks.value ? (query.value.get('status') ?? '') : null));
 
@@ -84,7 +87,7 @@ const { dropKey, onDragOver, onDragLeave, onDrop } = useLinkDrop();
         <SidebarItem
           v-else
           as="div"
-          :href="route('links.index', { folder: folder.id })"
+          :href="linksIndex({ query: { folder: folder.id } })"
           :icon="activeFolder === String(folder.id) ? FolderOpen : Folder"
           :label="folder.name"
           :count="folder.links_count"
@@ -143,7 +146,7 @@ const { dropKey, onDragOver, onDragLeave, onDrop } = useLinkDrop();
 
       <template v-if="folders.length">
         <SidebarItem
-          :href="route('links.index', { folder: 'unfiled' })"
+          :href="linksIndex({ query: { folder: 'unfiled' } })"
           :icon="Inbox"
           label="Unfiled"
           :count="navigation?.unfiled_count ?? 0"
@@ -156,7 +159,7 @@ const { dropKey, onDragOver, onDragLeave, onDrop } = useLinkDrop();
       </template>
       <SidebarItem
         v-if="(navigation?.archived_count ?? 0) > 0"
-        :href="route('links.index', { status: 'archived' })"
+        :href="linksIndex({ query: { status: 'archived' } })"
         :icon="Archive"
         label="Archived"
         :count="navigation?.archived_count ?? 0"

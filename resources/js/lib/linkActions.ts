@@ -3,12 +3,20 @@ import { router } from '@inertiajs/vue3';
 import { confirmAction } from '@/lib/confirm';
 import { displayUrl } from '@/lib/links';
 import { toast } from '@/lib/toast';
+import { store as qrCodesStore } from '@/routes/qr-codes';
+import {
+  archive as shortLinksArchive,
+  bulk as shortLinksBulk,
+  destroy as shortLinksDestroy,
+  move as shortLinksMove,
+  unarchive as shortLinksUnarchive,
+} from '@/routes/short-links';
 
 type LinkRef = { id: number; slug: string; short_url: string };
 
 export function createQrCodeFor(link: LinkRef) {
   router.post(
-    route('qr-codes.store'),
+    qrCodesStore(),
     { name: link.slug, short_link_id: link.id },
     {
       onError: (errors) => toast({ title: Object.values(errors)[0] ?? 'Could not create the QR code', tone: 'danger' }),
@@ -18,7 +26,7 @@ export function createQrCodeFor(link: LinkRef) {
 
 export function moveLinkToFolder(link: { id: number }, folderId: number | null, folderName?: string) {
   router.post(
-    route('short-links.move', link.id),
+    shortLinksMove(link.id),
     { folder_id: folderId },
     {
       preserveScroll: true,
@@ -30,7 +38,7 @@ export function moveLinkToFolder(link: { id: number }, folderId: number | null, 
 
 export function archiveLink(link: LinkRef, onSuccess?: () => void) {
   router.post(
-    route('short-links.archive', link.id),
+    shortLinksArchive(link.id),
     {},
     {
       preserveScroll: true,
@@ -45,7 +53,7 @@ export function archiveLink(link: LinkRef, onSuccess?: () => void) {
 
 export function unarchiveLink(link: LinkRef & { revision: number }, onSuccess?: () => void) {
   router.post(
-    route('short-links.unarchive', link.id),
+    shortLinksUnarchive(link.id),
     { expected_revision: link.revision },
     {
       preserveScroll: true,
@@ -70,7 +78,7 @@ export async function deleteLink(link: LinkRef, onSuccess?: () => void) {
 
   if (!confirmed) return;
 
-  router.delete(route('short-links.destroy', link.id), {
+  router.delete(shortLinksDestroy(link.id), {
     preserveScroll: true,
     preserveState: true,
     onSuccess: () => {
@@ -94,7 +102,7 @@ function bulkFailure(description: string) {
 }
 
 export function bulkUpdateLinks(request: BulkLinkRequest, callbacks: { onSuccess: () => void; onFinish?: () => void }) {
-  router.post(route('short-links.bulk'), request, {
+  router.post(shortLinksBulk(), request, {
     preserveScroll: true,
     preserveState: true,
     onSuccess: callbacks.onSuccess,

@@ -8,6 +8,7 @@ import { formatCompact } from '@/lib/analytics';
 import { relativeTime } from '@/lib/datetime';
 import { displayUrl } from '@/lib/links';
 import { copyToClipboard } from '@/lib/toast';
+import { index as linksIndex } from '@/routes/links';
 
 import type { RecentLink } from './types';
 
@@ -21,7 +22,7 @@ const emit = defineEmits<{ open: [id: number] }>();
     <div class="mb-3 flex items-end justify-between px-1">
       <h2 class="text-[15px] font-semibold tracking-[-0.01em]">Recent links</h2>
       <Link
-        :href="route('links.index')"
+        :href="linksIndex()"
         class="inline-flex items-center gap-1 text-[13px] font-medium text-muted transition-colors hover:text-foreground"
       >
         All {{ total.toLocaleString() }} links <ArrowRight class="h-3.5 w-3.5" />

@@ -16,6 +16,7 @@ import { settingsLayout } from '@/Layouts/settingsLayout';
 import { domainEdge } from '@/lib/domains';
 import { useShell } from '@/lib/shell';
 import { toast } from '@/lib/toast';
+import { update as instanceSettingsUpdate } from '@/routes/instance-settings';
 
 import { instanceSettingsFields, registrationDescription, registrationModes, retentionHint } from './instanceSettings';
 import type { UpdateStatus } from './instanceUpdates';
@@ -39,7 +40,7 @@ const isInstanceAdmin = computed(() => Object.keys(props.settings).length > 0);
 const settingsForm = useForm(instanceSettingsFields(props.settings));
 
 function updateSettings() {
-  settingsForm.patch(route('instance-settings.update'), {
+  settingsForm.submit(instanceSettingsUpdate(), {
     preserveScroll: true,
     onSuccess: () => {
       settingsForm.defaults();

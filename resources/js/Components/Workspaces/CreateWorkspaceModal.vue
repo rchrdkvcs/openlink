@@ -13,6 +13,8 @@ import WorkspaceIconPicker from '@/Components/Workspaces/WorkspaceIconPicker.vue
 import { fetchJson, HttpError } from '@/lib/http';
 import { type AssignableRole, defaultInviteRole, roleOptions } from '@/lib/permissions';
 import { copyToClipboard } from '@/lib/toast';
+import { store as inviteLinksStore } from '@/routes/invite-links';
+import { store as workspacesStore } from '@/routes/workspaces';
 import type { PageProps } from '@/types';
 import type { WorkspaceSummary } from '@/types/payloads';
 
@@ -47,7 +49,7 @@ function submit() {
       name: data.name,
       icon: data.icon || null,
     }))
-    .post(route('workspaces.store'), {
+    .submit(workspacesStore(), {
       preserveScroll: true,
       onSuccess: () => {
         createdWorkspace.value = page.props.currentWorkspace ?? null;
@@ -63,7 +65,7 @@ async function generateInvite() {
   inviteError.value = null;
 
   try {
-    const payload = await fetchJson<{ url: string }>(route('invite-links.store'), {
+    const payload = await fetchJson<{ url: string }>(inviteLinksStore.url(), {
       method: 'POST',
       headers: { 'X-Workspace-Id': String(createdWorkspace.value.id) },
       body: JSON.stringify({ role: inviteRole.value }),

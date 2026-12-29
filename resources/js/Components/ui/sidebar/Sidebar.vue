@@ -6,7 +6,7 @@ import {
   DialogPortal,
   DialogTitle,
   DialogDescription,
-} from 'radix-vue';
+} from 'reka-ui';
 
 import { cn } from '@/lib/utils';
 

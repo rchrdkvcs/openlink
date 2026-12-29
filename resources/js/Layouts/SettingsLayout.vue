@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
+import { type InertiaLinkProps, Link } from '@inertiajs/vue3';
 import {
   Activity,
   Building2,
@@ -16,13 +16,25 @@ import {
 } from '@lucide/vue';
 import { computed } from 'vue';
 
+import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import { useShell } from '@/lib/shell';
+import { index as domainsIndex } from '@/routes/domains';
+import { index as membersIndex } from '@/routes/members';
+import { edit as profileEdit } from '@/routes/profile';
+import {
+  diagnostics as settingsDiagnostics,
+  index as settingsIndex,
+  summaries as settingsSummaries,
+  webhooks as settingsWebhooks,
+  workspace as settingsWorkspace,
+} from '@/routes/settings';
 
-const { user, canManage, query, isCurrentRoute } = useShell();
+const { user, canManage, query } = useShell();
+const { isCurrentUrl, isCurrentOrParentUrl } = useCurrentUrl();
 
-type NavItem = { label: string; href: string; icon: unknown; active: boolean };
+type NavItem = { label: string; href: NonNullable<InertiaLinkProps['href']>; icon: unknown; active: boolean };
 
-const accountTab = computed(() => (isCurrentRoute('profile.edit') ? (query.value.get('tab') ?? 'profile') : null));
+const accountTab = computed(() => (isCurrentUrl(profileEdit()) ? (query.value.get('tab') ?? 'profile') : null));
 
 const groups = computed(() => {
   const result: { label: string; items: NavItem[] }[] = [];
@@ -33,23 +45,23 @@ const groups = computed(() => {
       items: [
         {
           label: 'General',
-          href: route('settings.workspace'),
+          href: settingsWorkspace(),
           icon: Building2,
-          active: isCurrentRoute('settings.workspace'),
+          active: isCurrentUrl(settingsWorkspace()),
         },
-        { label: 'Domains', href: route('domains.index'), icon: Globe2, active: isCurrentRoute('domains.*') },
-        { label: 'Members', href: route('members.index'), icon: Users, active: isCurrentRoute('members.*') },
+        { label: 'Domains', href: domainsIndex(), icon: Globe2, active: isCurrentOrParentUrl(domainsIndex()) },
+        { label: 'Members', href: membersIndex(), icon: Users, active: isCurrentOrParentUrl(membersIndex()) },
         {
           label: 'Webhooks',
-          href: route('settings.webhooks'),
+          href: settingsWebhooks(),
           icon: Webhook,
-          active: isCurrentRoute('settings.webhooks'),
+          active: isCurrentUrl(settingsWebhooks()),
         },
         {
           label: 'Weekly summary',
-          href: route('settings.summaries'),
+          href: settingsSummaries(),
           icon: Mail,
-          active: isCurrentRoute('settings.summaries'),
+          active: isCurrentUrl(settingsSummaries()),
         },
       ],
     });
@@ -60,31 +72,31 @@ const groups = computed(() => {
     items: [
       {
         label: 'Profile',
-        href: route('profile.edit', { tab: 'profile' }),
+        href: profileEdit({ query: { tab: 'profile' } }),
         icon: User,
         active: accountTab.value === 'profile',
       },
       {
         label: 'Sign-in methods',
-        href: route('profile.edit', { tab: 'connected-identities' }),
+        href: profileEdit({ query: { tab: 'connected-identities' } }),
         icon: LinkIcon,
         active: accountTab.value === 'connected-identities',
       },
       {
         label: 'Security',
-        href: route('profile.edit', { tab: 'security' }),
+        href: profileEdit({ query: { tab: 'security' } }),
         icon: ShieldCheck,
         active: accountTab.value === 'security',
       },
       {
         label: 'API tokens',
-        href: route('profile.edit', { tab: 'api-tokens' }),
+        href: profileEdit({ query: { tab: 'api-tokens' } }),
         icon: KeyRound,
         active: accountTab.value === 'api-tokens',
       },
       {
         label: 'Delete account',
-        href: route('profile.edit', { tab: 'danger-zone' }),
+        href: profileEdit({ query: { tab: 'danger-zone' } }),
         icon: TriangleAlert,
         active: accountTab.value === 'danger-zone',
       },
@@ -97,15 +109,15 @@ const groups = computed(() => {
       items: [
         {
           label: 'Instance settings',
-          href: route('settings.index'),
+          href: settingsIndex(),
           icon: Server,
-          active: isCurrentRoute('settings.index'),
+          active: isCurrentUrl(settingsIndex()),
         },
         {
           label: 'Diagnostics',
-          href: route('settings.diagnostics'),
+          href: settingsDiagnostics(),
           icon: Activity,
-          active: isCurrentRoute('settings.diagnostics'),
+          active: isCurrentUrl(settingsDiagnostics()),
         },
       ],
     });

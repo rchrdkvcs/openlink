@@ -10,6 +10,11 @@ import { fetchJson } from '@/lib/http';
 import { useShell } from '@/lib/shell';
 import { actionLabel, actorLabel, channelLabel, describeChange, revisionSummary } from '@/lib/shortLinks/history';
 import { toast } from '@/lib/toast';
+import {
+  index as shortLinksRevisionsIndex,
+  restore as shortLinksRevisionsRestore,
+  show as shortLinksRevisionsShow,
+} from '@/routes/short-links/revisions';
 import type { LinkRevision, LinkRevisionDetail, LinkRevisionPage, ShortLink } from '@/types/shortLinks';
 
 const props = defineProps<{ link: ShortLink; hasUnsavedChanges: boolean }>();
@@ -36,9 +41,7 @@ async function load(nextPage: number) {
   loading.value = true;
   failed.value = false;
   try {
-    const result = await fetchJson<LinkRevisionPage>(
-      `${route('short-links.revisions.index', props.link.id)}?page=${nextPage}`,
-    );
+    const result = await fetchJson<LinkRevisionPage>(`${shortLinksRevisionsIndex.url(props.link.id)}?page=${nextPage}`);
     if (version !== requestVersion) return;
     revisions.value = nextPage === 1 ? result.data : [...revisions.value, ...result.data];
     page.value = result.meta.current_page;
@@ -80,9 +83,7 @@ async function showPreview(number: number) {
   }
   previewing.value = number;
   try {
-    const result = await fetchJson<{ data: LinkRevisionDetail }>(
-      route('short-links.revisions.show', [props.link.id, number]),
-    );
+    const result = await fetchJson<{ data: LinkRevisionDetail }>(shortLinksRevisionsShow.url([props.link.id, number]));
     if (version === previewVersion) preview.value = result.data;
   } catch {
     if (version !== previewVersion) return;
@@ -112,7 +113,7 @@ async function restore(number: number) {
 
   restoring.value = true;
   router.post(
-    route('short-links.revisions.restore', [props.link.id, number]),
+    shortLinksRevisionsRestore([props.link.id, number]),
     { expected_revision: props.link.revision },
     {
       preserveScroll: true,

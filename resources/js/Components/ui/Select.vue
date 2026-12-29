@@ -13,7 +13,7 @@ import {
   SelectTrigger,
   SelectValue,
   SelectViewport,
-} from 'radix-vue';
+} from 'reka-ui';
 import { computed, inject } from 'vue';
 
 import { controlVariants, type ControlSize, type SelectOption } from '@/lib/controls';
@@ -67,7 +67,7 @@ function select(key: string) {
       <SelectContent
         position="popper"
         :side-offset="5"
-        class="z-[95] max-h-[min(var(--radix-select-content-available-height),20rem)] max-w-[min(32rem,calc(100vw-2rem))] min-w-[var(--radix-select-trigger-width)] overflow-hidden rounded-xl bg-overlay p-1 shadow-popover"
+        class="z-[95] max-h-[min(var(--reka-select-content-available-height),20rem)] max-w-[min(32rem,calc(100vw-2rem))] min-w-[var(--reka-select-trigger-width)] overflow-hidden rounded-xl bg-overlay p-1 shadow-popover"
       >
         <SelectScrollUpButton class="flex justify-center py-1 text-muted"
           ><ChevronUp class="h-4 w-4"

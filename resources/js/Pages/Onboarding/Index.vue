@@ -13,6 +13,7 @@ import Select from '@/Components/ui/Select.vue';
 import Toaster from '@/Components/ui/Toaster.vue';
 import { displayUrl } from '@/lib/links';
 import { roleDescriptions, roleLabel, roleOptions } from '@/lib/permissions';
+import { dashboard } from '@/routes';
 
 import OnboardingPreview from './OnboardingPreview.vue';
 import OnboardingProgress from './OnboardingProgress.vue';
@@ -192,9 +193,7 @@ const workspaceName = computed(() => props.workspace?.name ?? workspaceForm.name
 
             <p v-if="step === 1" class="mt-6 text-[13px] text-muted">
               Joining a team? Ask a teammate for an invite link, or
-              <Link
-                :href="route('dashboard')"
-                class="font-medium text-foreground hover:underline hover:underline-offset-4"
+              <Link :href="dashboard()" class="font-medium text-foreground hover:underline hover:underline-offset-4"
                 >go to Home</Link
               >.
             </p>

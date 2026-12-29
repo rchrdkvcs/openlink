@@ -58,7 +58,6 @@ async function render(status: ShortLink['status'] = 'archived') {
 
 beforeEach(() => {
   editable.value = true;
-  vi.stubGlobal('route', () => '/favicons');
 });
 
 describe('Archived link actions', () => {

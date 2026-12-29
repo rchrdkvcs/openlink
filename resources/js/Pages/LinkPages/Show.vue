@@ -15,6 +15,7 @@ import Textarea from '@/Components/ui/Textarea.vue';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { useShell } from '@/lib/shell';
 import { toast } from '@/lib/toast';
+import { index as linkPagesIndex, update as linkPagesUpdate } from '@/routes/link-pages';
 
 import DisplaySettings from './DisplaySettings.vue';
 import LinkPageActions from './LinkPageActions.vue';
@@ -101,7 +102,7 @@ function save() {
 
   form
     .transform((data) => ({ ...data, items: toItemsPayload(data.items), _method: 'patch' }))
-    .post(route('link-pages.update', props.linkPage.id), {
+    .post(linkPagesUpdate.url(props.linkPage.id), {
       forceFormData: true,
       preserveScroll: true,
       onSuccess: () => {
@@ -125,7 +126,7 @@ function discard() {
     <PageHeader :title="linkPage.name">
       <template #eyebrow>
         <Link
-          :href="route('link-pages.index')"
+          :href="linkPagesIndex()"
           class="mb-1 inline-flex items-center gap-1 text-xs font-medium text-faint transition-colors hover:text-foreground"
         >
           <ArrowLeft class="h-3.5 w-3.5" /> Link pages

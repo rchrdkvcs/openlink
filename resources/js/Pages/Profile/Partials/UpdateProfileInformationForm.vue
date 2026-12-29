@@ -7,6 +7,8 @@ import Input from '@/Components/ui/Input.vue';
 import SettingsGroup from '@/Components/ui/SettingsGroup.vue';
 import SettingsRow from '@/Components/ui/SettingsRow.vue';
 import { toast } from '@/lib/toast';
+import { update as profileUpdate } from '@/routes/profile';
+import { send as verificationSend } from '@/routes/verification';
 import type { PageProps } from '@/types';
 
 defineProps<{
@@ -23,7 +25,7 @@ const form = useForm({
 });
 
 function save() {
-  form.patch(route('profile.update'), {
+  form.submit(profileUpdate(), {
     preserveScroll: true,
     onSuccess: () => {
       form.defaults();
@@ -58,7 +60,7 @@ function save() {
         </p>
         <p v-else class="text-warning">Your email address is not verified.</p>
         <Link
-          :href="route('verification.send')"
+          :href="verificationSend()"
           method="post"
           as="button"
           class="rounded-md text-left font-medium text-accent underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none"

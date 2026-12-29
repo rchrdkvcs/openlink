@@ -9,6 +9,7 @@ import SettingsRow from '@/Components/ui/SettingsRow.vue';
 import { confirmAction } from '@/lib/confirm';
 import { relativeTime } from '@/lib/datetime';
 import { copyToClipboard, toast } from '@/lib/toast';
+import { destroy as profileApiTokensDestroy, store as profileApiTokensStore } from '@/routes/profile/api-tokens';
 
 type ApiToken = {
   id: number;
@@ -26,7 +27,7 @@ defineProps<{
 const form = useForm({ name: '' });
 
 function createToken() {
-  form.post(route('profile.api-tokens.store'), {
+  form.submit(profileApiTokensStore(), {
     preserveScroll: true,
     onSuccess: () => form.reset(),
   });
@@ -42,7 +43,7 @@ async function revoke(token: ApiToken) {
 
   if (!confirmed) return;
 
-  router.delete(route('profile.api-tokens.destroy', token.id), {
+  router.delete(profileApiTokensDestroy(token.id), {
     preserveScroll: true,
     onSuccess: () => toast({ title: 'Token revoked', tone: 'success' }),
   });

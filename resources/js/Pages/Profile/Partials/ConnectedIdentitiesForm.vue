@@ -9,6 +9,8 @@ import SettingsRow from '@/Components/ui/SettingsRow.vue';
 import UserAvatar from '@/Components/UserAvatar.vue';
 import { confirmAction } from '@/lib/confirm';
 import { toast } from '@/lib/toast';
+import { redirect as oauthRedirect } from '@/routes/oauth';
+import { destroy as profileConnectedIdentitiesDestroy } from '@/routes/profile/connected-identities';
 
 type ConnectedIdentity = {
   id: number;
@@ -51,7 +53,7 @@ async function unlink(identity: ConnectedIdentity) {
 
   if (!confirmed) return;
 
-  router.delete(route('profile.connected-identities.destroy', identity.id), {
+  router.delete(profileConnectedIdentitiesDestroy(identity.id), {
     preserveScroll: true,
     onSuccess: () => toast({ title: `${label} disconnected`, tone: 'success' }),
   });
@@ -92,7 +94,7 @@ const connectClass =
       <div class="flex sm:justify-end">
         <a
           v-if="item.enabled"
-          :href="route('oauth.redirect', { provider: item.provider, intent: 'link' })"
+          :href="oauthRedirect.url(item.provider, { query: { intent: 'link' } })"
           :class="connectClass"
         >
           Connect

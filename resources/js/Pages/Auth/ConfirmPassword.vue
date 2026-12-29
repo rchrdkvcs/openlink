@@ -8,6 +8,7 @@ import Button from '@/Components/ui/Button.vue';
 import Field from '@/Components/ui/Field.vue';
 import PasswordInput from '@/Components/ui/PasswordInput.vue';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
+import { store as passwordConfirmStore } from '@/routes/password/confirm';
 
 defineOptions({ layout: GuestLayout });
 
@@ -16,7 +17,7 @@ const form = useForm({
 });
 
 const submit = () => {
-  form.post(route('password.confirm'), {
+  form.submit(passwordConfirmStore(), {
     onFinish: () => {
       form.reset();
     },

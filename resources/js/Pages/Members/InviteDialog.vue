@@ -8,6 +8,7 @@ import Dialog from '@/Components/ui/Dialog.vue';
 import SegmentedControl from '@/Components/ui/SegmentedControl.vue';
 import { type AssignableRole, defaultInviteRole, roleDescriptions, roleLabel } from '@/lib/permissions';
 import { copyToClipboard, toast } from '@/lib/toast';
+import { store as inviteLinksStore } from '@/routes/invite-links';
 import type { InviteLink } from '@/types/payloads';
 
 import { expiryOptions, inviteLinkRequest, usesOptions } from './inviteLinks';
@@ -36,7 +37,7 @@ function submit() {
 
   form
     .transform((data) => inviteLinkRequest(data))
-    .post(route('invite-links.store'), {
+    .submit(inviteLinksStore(), {
       preserveScroll: true,
       onSuccess: () => {
         form.reset();

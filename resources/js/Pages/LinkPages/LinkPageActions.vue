@@ -6,6 +6,11 @@ import Button from '@/Components/ui/Button.vue';
 import { confirmAction } from '@/lib/confirm';
 import { useShell } from '@/lib/shell';
 import { copyToClipboard, toast } from '@/lib/toast';
+import {
+  destroy as linkPagesDestroy,
+  publish as linkPagesPublish,
+  unpublish as linkPagesUnpublish,
+} from '@/routes/link-pages';
 
 import type { LinkPageSummary } from './types';
 
@@ -18,7 +23,7 @@ const { canEdit } = useShell();
 
 function setPublished(published: boolean) {
   router.post(
-    route(published ? 'link-pages.publish' : 'link-pages.unpublish', props.linkPage.id),
+    (published ? linkPagesPublish : linkPagesUnpublish)(props.linkPage.id),
     {},
     {
       preserveScroll: true,
@@ -34,7 +39,7 @@ async function destroy() {
     confirmLabel: 'Delete link page',
     destructive: true,
   });
-  if (confirmed) router.delete(route('link-pages.destroy', props.linkPage.id));
+  if (confirmed) router.delete(linkPagesDestroy(props.linkPage.id));
 }
 </script>
 

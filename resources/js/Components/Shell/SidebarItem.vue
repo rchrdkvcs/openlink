@@ -1,11 +1,11 @@
 <script setup lang="ts">
-import { Link } from '@inertiajs/vue3';
+import { type InertiaLinkProps, Link } from '@inertiajs/vue3';
 
 import { SidebarMenuButton, SidebarMenuItem } from '@/Components/ui/sidebar';
 
 withDefaults(
   defineProps<{
-    href: string;
+    href: NonNullable<InertiaLinkProps['href']>;
     icon?: unknown;
     label: string;
     active?: boolean;

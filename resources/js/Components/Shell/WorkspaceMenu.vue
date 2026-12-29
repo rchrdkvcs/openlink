@@ -8,31 +8,48 @@ import MenuItem from '@/Components/ui/MenuItem.vue';
 import MenuLabel from '@/Components/ui/MenuLabel.vue';
 import MenuSeparator from '@/Components/ui/MenuSeparator.vue';
 import WorkspaceAvatar from '@/Components/WorkspaceAvatar.vue';
+import { useCurrentUrl } from '@/composables/useCurrentUrl';
 import { useShell } from '@/lib/shell';
+import { index as analyticsIndex } from '@/routes/analytics';
+import { index as destinationIssuesIndex } from '@/routes/destination-issues';
+import { index as domainsIndex } from '@/routes/domains';
+import { index as linksIndex } from '@/routes/links';
+import { index as membersIndex } from '@/routes/members';
+import { index as qrCodesIndex } from '@/routes/qr-codes';
+import {
+  index as settingsIndex,
+  webhooks as settingsWebhooks,
+  workspace as settingsWorkspace,
+} from '@/routes/settings';
+import { index as utmTemplatesIndex } from '@/routes/utm-templates';
+import { switchMethod as workspacesSwitch } from '@/routes/workspaces';
 
 const emit = defineEmits<{ create: [] }>();
 
-const { workspace, workspaces, canManage, isCurrentRoute } = useShell();
+const { workspace, workspaces, canManage } = useShell();
+const { isCurrentUrl, isCurrentOrParentUrl } = useCurrentUrl();
 
 const switchDestination = computed(() => {
+  if (isCurrentUrl(settingsIndex())) return 'settings.index';
+
   const sections = [
-    ['links.*', 'links.index'],
-    ['qr-codes.*', 'qr-codes.index'],
-    ['utm-templates.*', 'utm-templates.index'],
-    ['analytics.*', 'analytics.index'],
-    ['domains.*', 'domains.index'],
-    ['members.*', 'members.index'],
-    ['settings.workspace', 'settings.workspace'],
-    ['settings.webhooks', 'settings.webhooks'],
-    ['settings.index', 'settings.index'],
+    { href: destinationIssuesIndex(), destination: 'dashboard' },
+    { href: linksIndex(), destination: 'links.index' },
+    { href: qrCodesIndex(), destination: 'qr-codes.index' },
+    { href: utmTemplatesIndex(), destination: 'utm-templates.index' },
+    { href: analyticsIndex(), destination: 'analytics.index' },
+    { href: domainsIndex(), destination: 'domains.index' },
+    { href: membersIndex(), destination: 'members.index' },
+    { href: settingsWorkspace(), destination: 'settings.workspace' },
+    { href: settingsWebhooks(), destination: 'settings.webhooks' },
   ];
 
-  return sections.find(([pattern]) => isCurrentRoute(pattern))?.[1] ?? 'dashboard';
+  return sections.find(({ href }) => isCurrentOrParentUrl(href))?.destination ?? 'dashboard';
 });
 
 function switchTo(id: number) {
   if (id === workspace.value?.id) return;
-  router.post(route('workspaces.switch', id), { destination: switchDestination.value }, { preserveState: false });
+  router.post(workspacesSwitch(id), { destination: switchDestination.value }, { preserveState: false });
 }
 </script>
 
@@ -69,9 +86,9 @@ function switchTo(id: number) {
     <MenuItem :icon="Plus" @select="emit('create')">New workspace</MenuItem>
     <template v-if="canManage">
       <MenuSeparator />
-      <MenuItem :icon="Settings" @select="router.visit(route('settings.workspace'))">Workspace settings</MenuItem>
-      <MenuItem :icon="Globe2" @select="router.visit(route('domains.index'))">Domains</MenuItem>
-      <MenuItem :icon="UserPlus" @select="router.visit(route('members.index'))">Members &amp; invites</MenuItem>
+      <MenuItem :icon="Settings" @select="router.visit(settingsWorkspace())">Workspace settings</MenuItem>
+      <MenuItem :icon="Globe2" @select="router.visit(domainsIndex())">Domains</MenuItem>
+      <MenuItem :icon="UserPlus" @select="router.visit(membersIndex())">Members &amp; invites</MenuItem>
     </template>
   </Menu>
 </template>

@@ -9,11 +9,12 @@ import {
   type AppliedFilters,
 } from '@/lib/analyticsFilters';
 import { useServerFilters } from '@/lib/useServerFilters';
+import { exportMethod as analyticsExport, index as analyticsIndex } from '@/routes/analytics';
 
 export function useAnalyticsFilters(applied: AppliedFilters) {
   const initial = initialFilterState(applied);
   const { filters, loading, reload, update } = useServerFilters({
-    url: () => route('analytics.index'),
+    url: () => analyticsIndex.url(),
     source: () => initial,
     only: ['report', 'filters', 'unavailableFilters', 'activeView'],
     debounced: ['range', ...FILTER_KEYS],
@@ -32,7 +33,7 @@ export function useAnalyticsFilters(applied: AppliedFilters) {
   }
 
   function exportCsv() {
-    window.location.href = route('analytics.export') + '?' + new URLSearchParams(filterQuery(filters.value)).toString();
+    window.location.href = analyticsExport.url() + '?' + new URLSearchParams(filterQuery(filters.value)).toString();
   }
 
   return {

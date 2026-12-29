@@ -10,6 +10,8 @@ import Input from '@/Components/ui/Input.vue';
 import { settingsLayout } from '@/Layouts/settingsLayout';
 import { domainEdge, setupDescription, setupStep } from '@/lib/domains';
 import { useShell } from '@/lib/shell';
+import { index as domainsIndex, store as domainsStore } from '@/routes/domains';
+import { index as linksIndex } from '@/routes/links';
 import type { DomainSetup } from '@/types/payloads';
 
 import DnsRecordsStep from './DnsRecordsStep.vue';
@@ -29,7 +31,7 @@ const pageDescription = computed(() => setupDescription(step.value));
 const hostnameForm = useForm({ hostname: '' });
 
 function submitHostname() {
-  hostnameForm.post(route('domains.store'));
+  hostnameForm.submit(domainsStore());
 }
 </script>
 
@@ -38,7 +40,7 @@ function submitHostname() {
 
   <SettingsPage :title="pageTitle" :description="pageDescription">
     <template #actions>
-      <Link :href="route('domains.index')">
+      <Link :href="domainsIndex()">
         <Button variant="ghost" size="sm" type="button"><ArrowLeft class="h-4 w-4" /> Domains</Button>
       </Link>
     </template>
@@ -84,10 +86,8 @@ function submitHostname() {
         <h2 class="mt-4 text-[15px] font-semibold text-foreground">{{ domain.hostname }} is ready</h2>
         <p class="mt-1 max-w-sm text-[13px] leading-relaxed text-muted">{{ edge.readyMessage }}</p>
         <div class="mt-6 flex gap-2">
-          <Button variant="secondary" type="button" @click="router.visit(route('domains.index'))">View domains</Button>
-          <Button type="button" @click="router.visit(route('links.index'))"
-            ><Link2 class="h-4 w-4" /> Create a link</Button
-          >
+          <Button variant="secondary" type="button" @click="router.visit(domainsIndex())">View domains</Button>
+          <Button type="button" @click="router.visit(linksIndex())"><Link2 class="h-4 w-4" /> Create a link</Button>
         </div>
       </div>
     </section>

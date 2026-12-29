@@ -6,7 +6,7 @@ Openlink should be useful without becoming a visitor profiling system. Analytics
 
 ## Authentication
 
-Users authenticate with email and password or configured OAuth providers. Two-factor authentication is available. Password reset uses email.
+Users authenticate with email and password or configured OAuth providers. Two-factor authentication is available, with single-use recovery codes. Managing it requires a recently confirmed password when the account has one. Password reset uses email.
 
 Email verification is optional by default and can be required by an Instance Admin in instance settings. When required, a verified email is needed for the main authenticated web and API surfaces. The profile page remains available to unverified users so they can resend verification, change their email, manage their password, revoke tokens, or delete their account. An unverified Instance Admin with a workspace can still open instance settings to disable the requirement.
 

@@ -104,9 +104,6 @@ Route::domain(app(ApplicationHost::class)->host())->group(function () {
         Route::post('/profile/api-tokens', [ProfileApiTokenController::class, 'store'])->name('profile.api-tokens.store');
         Route::delete('/profile/api-tokens/{tokenId}', [ProfileApiTokenController::class, 'destroy'])->name('profile.api-tokens.destroy');
         Route::delete('/profile/connected-identities/{socialAccount}', [ProfileConnectedIdentityController::class, 'destroy'])->name('profile.connected-identities.destroy');
-        Route::post('/profile/two-factor', [ProfileController::class, 'prepareTwoFactor'])->name('profile.two-factor.prepare');
-        Route::post('/profile/two-factor/confirm', [ProfileController::class, 'confirmTwoFactor'])->name('profile.two-factor.confirm');
-        Route::delete('/profile/two-factor', [ProfileController::class, 'disableTwoFactor'])->name('profile.two-factor.disable');
 
         Route::post('/workspaces', [WorkspaceController::class, 'store'])->name('workspaces.store');
         Route::get('/workspaces/{workspace}/manage', [WorkspaceController::class, 'manage'])->name('workspaces.manage');

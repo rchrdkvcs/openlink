@@ -27,6 +27,7 @@ class InstanceSettings
             'assets',
             'password',
             'profile',
+            'two-factor-challenge',
         ],
         'reserved_prefixes' => [
             'app/',
@@ -34,6 +35,8 @@ class InstanceSettings
             'qr/',
             'qr-codes/',
             'assets/',
+            'email/',
+            'user/',
         ],
         'slug_length' => 6,
         'analytics_retention_days' => 365,

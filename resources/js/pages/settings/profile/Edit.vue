@@ -45,8 +45,7 @@ const props = defineProps<{
   canCreateApiTokens: boolean;
   twoFactor: {
     enabled: boolean;
-    pendingSecret?: string | null;
-    otpauthUrl?: string | null;
+    requiresPassword: boolean;
   };
 }>();
 
@@ -77,7 +76,14 @@ watch(tab, (value) => (lastTab.value = value), { immediate: true });
 
 const section = computed(() => sections[tab.value]);
 
-const banner = computed(() => (props.status && props.status !== 'verification-link-sent' ? props.status : null));
+const statusesShownElsewhere = new Set([
+  'verification-link-sent',
+  'password-updated',
+  'two-factor-authentication-confirmed',
+  'two-factor-authentication-disabled',
+]);
+
+const banner = computed(() => (props.status && !statusesShownElsewhere.has(props.status) ? props.status : null));
 </script>
 
 <template>

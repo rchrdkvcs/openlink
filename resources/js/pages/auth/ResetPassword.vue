@@ -6,7 +6,7 @@ import Button from '@/components/ui/Button.vue';
 import Field from '@/components/ui/Field.vue';
 import Input from '@/components/ui/Input.vue';
 import PasswordInput from '@/components/ui/PasswordInput.vue';
-import { store as passwordStore } from '@/routes/password';
+import { update as passwordUpdate } from '@/routes/password';
 
 const props = defineProps<{
   email: string;
@@ -21,7 +21,7 @@ const form = useForm({
 });
 
 const submit = () => {
-  form.submit(passwordStore(), {
+  form.submit(passwordUpdate(), {
     onFinish: () => {
       form.reset('password', 'password_confirmation');
     },

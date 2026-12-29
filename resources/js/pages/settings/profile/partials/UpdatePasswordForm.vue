@@ -7,7 +7,7 @@ import Input from '@/components/ui/Input.vue';
 import SettingsGroup from '@/components/ui/SettingsGroup.vue';
 import SettingsRow from '@/components/ui/SettingsRow.vue';
 import { toast } from '@/lib/toast';
-import { update as passwordUpdate } from '@/routes/password';
+import { update as passwordUpdate } from '@/routes/user-password';
 
 const passwordInput = ref<InstanceType<typeof Input> | null>(null);
 const currentPasswordInput = ref<InstanceType<typeof Input> | null>(null);

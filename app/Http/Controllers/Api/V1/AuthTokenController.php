@@ -7,16 +7,16 @@ use App\Models\User;
 use App\Services\InstanceSettings;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
-use PragmaRX\Google2FA\Google2FA;
+use Laravel\Fortify\Contracts\TwoFactorAuthenticationProvider;
+use Laravel\Fortify\Fortify;
 
 class AuthTokenController extends Controller
 {
-    public function store(Request $request): JsonResponse
+    public function store(Request $request, TwoFactorAuthenticationProvider $twoFactor): JsonResponse
     {
         $data = $request->validate([
             'email' => ['required', 'string', 'email'],
@@ -48,9 +48,9 @@ class AuthTokenController extends Controller
             ]);
         }
 
-        if ($user->two_factor_confirmed_at) {
-            $secret = Crypt::decryptString($user->two_factor_secret);
-            $valid = (new Google2FA)->verifyKey($secret, (string) ($data['one_time_password'] ?? ''));
+        if ($user->hasEnabledTwoFactorAuthentication()) {
+            $secret = Fortify::currentEncrypter()->decrypt($user->two_factor_secret);
+            $valid = $twoFactor->verify($secret, (string) ($data['one_time_password'] ?? ''));
 
             if (! $valid) {
                 RateLimiter::hit($throttleKey);

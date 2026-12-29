@@ -8,11 +8,9 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Redirect;
 use Inertia\Inertia;
 use Inertia\Response;
-use PragmaRX\Google2FA\Google2FA;
 use Throwable;
 
 class ProfileController extends Controller
@@ -21,9 +19,6 @@ class ProfileController extends Controller
     {
         $user = $request->user();
         $user->refreshProfileAvatarSource();
-        $pendingSecret = $user->two_factor_secret && ! $user->two_factor_confirmed_at
-            ? Crypt::decryptString($user->two_factor_secret)
-            : null;
         $socialAccounts = $user->socialAccounts()
             ->orderBy('provider')
             ->get()
@@ -53,11 +48,8 @@ class ProfileController extends Controller
             'newApiToken' => session('newApiToken'),
             'canCreateApiTokens' => $user->hasVerifiedEmail(),
             'twoFactor' => [
-                'enabled' => (bool) $user->two_factor_confirmed_at,
-                'pendingSecret' => $pendingSecret,
-                'otpauthUrl' => $pendingSecret
-                    ? (new Google2FA)->getQRCodeUrl(config('app.name'), $user->email, $pendingSecret)
-                    : null,
+                'enabled' => $user->hasEnabledTwoFactorAuthentication(),
+                'requiresPassword' => $user->hasPassword(),
             ],
         ]);
     }
@@ -105,50 +97,5 @@ class ProfileController extends Controller
         $request->session()->regenerateToken();
 
         return Redirect::to('/');
-    }
-
-    public function prepareTwoFactor(Request $request): RedirectResponse
-    {
-        $secret = (new Google2FA)->generateSecretKey();
-
-        $request->user()->forceFill([
-            'two_factor_secret' => Crypt::encryptString($secret),
-            'two_factor_confirmed_at' => null,
-        ])->save();
-
-        return Redirect::route('profile.edit');
-    }
-
-    public function confirmTwoFactor(Request $request): RedirectResponse
-    {
-        $data = $request->validate([
-            'code' => ['required', 'string'],
-        ]);
-
-        $user = $request->user();
-        abort_unless($user->two_factor_secret, 422);
-
-        $secret = Crypt::decryptString($user->two_factor_secret);
-        abort_unless((new Google2FA)->verifyKey($secret, $data['code']), 422);
-
-        $user->forceFill([
-            'two_factor_confirmed_at' => now(),
-        ])->save();
-
-        return Redirect::route('profile.edit');
-    }
-
-    public function disableTwoFactor(Request $request): RedirectResponse
-    {
-        $request->validate([
-            'password' => ['required', 'current_password'],
-        ]);
-
-        $request->user()->forceFill([
-            'two_factor_secret' => null,
-            'two_factor_confirmed_at' => null,
-        ])->save();
-
-        return Redirect::route('profile.edit');
     }
 }

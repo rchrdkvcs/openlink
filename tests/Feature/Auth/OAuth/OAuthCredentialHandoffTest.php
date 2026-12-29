@@ -5,7 +5,6 @@ namespace Tests\Feature\Auth\OAuth;
 use App\Models\User;
 use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Notification;
 use PragmaRX\Google2FA\Google2FA;
@@ -22,24 +21,20 @@ class OAuthCredentialHandoffTest extends TestCase
         $this->configureGoogle();
         $google2fa = new Google2FA;
         $secret = $google2fa->generateSecretKey();
-        $user = User::factory()->create([
-            'email' => 'two-factor@example.com',
-            'two_factor_secret' => Crypt::encryptString($secret),
-            'two_factor_confirmed_at' => now(),
-        ]);
+        $user = User::factory()->withTwoFactor($secret)->create(['email' => 'two-factor@example.com']);
         $this->mockSocialiteUser('google', [
             'id' => 'google-9',
             'email' => 'two-factor@example.com',
             'email_verified' => true,
         ]);
 
-        $this->googleCallback()->assertRedirect(route('login.two-factor', absolute: false));
+        $this->googleCallback()->assertRedirect(route('two-factor.login', absolute: false));
 
         $this->assertGuest();
-        $this->assertSame($user->id, session('login.two_factor.user_id'));
+        $this->assertSame($user->id, session('login.id'));
 
-        $this->post(route('login.two-factor'), [
-            'one_time_password' => $google2fa->getCurrentOtp($secret),
+        $this->post(route('two-factor.login'), [
+            'code' => $google2fa->getCurrentOtp($secret),
         ])->assertRedirect(route('dashboard', absolute: false));
 
         $this->assertAuthenticatedAs($user);
@@ -62,7 +57,7 @@ class OAuthCredentialHandoffTest extends TestCase
         $this->post(route('password.email'), ['email' => 'oauth-only@example.com']);
 
         Notification::assertSentTo($user, ResetPassword::class, function ($notification) use ($user) {
-            $this->post(route('password.store'), [
+            $this->post(route('password.update'), [
                 'token' => $notification->token,
                 'email' => $user->email,
                 'password' => 'new-password',

@@ -3,7 +3,8 @@ import { Head, usePage } from '@inertiajs/vue3';
 import { Info } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
 
-import SettingsLayout from '@/Layouts/SettingsLayout.vue';
+import SettingsPage from '@/Components/Settings/SettingsPage.vue';
+import { settingsLayout } from '@/Layouts/settingsLayout';
 
 import ApiTokensForm from './Partials/ApiTokensForm.vue';
 import ConnectedIdentitiesForm from './Partials/ConnectedIdentitiesForm.vue';
@@ -12,6 +13,8 @@ import ProfileAvatarForm from './Partials/ProfileAvatarForm.vue';
 import TwoFactorForm from './Partials/TwoFactorForm.vue';
 import UpdatePasswordForm from './Partials/UpdatePasswordForm.vue';
 import UpdateProfileInformationForm from './Partials/UpdateProfileInformationForm.vue';
+
+defineOptions({ layout: settingsLayout });
 
 type ConnectedIdentity = {
   id: number;
@@ -83,7 +86,7 @@ const banner = computed(() => (props.status && props.status !== 'verification-li
 <template>
   <Head :title="section.title" />
 
-  <SettingsLayout :title="section.title" :description="section.description">
+  <SettingsPage :title="section.title" :description="section.description">
     <div
       v-if="banner"
       role="status"
@@ -117,5 +120,5 @@ const banner = computed(() => (props.status && props.status !== 'verification-li
     />
 
     <DeleteUserForm v-else />
-  </SettingsLayout>
+  </SettingsPage>
 </template>

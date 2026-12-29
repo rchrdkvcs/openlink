@@ -3,6 +3,7 @@ import { Head, useForm } from '@inertiajs/vue3';
 import { Lock } from '@lucide/vue';
 import { computed } from 'vue';
 
+import SettingsPage from '@/Components/Settings/SettingsPage.vue';
 import EmptyState from '@/Components/ui/EmptyState.vue';
 import Input from '@/Components/ui/Input.vue';
 import SaveBar from '@/Components/ui/SaveBar.vue';
@@ -11,7 +12,7 @@ import SettingsGroup from '@/Components/ui/SettingsGroup.vue';
 import SettingsRow from '@/Components/ui/SettingsRow.vue';
 import StepperInput from '@/Components/ui/StepperInput.vue';
 import Switch from '@/Components/ui/Switch.vue';
-import SettingsLayout from '@/Layouts/SettingsLayout.vue';
+import { settingsLayout } from '@/Layouts/settingsLayout';
 import { domainEdge } from '@/lib/domains';
 import { useShell } from '@/lib/shell';
 import { toast } from '@/lib/toast';
@@ -21,6 +22,8 @@ import type { UpdateStatus } from './instanceUpdates';
 import ShortLinkRulesGroup from './ShortLinkRulesGroup.vue';
 import UnavailablePageGroup from './UnavailablePageGroup.vue';
 import UpdatesGroup from './UpdatesGroup.vue';
+
+defineOptions({ layout: settingsLayout });
 
 const props = defineProps<{
   settings: Record<string, any>;
@@ -54,7 +57,7 @@ function discardChanges() {
 <template>
   <Head title="Instance settings" />
 
-  <SettingsLayout title="Instance settings" description="Behaviour for everyone on this Openlink installation.">
+  <SettingsPage title="Instance settings" description="Behaviour for everyone on this Openlink installation.">
     <SettingsGroup v-if="!isInstanceAdmin">
       <EmptyState
         title="Reserved for instance administrators"
@@ -150,5 +153,5 @@ function discardChanges() {
         />
       </form>
     </template>
-  </SettingsLayout>
+  </SettingsPage>
 </template>

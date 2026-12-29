@@ -3,10 +3,13 @@ import { Head, Link, useForm } from '@inertiajs/vue3';
 import { MailCheck } from '@lucide/vue';
 import { computed } from 'vue';
 
+import AuthCard from '@/Components/Auth/AuthCard.vue';
 import AuthIcon from '@/Components/Auth/AuthIcon.vue';
 import AuthNotice from '@/Components/Auth/AuthNotice.vue';
 import Button from '@/Components/ui/Button.vue';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
+
+defineOptions({ layout: GuestLayout });
 
 const props = defineProps<{
   status?: string;
@@ -22,10 +25,7 @@ const verificationLinkSent = computed(() => props.status === 'verification-link-
 </script>
 
 <template>
-  <GuestLayout
-    title="Check your inbox"
-    description="We sent you a verification link. Open it to activate your account."
-  >
+  <AuthCard title="Check your inbox" description="We sent you a verification link. Open it to activate your account.">
     <Head title="Verify your email" />
 
     <template #icon>
@@ -50,5 +50,5 @@ const verificationLinkSent = computed(() => props.status === 'verification-link-
         Sign out
       </Link>
     </template>
-  </GuestLayout>
+  </AuthCard>
 </template>

@@ -2,12 +2,15 @@
 import { Head, useForm } from '@inertiajs/vue3';
 import { ShieldCheck } from '@lucide/vue';
 
+import AuthCard from '@/Components/Auth/AuthCard.vue';
 import AuthIcon from '@/Components/Auth/AuthIcon.vue';
 import AuthLink from '@/Components/Auth/AuthLink.vue';
 import Button from '@/Components/ui/Button.vue';
 import Field from '@/Components/ui/Field.vue';
 import Input from '@/Components/ui/Input.vue';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
+
+defineOptions({ layout: GuestLayout });
 
 const form = useForm({
   one_time_password: '',
@@ -21,7 +24,7 @@ const submit = () => {
 </script>
 
 <template>
-  <GuestLayout title="Two-factor authentication" description="Enter the 6-digit code from your authenticator app.">
+  <AuthCard title="Two-factor authentication" description="Enter the 6-digit code from your authenticator app.">
     <Head title="Two-factor authentication" />
 
     <template #icon>
@@ -50,5 +53,5 @@ const submit = () => {
     </form>
 
     <template #footer> Not your account? <AuthLink :href="route('login')">Back to sign in</AuthLink> </template>
-  </GuestLayout>
+  </AuthCard>
 </template>

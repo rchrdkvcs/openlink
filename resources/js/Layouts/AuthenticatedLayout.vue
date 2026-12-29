@@ -77,6 +77,7 @@ onUnmounted(() => {
 
       <main
         id="app-scroll"
+        scroll-region
         :class="[
           'flex-1 bg-canvas lg:min-h-0 lg:overflow-y-auto lg:overscroll-contain',
           props.panels ? 'lg:bg-transparent' : '[scrollbar-gutter:stable] lg:rounded-xl lg:border',

@@ -3,10 +3,11 @@ import { Head } from '@inertiajs/vue3';
 import { UserPlus, Users } from '@lucide/vue';
 import { computed, ref } from 'vue';
 
+import SettingsPage from '@/Components/Settings/SettingsPage.vue';
 import Button from '@/Components/ui/Button.vue';
 import EmptyState from '@/Components/ui/EmptyState.vue';
 import SettingsGroup from '@/Components/ui/SettingsGroup.vue';
-import SettingsLayout from '@/Layouts/SettingsLayout.vue';
+import { settingsLayout } from '@/Layouts/settingsLayout';
 import { sortMembersByRole } from '@/lib/permissions';
 import { useShell } from '@/lib/shell';
 import type { InviteLink, Member } from '@/types/payloads';
@@ -15,6 +16,8 @@ import InviteDialog from './InviteDialog.vue';
 import { memberCountLabel } from './inviteLinks';
 import InviteLinksGroup from './InviteLinksGroup.vue';
 import MemberRow from './MemberRow.vue';
+
+defineOptions({ layout: settingsLayout });
 
 const props = defineProps<{
   members: Member[];
@@ -32,7 +35,7 @@ const memberCount = computed(() => memberCountLabel(props.members.length));
 <template>
   <Head title="Members" />
 
-  <SettingsLayout title="Members" :description="`People with access to ${workspaceName}.`">
+  <SettingsPage title="Members" :description="`People with access to ${workspaceName}.`">
     <template v-if="canManage" #actions>
       <Button type="button" @click="inviteOpen = true"><UserPlus class="h-4 w-4" /> Invite people</Button>
     </template>
@@ -52,5 +55,5 @@ const memberCount = computed(() => memberCountLabel(props.members.length));
     <InviteLinksGroup v-if="canManage" :invite-links="inviteLinks" @create="inviteOpen = true" />
 
     <InviteDialog v-model:open="inviteOpen" :workspace-name="workspaceName" :invite-links="inviteLinks" />
-  </SettingsLayout>
+  </SettingsPage>
 </template>

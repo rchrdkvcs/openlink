@@ -37,10 +37,10 @@ function createWorkspace() {
   emit('createWorkspace');
 }
 
-const { navigation, query, canManage } = useShell();
+const { navigation, query, canManage, isCurrentRoute } = useShell();
 
 const allLinksActive = computed(
-  () => route().current('links.index') && !query.value.get('folder') && query.value.get('status') !== 'archived',
+  () => isCurrentRoute('links.index') && !query.value.get('folder') && query.value.get('status') !== 'archived',
 );
 
 const modifier = isMac() ? '⌘' : 'Ctrl';
@@ -72,7 +72,7 @@ const modifier = isMac() ? '⌘' : 'Ctrl';
     <SidebarContent class="gap-0">
       <nav class="mt-4 min-h-0 flex-1 px-3 pb-3" aria-label="Main">
         <SidebarMenu class="gap-px">
-          <SidebarItem :href="route('dashboard')" :icon="Home" label="Home" :active="route().current('dashboard')" />
+          <SidebarItem :href="route('dashboard')" :icon="Home" label="Home" :active="isCurrentRoute('dashboard')" />
           <SidebarItem
             :href="route('links.index')"
             :icon="Link2"
@@ -86,32 +86,32 @@ const modifier = isMac() ? '⌘' : 'Ctrl';
             :icon="TriangleAlert"
             label="Issues"
             :count="navigation.destination_issues_count"
-            :active="route().current('destination-issues.index')"
+            :active="isCurrentRoute('destination-issues.index')"
           />
           <SidebarItem
             :href="route('qr-codes.index')"
             :icon="QrCode"
             label="QR codes"
-            :active="route().current('qr-codes.*')"
+            :active="isCurrentRoute('qr-codes.*')"
           />
           <SidebarItem
             :href="route('link-pages.index')"
             :icon="LayoutList"
             label="Link pages"
-            :active="route().current('link-pages.*')"
+            :active="isCurrentRoute('link-pages.*')"
           />
           <SidebarItem
             v-if="canManage"
             :href="route('utm-templates.index')"
             :icon="Megaphone"
             label="UTM templates"
-            :active="route().current('utm-templates.*')"
+            :active="isCurrentRoute('utm-templates.*')"
           />
           <SidebarItem
             :href="route('analytics.index')"
             :icon="BarChart3"
             label="Analytics"
-            :active="route().current('analytics.*')"
+            :active="isCurrentRoute('analytics.*')"
           />
         </SidebarMenu>
 

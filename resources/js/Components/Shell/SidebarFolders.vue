@@ -17,9 +17,9 @@ function expandFolders() {
   if (!isMobile.value) setOpen(true);
 }
 
-const { navigation, canManage, query } = useShell();
+const { navigation, canManage, query, isCurrentRoute } = useShell();
 
-const onLinks = computed(() => route().current('links.index'));
+const onLinks = computed(() => isCurrentRoute('links.index'));
 const activeFolder = computed(() => (onLinks.value ? (query.value.get('folder') ?? '') : null));
 const activeStatus = computed(() => (onLinks.value ? (query.value.get('status') ?? '') : null));
 

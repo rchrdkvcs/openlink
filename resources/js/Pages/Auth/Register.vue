@@ -2,6 +2,7 @@
 import { Head, useForm } from '@inertiajs/vue3';
 import { ArrowRight } from '@lucide/vue';
 
+import AuthCard from '@/Components/Auth/AuthCard.vue';
 import AuthLink from '@/Components/Auth/AuthLink.vue';
 import AuthNotice from '@/Components/Auth/AuthNotice.vue';
 import OAuthButtons from '@/Components/Auth/OAuthButtons.vue';
@@ -11,6 +12,8 @@ import Input from '@/Components/ui/Input.vue';
 import PasswordInput from '@/Components/ui/PasswordInput.vue';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
 import { roleLabel } from '@/lib/permissions';
+
+defineOptions({ layout: GuestLayout });
 
 const props = defineProps<{
   invite?: {
@@ -39,7 +42,7 @@ const submit = () => {
 </script>
 
 <template>
-  <GuestLayout
+  <AuthCard
     :title="invite ? `Join ${invite.workspace}` : 'Create your account'"
     description="Shorten, share and measure links in minutes."
   >
@@ -107,5 +110,5 @@ const submit = () => {
     </form>
 
     <template #footer> Already have an account? <AuthLink :href="route('login')">Sign in</AuthLink> </template>
-  </GuestLayout>
+  </AuthCard>
 </template>

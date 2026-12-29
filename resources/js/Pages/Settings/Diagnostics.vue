@@ -2,10 +2,11 @@
 import { Head, router, usePage } from '@inertiajs/vue3';
 import { computed, ref } from 'vue';
 
+import SettingsPage from '@/Components/Settings/SettingsPage.vue';
 import Badge from '@/Components/ui/Badge.vue';
 import Button from '@/Components/ui/Button.vue';
 import SettingsGroup from '@/Components/ui/SettingsGroup.vue';
-import SettingsLayout from '@/Layouts/SettingsLayout.vue';
+import { settingsLayout } from '@/Layouts/settingsLayout';
 import { relativeTime, shortDate } from '@/lib/datetime';
 import { toast } from '@/lib/toast';
 
@@ -17,6 +18,8 @@ import {
   stateLabel,
   stateVariant,
 } from './diagnostics';
+
+defineOptions({ layout: settingsLayout });
 
 const props = defineProps<{
   checks: Record<string, DiagnosticCheck>;
@@ -83,7 +86,7 @@ function timeLabel(value: string | null): string {
 <template>
   <Head title="Diagnostics" />
 
-  <SettingsLayout title="Diagnostics" :description="summary">
+  <SettingsPage title="Diagnostics" :description="summary">
     <template #actions>
       <Button type="button" variant="secondary" :loading="rechecking" @click="recheck">Recheck</Button>
     </template>
@@ -145,5 +148,5 @@ function timeLabel(value: string | null): string {
         </Button>
       </div>
     </SettingsGroup>
-  </SettingsLayout>
+  </SettingsPage>
 </template>

@@ -2,16 +2,19 @@
 import { Head, useForm } from '@inertiajs/vue3';
 import { computed } from 'vue';
 
+import SettingsPage from '@/Components/Settings/SettingsPage.vue';
 import Checkbox from '@/Components/ui/Checkbox.vue';
 import SaveBar from '@/Components/ui/SaveBar.vue';
 import Select from '@/Components/ui/Select.vue';
 import SettingsGroup from '@/Components/ui/SettingsGroup.vue';
 import SettingsRow from '@/Components/ui/SettingsRow.vue';
 import Switch from '@/Components/ui/Switch.vue';
-import SettingsLayout from '@/Layouts/SettingsLayout.vue';
+import { settingsLayout } from '@/Layouts/settingsLayout';
 import type { SelectOption } from '@/lib/controls';
 import { toast } from '@/lib/toast';
 import { initialTimezone, statusLines, type SummaryStatus } from '@/lib/workspaceSummary';
+
+defineOptions({ layout: settingsLayout });
 
 type Member = { id: number; name: string; email: string; role: string };
 
@@ -61,7 +64,7 @@ function discard() {
 <template>
   <Head title="Weekly summary" />
 
-  <SettingsLayout
+  <SettingsPage
     title="Weekly summary"
     description="Email selected members a summary of last week's visits, scans and top links every Monday at 08:00."
   >
@@ -133,5 +136,5 @@ function discard() {
         {{ line.text }}
       </p>
     </SettingsGroup>
-  </SettingsLayout>
+  </SettingsPage>
 </template>

@@ -2,6 +2,7 @@
 import { Head, Link, useForm } from '@inertiajs/vue3';
 import { ArrowRight } from '@lucide/vue';
 
+import AuthCard from '@/Components/Auth/AuthCard.vue';
 import AuthLink from '@/Components/Auth/AuthLink.vue';
 import AuthNotice from '@/Components/Auth/AuthNotice.vue';
 import OAuthButtons from '@/Components/Auth/OAuthButtons.vue';
@@ -11,6 +12,8 @@ import Field from '@/Components/ui/Field.vue';
 import Input from '@/Components/ui/Input.vue';
 import PasswordInput from '@/Components/ui/PasswordInput.vue';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
+
+defineOptions({ layout: GuestLayout });
 
 defineProps<{
   canResetPassword?: boolean;
@@ -35,7 +38,7 @@ const submit = () => {
 </script>
 
 <template>
-  <GuestLayout title="Welcome back" description="Sign in to your Openlink workspace.">
+  <AuthCard title="Welcome back" description="Sign in to your Openlink workspace.">
     <Head title="Sign in" />
 
     <AuthNotice v-if="status" class="mb-6">{{ status }}</AuthNotice>
@@ -93,5 +96,5 @@ const submit = () => {
     <template v-if="canRegister" #footer>
       New to Openlink? <AuthLink :href="route('register')">Create an account</AuthLink>
     </template>
-  </GuestLayout>
+  </AuthCard>
 </template>

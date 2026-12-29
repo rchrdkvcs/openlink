@@ -3,11 +3,14 @@ import { Head, router, usePage } from '@inertiajs/vue3';
 import { ArrowRight, Link2Off, UserPlus } from '@lucide/vue';
 import { computed } from 'vue';
 
+import AuthCard from '@/Components/Auth/AuthCard.vue';
 import AuthIcon from '@/Components/Auth/AuthIcon.vue';
 import AuthLink from '@/Components/Auth/AuthLink.vue';
 import Button from '@/Components/ui/Button.vue';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
 import { roleLabel } from '@/lib/permissions';
+
+defineOptions({ layout: GuestLayout });
 
 const props = defineProps<{
   invite: {
@@ -37,7 +40,7 @@ function join() {
 </script>
 
 <template>
-  <GuestLayout :title="title">
+  <AuthCard :title="title">
     <Head :title="`Join ${invite.workspace}`" />
 
     <template #icon>
@@ -92,5 +95,5 @@ function join() {
     <template v-if="!invite.usable" #footer>
       <AuthLink :href="route('home')">Back to Openlink</AuthLink>
     </template>
-  </GuestLayout>
+  </AuthCard>
 </template>

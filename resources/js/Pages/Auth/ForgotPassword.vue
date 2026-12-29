@@ -2,6 +2,7 @@
 import { Head, useForm } from '@inertiajs/vue3';
 import { KeyRound } from '@lucide/vue';
 
+import AuthCard from '@/Components/Auth/AuthCard.vue';
 import AuthIcon from '@/Components/Auth/AuthIcon.vue';
 import AuthLink from '@/Components/Auth/AuthLink.vue';
 import AuthNotice from '@/Components/Auth/AuthNotice.vue';
@@ -9,6 +10,8 @@ import Button from '@/Components/ui/Button.vue';
 import Field from '@/Components/ui/Field.vue';
 import Input from '@/Components/ui/Input.vue';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
+
+defineOptions({ layout: GuestLayout });
 
 defineProps<{
   status?: string;
@@ -24,10 +27,7 @@ const submit = () => {
 </script>
 
 <template>
-  <GuestLayout
-    title="Reset your password"
-    description="Enter your email and we’ll send you a link to choose a new one."
-  >
+  <AuthCard title="Reset your password" description="Enter your email and we’ll send you a link to choose a new one.">
     <Head title="Reset your password" />
 
     <template #icon>
@@ -55,5 +55,5 @@ const submit = () => {
     </form>
 
     <template #footer> Remembered it? <AuthLink :href="route('login')">Back to sign in</AuthLink> </template>
-  </GuestLayout>
+  </AuthCard>
 </template>

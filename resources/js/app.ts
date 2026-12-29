@@ -1,5 +1,5 @@
 import '../css/app.css';
-import { createInertiaApp } from '@inertiajs/vue3';
+import { createInertiaApp, router } from '@inertiajs/vue3';
 import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createApp, DefineComponent, h } from 'vue';
 
@@ -9,6 +9,8 @@ import { type ErrorReportingConfig, startErrorReporting } from '@/lib/errorRepor
 import { ZiggyVue } from '../../vendor/tightenco/ziggy';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Openlink';
+
+router.on('navigate', () => router.flushAll());
 
 createInertiaApp({
   title: (title) => (title ? `${title} · ${appName}` : appName),

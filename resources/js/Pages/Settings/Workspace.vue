@@ -2,6 +2,7 @@
 import { Head, router, useForm } from '@inertiajs/vue3';
 import { computed } from 'vue';
 
+import SettingsPage from '@/Components/Settings/SettingsPage.vue';
 import Button from '@/Components/ui/Button.vue';
 import Input from '@/Components/ui/Input.vue';
 import SaveBar from '@/Components/ui/SaveBar.vue';
@@ -9,12 +10,14 @@ import Select from '@/Components/ui/Select.vue';
 import SettingsGroup from '@/Components/ui/SettingsGroup.vue';
 import SettingsRow from '@/Components/ui/SettingsRow.vue';
 import WorkspaceIconPicker from '@/Components/Workspaces/WorkspaceIconPicker.vue';
-import SettingsLayout from '@/Layouts/SettingsLayout.vue';
+import { settingsLayout } from '@/Layouts/settingsLayout';
 import { confirmAction } from '@/lib/confirm';
 import type { SelectOption } from '@/lib/controls';
 import { useShell } from '@/lib/shell';
 import { toast } from '@/lib/toast';
 import type { Domain, WorkspaceSummary } from '@/types/payloads';
+
+defineOptions({ layout: settingsLayout });
 
 const props = defineProps<{
   currentWorkspace: WorkspaceSummary;
@@ -76,7 +79,7 @@ async function destroy() {
 <template>
   <Head title="Workspace settings" />
 
-  <SettingsLayout title="General" description="How this workspace looks and behaves for everyone in it.">
+  <SettingsPage title="General" description="How this workspace looks and behaves for everyone in it.">
     <form class="space-y-8" @submit.prevent="save">
       <SettingsGroup title="Identity">
         <SettingsRow label="Icon" description="Shown in the sidebar and workspace switcher. Click to change.">
@@ -122,5 +125,5 @@ async function destroy() {
         </div>
       </SettingsRow>
     </SettingsGroup>
-  </SettingsLayout>
+  </SettingsPage>
 </template>

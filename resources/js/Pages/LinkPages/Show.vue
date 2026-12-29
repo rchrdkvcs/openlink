@@ -32,6 +32,8 @@ import {
 import LinkPicker from './LinkPicker.vue';
 import type { LinkPageRecord, LinkPageShortLinkOption } from './types';
 
+defineOptions({ layout: AuthenticatedLayout });
+
 const props = defineProps<{
   linkPage: LinkPageRecord;
   shortLinks: LinkPageShortLinkOption[];
@@ -119,142 +121,140 @@ function discard() {
 <template>
   <Head :title="linkPage.name" />
 
-  <AuthenticatedLayout>
-    <div class="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
-      <PageHeader :title="linkPage.name">
-        <template #eyebrow>
-          <Link
-            :href="route('link-pages.index')"
-            class="mb-1 inline-flex items-center gap-1 text-xs font-medium text-faint transition-colors hover:text-foreground"
+  <div class="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6 lg:px-8 lg:py-8">
+    <PageHeader :title="linkPage.name">
+      <template #eyebrow>
+        <Link
+          :href="route('link-pages.index')"
+          class="mb-1 inline-flex items-center gap-1 text-xs font-medium text-faint transition-colors hover:text-foreground"
+        >
+          <ArrowLeft class="h-3.5 w-3.5" /> Link pages
+        </Link>
+      </template>
+      <template #actions>
+        <LinkPageActions :link-page="linkPage" :dirty="isDirty" />
+      </template>
+    </PageHeader>
+
+    <div class="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted">
+      <Badge :variant="linkPage.is_published ? 'success' : 'default'" dot>{{ status }}</Badge>
+      <span class="break-all">{{ linkPage.public_url }}</span>
+      <span v-if="canEdit && isDirty" class="text-faint">Save changes before publishing.</span>
+    </div>
+
+    <div class="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,400px)]">
+      <form class="grid min-w-0 content-start gap-6" @submit.prevent="save">
+        <fieldset :disabled="!canEdit" class="contents">
+          <SectionCard
+            title="Page"
+            description="Plain text only. Visitors never see the name or your workspace."
+            class="[&_header_p]:whitespace-normal"
           >
-            <ArrowLeft class="h-3.5 w-3.5" /> Link pages
-          </Link>
-        </template>
-        <template #actions>
-          <LinkPageActions :link-page="linkPage" :dirty="isDirty" />
-        </template>
-      </PageHeader>
-
-      <div class="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted">
-        <Badge :variant="linkPage.is_published ? 'success' : 'default'" dot>{{ status }}</Badge>
-        <span class="break-all">{{ linkPage.public_url }}</span>
-        <span v-if="canEdit && isDirty" class="text-faint">Save changes before publishing.</span>
-      </div>
-
-      <div class="mt-6 grid gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,400px)]">
-        <form class="grid min-w-0 content-start gap-6" @submit.prevent="save">
-          <fieldset :disabled="!canEdit" class="contents">
-            <SectionCard
-              title="Page"
-              description="Plain text only. Visitors never see the name or your workspace."
-              class="[&_header_p]:whitespace-normal"
-            >
-              <div class="grid gap-5 p-4 sm:p-5">
-                <div class="grid gap-5 sm:grid-cols-2">
-                  <Field label="Name" hint="Shown only in your dashboard." :error="form.errors.name">
-                    <Input v-model="form.name" maxlength="120" />
-                  </Field>
-                  <Field
-                    label="Path"
-                    :hint="`${pathPrefix}${form.path}`"
-                    :error="form.errors.path"
-                    class="min-w-0 [&>span]:[overflow-wrap:anywhere]"
-                  >
-                    <Input
-                      :model-value="form.path"
-                      maxlength="64"
-                      spellcheck="false"
-                      autocapitalize="off"
-                      @update:model-value="form.path = normalizePath(String($event ?? ''))"
-                    />
-                  </Field>
-                </div>
-                <Field label="Title" :error="form.errors.title">
-                  <Input v-model="form.title" maxlength="120" />
+            <div class="grid gap-5 p-4 sm:p-5">
+              <div class="grid gap-5 sm:grid-cols-2">
+                <Field label="Name" hint="Shown only in your dashboard." :error="form.errors.name">
+                  <Input v-model="form.name" maxlength="120" />
                 </Field>
                 <Field
-                  label="Description"
-                  :hint="`${form.description.length}/280 characters`"
-                  :error="form.errors.description"
+                  label="Path"
+                  :hint="`${pathPrefix}${form.path}`"
+                  :error="form.errors.path"
+                  class="min-w-0 [&>span]:[overflow-wrap:anywhere]"
                 >
-                  <Textarea v-model="form.description" rows="3" maxlength="280" />
-                </Field>
-                <div class="grid gap-1.5">
-                  <span class="text-[13px] font-medium text-foreground">Logo</span>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <input
-                      ref="logoInput"
-                      type="file"
-                      accept="image/png,image/jpeg,image/webp"
-                      class="sr-only"
-                      aria-label="Upload logo"
-                      @change="pickLogo"
-                    />
-                    <Button variant="secondary" size="sm" type="button" @click="logoInput?.click()">
-                      <ImagePlus /> {{ logo ? 'Replace logo' : 'Upload logo' }}
-                    </Button>
-                    <Button v-if="logo" variant="ghost" size="sm" type="button" @click="removeLogo">Remove</Button>
-                  </div>
-                  <span v-if="form.errors.logo" class="text-xs text-danger">{{ form.errors.logo }}</span>
-                  <span v-else class="text-xs text-faint">PNG, JPEG, or WebP up to 2 MB. Resized to 256 px.</span>
-                </div>
-              </div>
-            </SectionCard>
-
-            <SectionCard title="Display" description="Choose what visitors see on each link.">
-              <DisplaySettings v-model="form.display" :error="form.errors.display" />
-            </SectionCard>
-
-            <SectionCard
-              title="Links"
-              :description="`Visitors open each short URL, so passwords, schedules, and routing still apply. ${form.items.length}/${MAX_ITEMS} links.`"
-              class="[&_header_p]:whitespace-normal"
-            >
-              <div class="grid gap-5 p-4 sm:p-5">
-                <ol v-if="form.items.length" class="grid min-w-0 gap-2" aria-label="Links on this page">
-                  <LinkPageItemRow
-                    v-for="(item, index) in form.items"
-                    :key="item.short_link_id"
-                    :item="item"
-                    :index="index"
-                    :count="form.items.length"
-                    :error="itemError(index)"
-                    @move="form.items = moveItem(form.items, index, $event)"
-                    @remove="form.items = removeItem(form.items, index)"
-                    @label="item.label = $event"
+                  <Input
+                    :model-value="form.path"
+                    maxlength="64"
+                    spellcheck="false"
+                    autocapitalize="off"
+                    @update:model-value="form.path = normalizePath(String($event ?? ''))"
                   />
-                </ol>
-                <p v-else class="rounded-xl border border-dashed px-4 py-6 text-center text-[13px] text-faint">
-                  Add short links to show them on this page.
-                </p>
-                <LinkPicker
-                  v-if="canEdit"
-                  :initial="shortLinks"
-                  :selected-ids="selectedIds"
-                  :disabled="form.items.length >= MAX_ITEMS"
-                  @add="form.items = addItem(form.items, $event)"
-                />
+                </Field>
               </div>
-            </SectionCard>
-          </fieldset>
+              <Field label="Title" :error="form.errors.title">
+                <Input v-model="form.title" maxlength="120" />
+              </Field>
+              <Field
+                label="Description"
+                :hint="`${form.description.length}/280 characters`"
+                :error="form.errors.description"
+              >
+                <Textarea v-model="form.description" rows="3" maxlength="280" />
+              </Field>
+              <div class="grid gap-1.5">
+                <span class="text-[13px] font-medium text-foreground">Logo</span>
+                <div class="flex flex-wrap items-center gap-2">
+                  <input
+                    ref="logoInput"
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    class="sr-only"
+                    aria-label="Upload logo"
+                    @change="pickLogo"
+                  />
+                  <Button variant="secondary" size="sm" type="button" @click="logoInput?.click()">
+                    <ImagePlus /> {{ logo ? 'Replace logo' : 'Upload logo' }}
+                  </Button>
+                  <Button v-if="logo" variant="ghost" size="sm" type="button" @click="removeLogo">Remove</Button>
+                </div>
+                <span v-if="form.errors.logo" class="text-xs text-danger">{{ form.errors.logo }}</span>
+                <span v-else class="text-xs text-faint">PNG, JPEG, or WebP up to 2 MB. Resized to 256 px.</span>
+              </div>
+            </div>
+          </SectionCard>
 
-          <SaveBar
-            v-if="canEdit"
-            :dirty="isDirty"
-            :processing="form.processing"
-            :has-errors="form.hasErrors"
-            @save="save"
-            @discard="discard"
-          />
-        </form>
+          <SectionCard title="Display" description="Choose what visitors see on each link.">
+            <DisplaySettings v-model="form.display" :error="form.errors.display" />
+          </SectionCard>
 
-        <aside class="xl:sticky xl:top-6 xl:self-start" aria-label="Preview">
-          <p class="mb-2 text-xs font-medium text-faint">Preview</p>
-          <div class="max-h-[80vh] overflow-y-auto rounded-xl border bg-background px-4 py-10" inert>
-            <LinkPageContent :page="preview" />
-          </div>
-        </aside>
-      </div>
+          <SectionCard
+            title="Links"
+            :description="`Visitors open each short URL, so passwords, schedules, and routing still apply. ${form.items.length}/${MAX_ITEMS} links.`"
+            class="[&_header_p]:whitespace-normal"
+          >
+            <div class="grid gap-5 p-4 sm:p-5">
+              <ol v-if="form.items.length" class="grid min-w-0 gap-2" aria-label="Links on this page">
+                <LinkPageItemRow
+                  v-for="(item, index) in form.items"
+                  :key="item.short_link_id"
+                  :item="item"
+                  :index="index"
+                  :count="form.items.length"
+                  :error="itemError(index)"
+                  @move="form.items = moveItem(form.items, index, $event)"
+                  @remove="form.items = removeItem(form.items, index)"
+                  @label="item.label = $event"
+                />
+              </ol>
+              <p v-else class="rounded-xl border border-dashed px-4 py-6 text-center text-[13px] text-faint">
+                Add short links to show them on this page.
+              </p>
+              <LinkPicker
+                v-if="canEdit"
+                :initial="shortLinks"
+                :selected-ids="selectedIds"
+                :disabled="form.items.length >= MAX_ITEMS"
+                @add="form.items = addItem(form.items, $event)"
+              />
+            </div>
+          </SectionCard>
+        </fieldset>
+
+        <SaveBar
+          v-if="canEdit"
+          :dirty="isDirty"
+          :processing="form.processing"
+          :has-errors="form.hasErrors"
+          @save="save"
+          @discard="discard"
+        />
+      </form>
+
+      <aside class="xl:sticky xl:top-6 xl:self-start" aria-label="Preview">
+        <p class="mb-2 text-xs font-medium text-faint">Preview</p>
+        <div class="max-h-[80vh] overflow-y-auto rounded-xl border bg-background px-4 py-10" inert>
+          <LinkPageContent :page="preview" />
+        </div>
+      </aside>
     </div>
-  </AuthenticatedLayout>
+  </div>
 </template>

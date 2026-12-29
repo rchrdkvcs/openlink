@@ -39,6 +39,8 @@ import { clearedSearch, emptyCopy, hasSearchFilters, linksView } from './list/li
 import { useActivationCountdownWithReload } from './list/useActivationCountdownWithReload';
 import { useLinkListKeyboard } from './list/useLinkListKeyboard';
 
+defineOptions({ layout: [AuthenticatedLayout, { panels: true }] });
+
 const props = defineProps<LinksPageProps>();
 
 const { navigation, canEdit, workspace } = useShell();
@@ -131,154 +133,152 @@ useLinkListKeyboard({
 <template>
   <Head :title="view.title" />
 
-  <AuthenticatedLayout panels>
-    <div class="flex lg:h-full">
-      <div
-        class="min-w-0 flex-1 px-4 py-6 [scrollbar-gutter:stable] sm:px-6 lg:overflow-y-auto lg:overscroll-contain lg:rounded-xl lg:border lg:bg-canvas lg:px-8 lg:py-8"
-      >
-        <div class="mx-auto w-full max-w-5xl">
-          <PageHeader :title="view.title" :description="view.description">
-            <template #eyebrow>
-              <p v-if="view.eyebrow" class="mb-1 flex items-center gap-1.5 text-xs font-medium text-faint">
-                <component :is="scopeIcons[view.scope]" class="h-3.5 w-3.5" />
-                {{ view.eyebrow }}
-              </p>
-            </template>
-            <template #actions>
-              <Button
-                variant="ghost"
-                size="sm"
-                type="button"
-                title="Downloads the links in this view. Visitor passwords, routing rules, QR codes and analytics are not included."
-                @click="exportLinks"
-                ><Download /> Export CSV</Button
-              >
-              <Button v-if="canEdit" variant="ghost" size="sm" type="button" @click="importing = true">
-                <Upload /> Import CSV
-              </Button>
-            </template>
-          </PageHeader>
+  <div class="flex lg:h-full">
+    <div
+      class="min-w-0 flex-1 px-4 py-6 [scrollbar-gutter:stable] sm:px-6 lg:overflow-y-auto lg:overscroll-contain lg:rounded-xl lg:border lg:bg-canvas lg:px-8 lg:py-8"
+    >
+      <div class="mx-auto w-full max-w-5xl">
+        <PageHeader :title="view.title" :description="view.description">
+          <template #eyebrow>
+            <p v-if="view.eyebrow" class="mb-1 flex items-center gap-1.5 text-xs font-medium text-faint">
+              <component :is="scopeIcons[view.scope]" class="h-3.5 w-3.5" />
+              {{ view.eyebrow }}
+            </p>
+          </template>
+          <template #actions>
+            <Button
+              variant="ghost"
+              size="sm"
+              type="button"
+              title="Downloads the links in this view. Visitor passwords, routing rules, QR codes and analytics are not included."
+              @click="exportLinks"
+              ><Download /> Export CSV</Button
+            >
+            <Button v-if="canEdit" variant="ghost" size="sm" type="button" @click="importing = true">
+              <Upload /> Import CSV
+            </Button>
+          </template>
+        </PageHeader>
 
-          <LinkImportDialog
-            v-if="canEdit"
-            v-model:open="importing"
-            :domains="usableDomains"
-            :preferred-domain-id="workspace?.preferred_domain_id ?? null"
+        <LinkImportDialog
+          v-if="canEdit"
+          v-model:open="importing"
+          :domains="usableDomains"
+          :preferred-domain-id="workspace?.preferred_domain_id ?? null"
+        />
+
+        <LinkComposer
+          v-if="canEdit && !isArchiveView"
+          ref="composer"
+          class="mt-6"
+          :domains="domains"
+          :folders="folders"
+          :folder-id="view.folder?.id ?? null"
+          :preferred-domain-id="workspace?.preferred_domain_id ?? null"
+          @created="onCreated"
+          @edit="selectedId = $event.id"
+        />
+
+        <LinksToolbar
+          ref="toolbar"
+          v-model:filters="filters"
+          :tags="tags"
+          :show-status="!isArchiveView"
+          :searching="searching"
+          :total="linksPagination.total"
+          @clear="update(clearedSearch(view.scope))"
+        />
+
+        <p role="status" class="sr-only">{{ selectionStatus(checkedIds.length) }}</p>
+
+        <LinksBulkBar
+          v-if="canEdit && checkedIds.length"
+          :ids="checkedIds"
+          :folders="folders"
+          :known-tags="tags"
+          :archive-view="isArchiveView"
+          @clear="checkedIds = []"
+        />
+
+        <label
+          v-if="canEdit && links.length"
+          class="mt-3 inline-flex cursor-pointer items-center gap-2 text-xs text-faint hover:text-muted"
+        >
+          <Checkbox
+            :model-value="pageState === 'all'"
+            :indeterminate="pageState === 'some'"
+            @update:model-value="checkedIds = togglePage(checkedIds, visibleIds)"
           />
+          Select all on this page
+        </label>
 
-          <LinkComposer
-            v-if="canEdit && !isArchiveView"
-            ref="composer"
-            class="mt-6"
-            :domains="domains"
+        <div v-if="links.length" class="-mx-3 mt-3 space-y-px" role="list" aria-label="Links">
+          <LinkRow
+            v-for="link in links"
+            :key="link.id"
+            :link="link"
+            :selected="link.id === selectedId"
             :folders="folders"
-            :folder-id="view.folder?.id ?? null"
-            :preferred-domain-id="workspace?.preferred_domain_id ?? null"
-            @created="onCreated"
-            @edit="selectedId = $event.id"
+            :show-folder="!filters.folder"
+            :countdown="countdownFor(link)"
+            :compact="selected !== null"
+            :selectable="canEdit"
+            :checked="checkedIds.includes(link.id)"
+            :health="linkHealthSummary(link, health)"
+            @select="select(link)"
+            @toggle="checkedIds = toggleSelected(checkedIds, link.id)"
+            @removed="selectedId === link.id && (selectedId = null)"
           />
-
-          <LinksToolbar
-            ref="toolbar"
-            v-model:filters="filters"
-            :tags="tags"
-            :show-status="!isArchiveView"
-            :searching="searching"
-            :total="linksPagination.total"
-            @clear="update(clearedSearch(view.scope))"
-          />
-
-          <p role="status" class="sr-only">{{ selectionStatus(checkedIds.length) }}</p>
-
-          <LinksBulkBar
-            v-if="canEdit && checkedIds.length"
-            :ids="checkedIds"
-            :folders="folders"
-            :known-tags="tags"
-            :archive-view="isArchiveView"
-            @clear="checkedIds = []"
-          />
-
-          <label
-            v-if="canEdit && links.length"
-            class="mt-3 inline-flex cursor-pointer items-center gap-2 text-xs text-faint hover:text-muted"
-          >
-            <Checkbox
-              :model-value="pageState === 'all'"
-              :indeterminate="pageState === 'some'"
-              @update:model-value="checkedIds = togglePage(checkedIds, visibleIds)"
-            />
-            Select all on this page
-          </label>
-
-          <div v-if="links.length" class="-mx-3 mt-3 space-y-px" role="list" aria-label="Links">
-            <LinkRow
-              v-for="link in links"
-              :key="link.id"
-              :link="link"
-              :selected="link.id === selectedId"
-              :folders="folders"
-              :show-folder="!filters.folder"
-              :countdown="countdownFor(link)"
-              :compact="selected !== null"
-              :selectable="canEdit"
-              :checked="checkedIds.includes(link.id)"
-              :health="linkHealthSummary(link, health)"
-              @select="select(link)"
-              @toggle="checkedIds = toggleSelected(checkedIds, link.id)"
-              @removed="selectedId === link.id && (selectedId = null)"
-            />
-          </div>
-
-          <div v-else class="mt-4 rounded-xl border border-dashed">
-            <EmptyState :title="empty.title" :description="empty.description">
-              <template #icon><Link2 class="h-5 w-5" /></template>
-              <template v-if="searching" #action>
-                <Button variant="secondary" size="sm" type="button" @click="update(clearedSearch(view.scope))"
-                  >Clear filters</Button
-                >
-              </template>
-            </EmptyState>
-          </div>
-
-          <LinksPagination :pagination="linksPagination" @page="goToPage" />
-
-          <p
-            v-if="links.length && canEdit && (navigation?.folders.length ?? 0) > 0"
-            class="mt-6 hidden text-center text-xs text-faint lg:block"
-          >
-            Drag a link onto a folder in the sidebar to move it ·
-            <Kbd>J</Kbd> <Kbd>K</Kbd> to browse
-          </p>
         </div>
-      </div>
 
-      <Transition
-        enter-active-class="transition-[width,padding,translate,opacity] duration-300 ease-drawer motion-reduce:transition-none"
-        enter-from-class="translate-x-4 opacity-0 xl:w-0! xl:translate-x-0 xl:pl-0!"
-        leave-active-class="transition-[width,padding,translate,opacity] duration-200 ease-drawer motion-reduce:transition-none"
-        leave-to-class="translate-x-4 opacity-0 xl:w-0! xl:translate-x-0 xl:pl-0!"
+        <div v-else class="mt-4 rounded-xl border border-dashed">
+          <EmptyState :title="empty.title" :description="empty.description">
+            <template #icon><Link2 class="h-5 w-5" /></template>
+            <template v-if="searching" #action>
+              <Button variant="secondary" size="sm" type="button" @click="update(clearedSearch(view.scope))"
+                >Clear filters</Button
+              >
+            </template>
+          </EmptyState>
+        </div>
+
+        <LinksPagination :pagination="linksPagination" @page="goToPage" />
+
+        <p
+          v-if="links.length && canEdit && (navigation?.folders.length ?? 0) > 0"
+          class="mt-6 hidden text-center text-xs text-faint lg:block"
+        >
+          Drag a link onto a folder in the sidebar to move it ·
+          <Kbd>J</Kbd> <Kbd>K</Kbd> to browse
+        </p>
+      </div>
+    </div>
+
+    <Transition
+      enter-active-class="transition-[width,padding,translate,opacity] duration-300 ease-drawer motion-reduce:transition-none"
+      enter-from-class="translate-x-4 opacity-0 xl:w-0! xl:translate-x-0 xl:pl-0!"
+      leave-active-class="transition-[width,padding,translate,opacity] duration-200 ease-drawer motion-reduce:transition-none"
+      leave-to-class="translate-x-4 opacity-0 xl:w-0! xl:translate-x-0 xl:pl-0!"
+    >
+      <div
+        v-if="selected"
+        class="fixed inset-0 z-40 sm:inset-y-2 sm:left-auto sm:right-2 sm:w-[440px] sm:max-w-[calc(100vw-1rem)] xl:static xl:z-auto xl:h-full xl:w-[448px] xl:max-w-none xl:shrink-0 xl:overflow-hidden xl:pl-2 2xl:w-[488px]"
       >
         <div
-          v-if="selected"
-          class="fixed inset-0 z-40 sm:inset-y-2 sm:left-auto sm:right-2 sm:w-[440px] sm:max-w-[calc(100vw-1rem)] xl:static xl:z-auto xl:h-full xl:w-[448px] xl:max-w-none xl:shrink-0 xl:overflow-hidden xl:pl-2 2xl:w-[488px]"
+          class="h-full overflow-hidden sm:rounded-xl sm:shadow-dialog xl:w-[440px] xl:border xl:shadow-none 2xl:w-[480px]"
         >
-          <div
-            class="h-full overflow-hidden sm:rounded-xl sm:shadow-dialog xl:w-[440px] xl:border xl:shadow-none 2xl:w-[480px]"
-          >
-            <LinkInspector
-              :link="selected"
-              :domains="usableDomains"
-              :folders="folders"
-              :known-tags="tags"
-              :routing-schema="routingSchema"
-              :utm-templates="utmTemplates"
-              :health="health"
-              @close="selectedId = null"
-            />
-          </div>
+          <LinkInspector
+            :link="selected"
+            :domains="usableDomains"
+            :folders="folders"
+            :known-tags="tags"
+            :routing-schema="routingSchema"
+            :utm-templates="utmTemplates"
+            :health="health"
+            @close="selectedId = null"
+          />
         </div>
-      </Transition>
-    </div>
-  </AuthenticatedLayout>
+      </div>
+    </Transition>
+  </div>
 </template>

@@ -2,11 +2,14 @@
 import { Head, useForm } from '@inertiajs/vue3';
 import { LockKeyhole } from '@lucide/vue';
 
+import AuthCard from '@/Components/Auth/AuthCard.vue';
 import AuthIcon from '@/Components/Auth/AuthIcon.vue';
 import Button from '@/Components/ui/Button.vue';
 import Field from '@/Components/ui/Field.vue';
 import PasswordInput from '@/Components/ui/PasswordInput.vue';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
+
+defineOptions({ layout: GuestLayout });
 
 const form = useForm({
   password: '',
@@ -22,7 +25,7 @@ const submit = () => {
 </script>
 
 <template>
-  <GuestLayout title="Confirm your password" description="This is a secure area. Confirm your password to continue.">
+  <AuthCard title="Confirm your password" description="This is a secure area. Confirm your password to continue.">
     <Head title="Confirm your password" />
 
     <template #icon>
@@ -44,5 +47,5 @@ const submit = () => {
 
       <Button class="mt-1 w-full" size="lg" :loading="form.processing">Confirm</Button>
     </form>
-  </GuestLayout>
+  </AuthCard>
 </template>

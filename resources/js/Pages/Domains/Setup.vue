@@ -3,16 +3,19 @@ import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { ArrowLeft, Check, Link2 } from '@lucide/vue';
 import { computed } from 'vue';
 
+import SettingsPage from '@/Components/Settings/SettingsPage.vue';
 import Button from '@/Components/ui/Button.vue';
 import Field from '@/Components/ui/Field.vue';
 import Input from '@/Components/ui/Input.vue';
-import SettingsLayout from '@/Layouts/SettingsLayout.vue';
+import { settingsLayout } from '@/Layouts/settingsLayout';
 import { domainEdge, setupDescription, setupStep } from '@/lib/domains';
 import { useShell } from '@/lib/shell';
 import type { DomainSetup } from '@/types/payloads';
 
 import DnsRecordsStep from './DnsRecordsStep.vue';
 import SetupProgress from './SetupProgress.vue';
+
+defineOptions({ layout: settingsLayout });
 
 const props = defineProps<{ domain: DomainSetup | null }>();
 
@@ -33,7 +36,7 @@ function submitHostname() {
 <template>
   <Head :title="domain ? `Set up ${domain.hostname}` : 'Add a domain'" />
 
-  <SettingsLayout :title="pageTitle" :description="pageDescription">
+  <SettingsPage :title="pageTitle" :description="pageDescription">
     <template #actions>
       <Link :href="route('domains.index')">
         <Button variant="ghost" size="sm" type="button"><ArrowLeft class="h-4 w-4" /> Domains</Button>
@@ -88,5 +91,5 @@ function submitHostname() {
         </div>
       </div>
     </section>
-  </SettingsLayout>
+  </SettingsPage>
 </template>

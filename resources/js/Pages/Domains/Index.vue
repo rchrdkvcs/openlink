@@ -3,9 +3,10 @@ import { Head } from '@inertiajs/vue3';
 import { Globe, Plus } from '@lucide/vue';
 import { computed, ref } from 'vue';
 
+import SettingsPage from '@/Components/Settings/SettingsPage.vue';
 import Button from '@/Components/ui/Button.vue';
 import EmptyState from '@/Components/ui/EmptyState.vue';
-import SettingsLayout from '@/Layouts/SettingsLayout.vue';
+import { settingsLayout } from '@/Layouts/settingsLayout';
 import { transferTargetOptions } from '@/lib/domains';
 import { useShell } from '@/lib/shell';
 import type { Domain } from '@/types/payloads';
@@ -13,6 +14,8 @@ import type { Domain } from '@/types/payloads';
 import AddDomainDialog from './AddDomainDialog.vue';
 import DomainRow from './DomainRow.vue';
 import TransferDomainDialog from './TransferDomainDialog.vue';
+
+defineOptions({ layout: settingsLayout });
 
 defineProps<{ domains: Domain[] }>();
 
@@ -27,7 +30,7 @@ const targetWorkspaceOptions = computed(() => transferTargetOptions(workspaces.v
 <template>
   <Head title="Domains" />
 
-  <SettingsLayout title="Domains" description="Hostnames your short links can use, and their DNS status.">
+  <SettingsPage title="Domains" description="Hostnames your short links can use, and their DNS status.">
     <template v-if="canManage" #actions>
       <Button type="button" @click="addOpen = true"><Plus class="h-4 w-4" /> Add domain</Button>
     </template>
@@ -54,5 +57,5 @@ const targetWorkspaceOptions = computed(() => transferTargetOptions(workspaces.v
     <AddDomainDialog v-model:open="addOpen" />
 
     <TransferDomainDialog v-model:domain="transferTarget" :options="targetWorkspaceOptions" />
-  </SettingsLayout>
+  </SettingsPage>
 </template>

@@ -45,7 +45,7 @@ Layering: `background` (sidebar) → `canvas` (inset content panel, `rounded-xl 
 
 | Need | Component |
 | --- | --- |
-| Page header | `ui/PageHeader` (or `SettingsLayout` title/description/actions) |
+| Page header | `ui/PageHeader` (or `Settings/SettingsPage` title/description/actions) |
 | Settings form | `ui/SettingsGroup` + `ui/SettingsRow` (label + description left, control right; `stacked` for wide controls) |
 | Unsaved changes | `ui/SaveBar` (floating, appears only when dirty) |
 | Menu / row actions | `ui/Menu`, `ui/MenuItem`, `ui/MenuSeparator`, `ui/MenuLabel` (radix) — never hand-rolled popovers |

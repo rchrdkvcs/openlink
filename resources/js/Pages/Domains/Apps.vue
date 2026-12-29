@@ -3,6 +3,7 @@ import { Head, Link, router, useForm } from '@inertiajs/vue3';
 import { ArrowLeft, Copy, Smartphone, Trash2 } from '@lucide/vue';
 import { computed } from 'vue';
 
+import SettingsPage from '@/Components/Settings/SettingsPage.vue';
 import Badge from '@/Components/ui/Badge.vue';
 import Button from '@/Components/ui/Button.vue';
 import EmptyState from '@/Components/ui/EmptyState.vue';
@@ -11,7 +12,7 @@ import Input from '@/Components/ui/Input.vue';
 import SectionCard from '@/Components/ui/SectionCard.vue';
 import SegmentedControl from '@/Components/ui/SegmentedControl.vue';
 import Textarea from '@/Components/ui/Textarea.vue';
-import SettingsLayout from '@/Layouts/SettingsLayout.vue';
+import { settingsLayout } from '@/Layouts/settingsLayout';
 import {
   associationInput,
   emptyDraft,
@@ -23,6 +24,8 @@ import {
 import { confirmAction } from '@/lib/confirm';
 import { copyToClipboard, toast } from '@/lib/toast';
 import type { AppAssociation, AppAssociationFile } from '@/types/payloads';
+
+defineOptions({ layout: settingsLayout });
 
 const props = defineProps<{
   domain: { id: number; hostname: string; status: string; can_publish: boolean };
@@ -74,7 +77,7 @@ async function remove(association: AppAssociation) {
 <template>
   <Head :title="`Apps for ${domain.hostname}`" />
 
-  <SettingsLayout
+  <SettingsPage
     :title="`Apps for ${domain.hostname}`"
     description="Let your own iOS or Android app open short URLs on this domain."
   >
@@ -238,5 +241,5 @@ async function remove(association: AppAssociation) {
         </ul>
       </SectionCard>
     </div>
-  </SettingsLayout>
+  </SettingsPage>
 </template>

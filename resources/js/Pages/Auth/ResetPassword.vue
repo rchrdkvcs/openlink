@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import { Head, useForm } from '@inertiajs/vue3';
 
+import AuthCard from '@/Components/Auth/AuthCard.vue';
 import Button from '@/Components/ui/Button.vue';
 import Field from '@/Components/ui/Field.vue';
 import Input from '@/Components/ui/Input.vue';
 import PasswordInput from '@/Components/ui/PasswordInput.vue';
 import GuestLayout from '@/Layouts/GuestLayout.vue';
+
+defineOptions({ layout: GuestLayout });
 
 const props = defineProps<{
   email: string;
@@ -29,7 +32,7 @@ const submit = () => {
 </script>
 
 <template>
-  <GuestLayout title="Choose a new password" description="Use a long, unique password you don’t use anywhere else.">
+  <AuthCard title="Choose a new password" description="Use a long, unique password you don’t use anywhere else.">
     <Head title="Reset your password" />
 
     <form class="grid gap-5" @submit.prevent="submit">
@@ -68,5 +71,5 @@ const submit = () => {
 
       <Button class="mt-1 w-full" size="lg" :loading="form.processing">Reset password</Button>
     </form>
-  </GuestLayout>
+  </AuthCard>
 </template>

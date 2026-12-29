@@ -3,17 +3,20 @@ import { Head, usePage } from '@inertiajs/vue3';
 import { Copy, Plus, Webhook, X } from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
 
+import SettingsPage from '@/Components/Settings/SettingsPage.vue';
 import Button from '@/Components/ui/Button.vue';
 import EmptyState from '@/Components/ui/EmptyState.vue';
 import IconButton from '@/Components/ui/IconButton.vue';
 import SettingsGroup from '@/Components/ui/SettingsGroup.vue';
-import SettingsLayout from '@/Layouts/SettingsLayout.vue';
+import { settingsLayout } from '@/Layouts/settingsLayout';
 import { useShell } from '@/lib/shell';
 import { copyToClipboard } from '@/lib/toast';
 import type { WebhookEndpoint, WebhookEventOption } from '@/types/payloads';
 
 import EndpointDialog from './EndpointDialog.vue';
 import EndpointGroup from './EndpointGroup.vue';
+
+defineOptions({ layout: settingsLayout });
 
 const props = defineProps<{
   endpoints: WebhookEndpoint[];
@@ -57,7 +60,7 @@ function edit(endpoint: WebhookEndpoint) {
 <template>
   <Head title="Webhooks" />
 
-  <SettingsLayout
+  <SettingsPage
     title="Webhooks"
     :description="`Notify other tools when short links change in ${workspace?.name ?? 'this workspace'}.`"
   >
@@ -115,5 +118,5 @@ function edit(endpoint: WebhookEndpoint) {
     </div>
 
     <EndpointDialog v-model:open="dialogOpen" :endpoint="editing" :event-types="eventTypes" />
-  </SettingsLayout>
+  </SettingsPage>
 </template>

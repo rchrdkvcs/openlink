@@ -12,7 +12,7 @@ import { useShell } from '@/lib/shell';
 
 const emit = defineEmits<{ create: [] }>();
 
-const { workspace, workspaces, canManage } = useShell();
+const { workspace, workspaces, canManage, isCurrentRoute } = useShell();
 
 const switchDestination = computed(() => {
   const sections = [
@@ -27,7 +27,7 @@ const switchDestination = computed(() => {
     ['settings.index', 'settings.index'],
   ];
 
-  return sections.find(([pattern]) => route().current(pattern))?.[1] ?? 'dashboard';
+  return sections.find(([pattern]) => isCurrentRoute(pattern))?.[1] ?? 'dashboard';
 });
 
 function switchTo(id: number) {

@@ -16,19 +16,13 @@ import {
 } from '@lucide/vue';
 import { computed } from 'vue';
 
-import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout.vue';
 import { useShell } from '@/lib/shell';
 
-defineProps<{
-  title: string;
-  description?: string;
-}>();
-
-const { user, canManage, query } = useShell();
+const { user, canManage, query, isCurrentRoute } = useShell();
 
 type NavItem = { label: string; href: string; icon: unknown; active: boolean };
 
-const accountTab = computed(() => (route().current('profile.edit') ? (query.value.get('tab') ?? 'profile') : null));
+const accountTab = computed(() => (isCurrentRoute('profile.edit') ? (query.value.get('tab') ?? 'profile') : null));
 
 const groups = computed(() => {
   const result: { label: string; items: NavItem[] }[] = [];
@@ -41,21 +35,21 @@ const groups = computed(() => {
           label: 'General',
           href: route('settings.workspace'),
           icon: Building2,
-          active: route().current('settings.workspace'),
+          active: isCurrentRoute('settings.workspace'),
         },
-        { label: 'Domains', href: route('domains.index'), icon: Globe2, active: route().current('domains.*') },
-        { label: 'Members', href: route('members.index'), icon: Users, active: route().current('members.*') },
+        { label: 'Domains', href: route('domains.index'), icon: Globe2, active: isCurrentRoute('domains.*') },
+        { label: 'Members', href: route('members.index'), icon: Users, active: isCurrentRoute('members.*') },
         {
           label: 'Webhooks',
           href: route('settings.webhooks'),
           icon: Webhook,
-          active: route().current('settings.webhooks'),
+          active: isCurrentRoute('settings.webhooks'),
         },
         {
           label: 'Weekly summary',
           href: route('settings.summaries'),
           icon: Mail,
-          active: route().current('settings.summaries'),
+          active: isCurrentRoute('settings.summaries'),
         },
       ],
     });
@@ -105,13 +99,13 @@ const groups = computed(() => {
           label: 'Instance settings',
           href: route('settings.index'),
           icon: Server,
-          active: route().current('settings.index'),
+          active: isCurrentRoute('settings.index'),
         },
         {
           label: 'Diagnostics',
           href: route('settings.diagnostics'),
           icon: Activity,
-          active: route().current('settings.diagnostics'),
+          active: isCurrentRoute('settings.diagnostics'),
         },
       ],
     });
@@ -122,55 +116,44 @@ const groups = computed(() => {
 </script>
 
 <template>
-  <AuthenticatedLayout panels>
-    <div class="flex flex-col gap-8 px-4 py-6 sm:px-6 lg:h-full lg:flex-row lg:gap-2 lg:p-0">
-      <nav
-        class="shrink-0 lg:w-60 lg:overflow-y-auto lg:overscroll-contain lg:rounded-xl lg:border lg:bg-canvas lg:px-3 lg:py-6"
-        aria-label="Settings"
-      >
-        <p class="mb-4 hidden px-2 text-[22px] font-semibold tracking-[-0.015em] lg:block">Settings</p>
-        <div class="flex gap-6 overflow-x-auto pb-1 lg:block lg:space-y-6 lg:overflow-visible lg:pb-0">
-          <div v-for="group in groups" :key="group.label" class="shrink-0">
-            <p class="mb-1 truncate px-2 text-xs font-medium text-faint">{{ group.label }}</p>
-            <div class="flex gap-px lg:block lg:space-y-px">
-              <Link
-                v-for="item in group.items"
-                :key="item.label"
-                :href="item.href"
-                :aria-current="item.active ? 'page' : undefined"
-                class="group flex h-8 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-2 text-[13px] font-medium transition-colors duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
-                :class="
-                  item.active ? 'bg-elevated text-foreground' : 'text-muted hover:bg-elevated/50 hover:text-foreground'
-                "
-              >
-                <component
-                  :is="item.icon"
-                  class="h-4 w-4 shrink-0"
-                  :class="item.active ? 'text-foreground' : 'text-faint group-hover:text-muted'"
-                />
-                {{ item.label }}
-              </Link>
-            </div>
-          </div>
-        </div>
-      </nav>
-
-      <div
-        class="min-w-0 flex-1 [scrollbar-gutter:stable] lg:overflow-y-auto lg:overscroll-contain lg:rounded-xl lg:border lg:bg-canvas lg:px-8 lg:py-8"
-      >
-        <div class="w-full">
-          <header class="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <div class="min-w-0">
-              <h1 class="text-[22px] font-semibold tracking-[-0.015em] text-foreground">{{ title }}</h1>
-              <p v-if="description" class="mt-1 text-sm text-muted">{{ description }}</p>
-            </div>
-            <div v-if="$slots.actions" class="flex shrink-0 items-center gap-2"><slot name="actions" /></div>
-          </header>
-          <div class="space-y-8">
-            <slot />
+  <div class="flex flex-col gap-8 px-4 py-6 sm:px-6 lg:h-full lg:flex-row lg:gap-2 lg:p-0">
+    <nav
+      class="shrink-0 lg:w-60 lg:overflow-y-auto lg:overscroll-contain lg:rounded-xl lg:border lg:bg-canvas lg:px-3 lg:py-6"
+      aria-label="Settings"
+    >
+      <p class="mb-4 hidden px-2 text-[22px] font-semibold tracking-[-0.015em] lg:block">Settings</p>
+      <div class="flex gap-6 overflow-x-auto pb-1 lg:block lg:space-y-6 lg:overflow-visible lg:pb-0">
+        <div v-for="group in groups" :key="group.label" class="shrink-0">
+          <p class="mb-1 truncate px-2 text-xs font-medium text-faint">{{ group.label }}</p>
+          <div class="flex gap-px lg:block lg:space-y-px">
+            <Link
+              v-for="item in group.items"
+              :key="item.label"
+              :href="item.href"
+              prefetch
+              :aria-current="item.active ? 'page' : undefined"
+              class="group flex h-8 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-2 text-[13px] font-medium transition-colors duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+              :class="
+                item.active ? 'bg-elevated text-foreground' : 'text-muted hover:bg-elevated/50 hover:text-foreground'
+              "
+            >
+              <component
+                :is="item.icon"
+                class="h-4 w-4 shrink-0"
+                :class="item.active ? 'text-foreground' : 'text-faint group-hover:text-muted'"
+              />
+              {{ item.label }}
+            </Link>
           </div>
         </div>
       </div>
+    </nav>
+
+    <div
+      scroll-region
+      class="min-w-0 flex-1 [scrollbar-gutter:stable] lg:overflow-y-auto lg:overscroll-contain lg:rounded-xl lg:border lg:bg-canvas lg:px-8 lg:py-8"
+    >
+      <slot />
     </div>
-  </AuthenticatedLayout>
+  </div>
 </template>

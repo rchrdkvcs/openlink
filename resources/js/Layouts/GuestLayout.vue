@@ -2,6 +2,7 @@
 import { Link } from '@inertiajs/vue3';
 
 import ApplicationLogo from '@/Components/ApplicationLogo.vue';
+import EmailVerificationConfirmation from '@/Components/Auth/EmailVerificationConfirmation.vue';
 import PublicBackdrop from '@/Components/PublicState/PublicBackdrop.vue';
 </script>
 
@@ -13,7 +14,7 @@ import PublicBackdrop from '@/Components/PublicState/PublicBackdrop.vue';
       <Link
         href="/"
         aria-label="Openlink"
-        class="-m-1 inline-flex rounded-lg p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/25"
+        class="-m-1 inline-flex rounded-lg p-1 focus-visible:ring-2 focus-visible:ring-accent/25 focus-visible:outline-none"
       >
         <ApplicationLogo class="h-8 w-auto" />
       </Link>
@@ -22,5 +23,7 @@ import PublicBackdrop from '@/Components/PublicState/PublicBackdrop.vue';
     <div class="relative flex flex-1 items-center px-5 py-12 sm:px-10 sm:pb-24">
       <slot />
     </div>
+
+    <EmailVerificationConfirmation />
   </main>
 </template>

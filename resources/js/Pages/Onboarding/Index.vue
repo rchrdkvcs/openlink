@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Check, Copy } from '@lucide/vue';
 import { computed } from 'vue';
 
 import ApplicationLogo from '@/Components/ApplicationLogo.vue';
+import EmailVerificationConfirmation from '@/Components/Auth/EmailVerificationConfirmation.vue';
 import Button from '@/Components/ui/Button.vue';
 import Field from '@/Components/ui/Field.vue';
 import IconButton from '@/Components/ui/IconButton.vue';
@@ -78,7 +79,7 @@ const workspaceName = computed(() => props.workspace?.name ?? workspaceForm.name
                 <section :key="step" :aria-labelledby="`onboarding-step-${step}`">
                   <h1
                     :id="`onboarding-step-${step}`"
-                    class="text-[28px] font-semibold leading-tight tracking-[-0.02em] text-foreground"
+                    class="text-[28px] leading-tight font-semibold tracking-[-0.02em] text-foreground"
                   >
                     {{ definition.title }}
                   </h1>
@@ -102,7 +103,7 @@ const workspaceName = computed(() => props.workspace?.name ?? workspaceForm.name
                         <p class="flex items-center gap-2 text-[13px] font-medium text-success">
                           <Check class="h-3.5 w-3.5" /> Your first link is live
                         </p>
-                        <div class="mt-3 flex items-center gap-2 rounded-lg bg-background/60 py-1 pl-3 pr-1">
+                        <div class="mt-3 flex items-center gap-2 rounded-lg bg-background/60 py-1 pr-1 pl-3">
                           <a
                             :href="firstLink.short_url"
                             target="_blank"
@@ -143,7 +144,7 @@ const workspaceName = computed(() => props.workspace?.name ?? workspaceForm.name
                         <p class="flex items-center gap-2 text-[13px] font-medium text-success">
                           <Check class="h-3.5 w-3.5" /> Invite link ready
                         </p>
-                        <div class="mt-3 flex items-center gap-2 rounded-lg bg-background/60 py-1 pl-3 pr-1">
+                        <div class="mt-3 flex items-center gap-2 rounded-lg bg-background/60 py-1 pr-1 pl-3">
                           <code class="min-w-0 flex-1 truncate font-mono text-xs text-muted">{{
                             teamInviteLink.url
                           }}</code>
@@ -232,6 +233,7 @@ const workspaceName = computed(() => props.workspace?.name ?? workspaceForm.name
       />
     </aside>
 
+    <EmailVerificationConfirmation />
     <Toaster />
   </div>
 </template>

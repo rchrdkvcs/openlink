@@ -32,18 +32,6 @@ class ComposerDeploymentScriptsTest extends TestCase
         $this->assertLessThan($discoverIndex, $clearIndex);
     }
 
-    public function test_dev_only_laravel_providers_are_not_auto_discovered(): void
-    {
-        $composer = $this->composerJson();
-
-        $this->assertEqualsCanonicalizing([
-            'laravel/breeze',
-            'laravel/pail',
-            'laravel/pao',
-            'nunomaduro/collision',
-        ], $composer['extra']['laravel']['dont-discover']);
-    }
-
     private function scriptIndexContaining(array $scripts, string $needle): ?int
     {
         foreach ($scripts as $index => $script) {

@@ -22,10 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->prepend(ApplyEdgeHeaders::class);
         $middleware->alias(['verified' => EnsureEmailIsVerifiedWhenRequired::class]);
-        $middleware->trustProxies(
-            at: env('TRUSTED_PROXIES', '*'),
-            headers: Request::HEADER_X_FORWARDED_TRAEFIK,
-        );
+        $middleware->trustProxies(headers: Request::HEADER_X_FORWARDED_TRAEFIK);
 
         $middleware->web(append: [
             HandleInertiaRequests::class,
@@ -36,7 +33,7 @@ return Application::configure(basePath: dirname(__DIR__))
         Integration::handles($exceptions);
 
         $exceptions->shouldRenderJsonWhen(
-            fn (Request $request) => $request->is('api/*') || $request->routeIs('short-links.routing-preview'),
+            fn (Request $request) => $request->is('api/*') || $request->routeIs('short-links.routing-preview') || $request->expectsJson(),
         );
 
         $exceptions->respond(

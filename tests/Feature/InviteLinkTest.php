@@ -58,6 +58,16 @@ class InviteLinkTest extends TestCase
             ->assertSessionHasErrors('role');
     }
 
+    public function test_json_requests_receive_validation_errors_as_json(): void
+    {
+        [, $owner] = $this->workspaceWithOwner();
+
+        $this->actingAs($owner)
+            ->postJson(route('invite-links.store'), ['role' => WorkspaceMember::ROLE_OWNER])
+            ->assertUnprocessable()
+            ->assertJsonValidationErrors('role');
+    }
+
     public function test_authenticated_user_joins_via_invite_link(): void
     {
         [$workspace, $owner] = $this->workspaceWithOwner();

@@ -215,10 +215,10 @@ importers:
       tailwind-merge:
         specifier: ^3.7.3
         version: 3.7.3
-      tailwindcss-animate:
-        specifier: ^1.0.7
-        version: 1.0.7(tailwindcss@4.3.5)
     devDependencies:
+      '@inertiajs/vite':
+        specifier: ^3.12.0
+        version: 3.12.0(vite@8.4.6(jiti@2.7.0))
       '@inertiajs/vue3':
         specifier: ^3.12.0
         version: 3.12.0(vue@3.5.48(typescript@6.0.3))
@@ -246,6 +246,9 @@ importers:
       tailwindcss:
         specifier: ^4.3.5
         version: 4.3.5
+      tw-animate-css:
+        specifier: ^1.5.0
+        version: 1.5.0
       typescript:
         specifier: ^6.0.3
         version: 6.0.3
@@ -300,6 +303,11 @@ packages:
     peerDependenciesMeta:
       axios:
         optional: true
+
+  '@inertiajs/vite@3.12.0':
+    resolution: {integrity: sha512-G2AAJ0m1gXtoNbLijG58NUTWq3Jr2+LkafZZU/mpw7YyVLfVOcWmXLl1xq9D21ca6fRlsKA7yDEANWIu3jsC8w==}
+    peerDependencies:
+      vite: ^7.0.0 || ^8.0.0
 
   '@inertiajs/vue3@3.12.0':
     resolution: {integrity: sha512-N1m5rHA8dm3wLM9t14AfmFS2zPQwk7Fx4DhveW0O1Do63FTB1b7ibHnM3UpM4erGnFB9nehN6O/2RvbdBMWmnQ==}
@@ -1330,11 +1338,6 @@ packages:
   tailwind-merge@3.7.3:
     resolution: {integrity: sha512-mso1nJGehpi+6B8vjy21KqSBRiH07O2gTohSaf7TjbNTYRtT8CHqKJ+6IykDEhfE8e1UpKX7Cx5WjL3QI7jbrQ==}
 
-  tailwindcss-animate@1.0.7:
-    resolution: {integrity: sha512-bl6mpH3T7I3UFxuvDEXLxy/VuFxBk5bbzplh7tXI68mwMokNYd1t9qPBHlnyTwfa4JGC4zP516I1hYYtQ/vspA==}
-    peerDependencies:
-      tailwindcss: '>=3.0.0 || insiders'
-
   tailwindcss@4.3.5:
     resolution: {integrity: sha512-FcQk9BuffmEHJP2G0XmB2SplU1aLTI7j07Kunk+U74Ny+XiWOtzXz9aujFZ/avntw1e2cOv/3PkgzflQ7gX2vQ==}
 
@@ -1364,6 +1367,9 @@ packages:
 
   tslib@2.9.1:
     resolution: {integrity: sha512-a4Ux9VKuIMHsOS7ENbEq6hK2ZGYIT27Rtl0E4eD9KqwxhKiQeMZE/9xb3IdYwWaSOyIBQLExhQgXDTYoiCxnWA==}
+
+  tw-animate-css@1.5.0:
+    resolution: {integrity: sha512-t3zACF31P7/cJrlEHJH+aDuUQi36PoSWOlzZ4Purw+omgPcLBFOxa50ZCnflMVvcHPNajI7C/UGE1u6e/cRzWA==}
 
   typescript@6.0.3:
     resolution: {integrity: sha512-y2TvuxSZPDyQakkFRPZHKFm+KKVqIisdg9/CZwm9ftvKXLP8NRWj38/ODjNbr43SsoXqNuAisEf1GdCxqWcdBw==}
@@ -1562,6 +1568,16 @@ snapshots:
       '@jridgewell/trace-mapping': 0.3.31
       es-toolkit: 1.54.0
       laravel-precognition: 2.2.0
+
+  '@inertiajs/vite@3.12.0(vite@8.4.6(jiti@2.7.0))':
+    dependencies:
+      '@inertiajs/core': 3.12.0
+      '@jridgewell/remapping': 2.3.5
+      magic-string: 0.30.21
+      tinyglobby: 0.2.17
+      vite: 8.4.6(jiti@2.7.0)
+    transitivePeerDependencies:
+      - axios
 
   '@inertiajs/vue3@3.12.0(vue@3.5.48(typescript@6.0.3))':
     dependencies:
@@ -2391,10 +2407,6 @@ snapshots:
 
   tailwind-merge@3.7.3: {}
 
-  tailwindcss-animate@1.0.7(tailwindcss@4.3.5):
-    dependencies:
-      tailwindcss: 4.3.5
-
   tailwindcss@4.3.5: {}
 
   tapable@2.3.6: {}
@@ -2413,6 +2425,8 @@ snapshots:
   tree-kill@1.2.2: {}
 
   tslib@2.9.1: {}
+
+  tw-animate-css@1.5.0: {}
 
   typescript@6.0.3: {}
 

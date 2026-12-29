@@ -3,6 +3,7 @@ import { Search } from '@lucide/vue';
 import { useStorage } from '@vueuse/core';
 import { onMounted, onUnmounted, ref } from 'vue';
 
+import EmailVerificationConfirmation from '@/Components/Auth/EmailVerificationConfirmation.vue';
 import CommandPalette from '@/Components/Shell/CommandPalette.vue';
 import SidebarContent from '@/Components/Shell/SidebarContent.vue';
 import SidebarResize from '@/Components/Shell/SidebarResize.vue';
@@ -91,6 +92,7 @@ onUnmounted(() => {
 
     <CommandPalette v-model:open="paletteOpen" />
     <CreateWorkspaceModal :show="showCreateWorkspace" @close="showCreateWorkspace = false" />
+    <EmailVerificationConfirmation />
     <ConfirmHost />
     <Toaster />
   </SidebarProvider>

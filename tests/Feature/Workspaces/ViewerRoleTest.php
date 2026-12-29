@@ -40,7 +40,7 @@ class ViewerRoleTest extends TestCase
             ->get(route('links.index'))
             ->assertOk()
             ->assertInertia(fn ($page) => $page
-                ->component('Links/Index')
+                ->component('links/Index')
                 ->where('canEditWorkspace', false)
                 ->has('folders', 1)
                 ->has('links', 2))
@@ -69,7 +69,7 @@ class ViewerRoleTest extends TestCase
             ->get(route('qr-codes.show', $qrCode))
             ->assertOk()
             ->assertInertia(fn ($page) => $page
-                ->component('QrCodes/Show')
+                ->component('qr-codes/Show')
                 ->where('qr.token', 'viewer-qr')
                 ->where('qr.short_link.slug', 'campaign'));
 

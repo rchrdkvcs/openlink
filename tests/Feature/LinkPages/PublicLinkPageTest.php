@@ -29,7 +29,7 @@ class PublicLinkPageTest extends TestCase
             ->assertDontSee('tickets.example.com')
             ->assertDontSee($workspace->name)
             ->assertInertia(fn ($page) => $page
-                ->component('Public/LinkPage')
+                ->component('public/LinkPage')
                 ->where('page', [
                     'title' => 'Spring conference',
                     'display' => ['show_icons' => true, 'show_labels' => true, 'show_urls' => false],
@@ -50,7 +50,7 @@ class PublicLinkPageTest extends TestCase
         $this->get('/p/spring')
             ->assertNotFound()
             ->assertDontSee('Secret launch')
-            ->assertInertia(fn ($page) => $page->component('Public/Unavailable'));
+            ->assertInertia(fn ($page) => $page->component('public/Unavailable'));
     }
 
     public function test_link_page_path_is_matched_without_regard_to_case(): void
@@ -60,14 +60,14 @@ class PublicLinkPageTest extends TestCase
 
         $this->get('/p/Spring')
             ->assertOk()
-            ->assertInertia(fn ($page) => $page->component('Public/LinkPage'));
+            ->assertInertia(fn ($page) => $page->component('public/LinkPage'));
     }
 
     public function test_unknown_link_page_is_neutral(): void
     {
         $this->get('/p/missing')
             ->assertNotFound()
-            ->assertInertia(fn ($page) => $page->component('Public/Unavailable'));
+            ->assertInertia(fn ($page) => $page->component('public/Unavailable'));
     }
 
     public function test_unavailable_links_are_left_out_without_explanation(): void
@@ -128,7 +128,7 @@ class PublicLinkPageTest extends TestCase
             ->assertDontSee('secret.example.com')
             ->assertInertia(fn ($page) => $page->where('page.links.0.url', 'https://localhost/vip'));
 
-        $this->get('/vip')->assertOk()->assertInertia(fn ($page) => $page->component('Public/Password'));
+        $this->get('/vip')->assertOk()->assertInertia(fn ($page) => $page->component('public/Password'));
     }
 
     public function test_listed_link_click_through_uses_normal_resolution(): void

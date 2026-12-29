@@ -50,7 +50,7 @@ export type AppAssociation = {
   sha256_cert_fingerprints: string[] | null;
 };
 
-export type AppAssociationFile = { url: string; content: unknown | null };
+export type AppAssociationFile = { url: string; content: unknown };
 
 export type Folder = { id: number; name: string };
 

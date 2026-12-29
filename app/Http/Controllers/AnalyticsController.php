@@ -23,7 +23,7 @@ class AnalyticsController extends Controller
         $view = $this->activeView($request, $workspace);
         $filters = $targets->resolve($workspace, $view ? AnalyticsFilters::fromQuery($view->filters) : AnalyticsFilters::fromRequest($request));
 
-        return Inertia::render('Analytics/Index', [
+        return Inertia::render('analytics/Index', [
             'report' => $reporter->report($workspace, $filters),
             'filters' => $filters->toQuery() + ['range' => $filters->range],
             'filterOptions' => $this->filterOptions($workspace),

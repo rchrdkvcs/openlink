@@ -87,7 +87,7 @@ class RegistrationTest extends TestCase
         $this->get('/register')
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
-                ->component('Auth/RegistrationUnavailable')
+                ->component('auth/RegistrationUnavailable')
                 ->where('mode', 'invite_only')
                 ->missing('oauthProviders')
                 ->missing('invite'));

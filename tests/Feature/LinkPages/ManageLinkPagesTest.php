@@ -25,7 +25,7 @@ class ManageLinkPagesTest extends TestCase
             ->get(route('link-pages.index'))
             ->assertOk()
             ->assertInertia(fn ($page) => $page
-                ->component('LinkPages/Index')
+                ->component('link-pages/Index')
                 ->has('linkPages', 1)
                 ->where('linkPages.0.name', 'Spring')
                 ->where('linkPages.0.is_published', false)
@@ -124,7 +124,7 @@ class ManageLinkPagesTest extends TestCase
             ->get(route('link-pages.show', $linkPage))
             ->assertOk()
             ->assertInertia(fn ($page) => $page
-                ->component('LinkPages/Show')
+                ->component('link-pages/Show')
                 ->where('linkPage.items.0.availability', 'archived')
                 ->where('linkPage.items.0.short_url', 'https://go.example.test/tickets'));
 

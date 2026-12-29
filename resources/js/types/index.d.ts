@@ -30,6 +30,7 @@ export type PageProps<T extends Record<string, unknown> = Record<string, unknown
   currentWorkspace?: ShellWorkspace | null;
   workspaces?: ShellWorkspace[];
   role?: string | null;
+  sidebarOpen: boolean;
   canManageWorkspace?: boolean;
   canEditWorkspace?: boolean;
   navigation?: Navigation | null;

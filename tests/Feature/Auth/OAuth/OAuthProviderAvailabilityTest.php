@@ -24,13 +24,13 @@ class OAuthProviderAvailabilityTest extends TestCase
         $this->configureDiscord();
 
         $this->get(route('login'))->assertInertia(fn (Assert $page) => $page
-            ->component('Auth/Login')
+            ->component('auth/Login')
             ->where('oauthProviders.google', true)
             ->where('oauthProviders.discord', true)
         );
 
         $this->get(route('register'))->assertInertia(fn (Assert $page) => $page
-            ->component('Auth/Register')
+            ->component('auth/Register')
             ->where('oauthProviders.google', true)
         );
 
@@ -38,7 +38,7 @@ class OAuthProviderAvailabilityTest extends TestCase
         app(InstanceSettings::class)->set('registration_mode', 'open');
 
         $this->get(route('register'))->assertInertia(fn (Assert $page) => $page
-            ->component('Auth/Register')
+            ->component('auth/Register')
             ->where('oauthProviders.google', true)
         );
     }
@@ -51,7 +51,7 @@ class OAuthProviderAvailabilityTest extends TestCase
 
         $this->get(route('register', ['invite' => $inviteLink->token]))
             ->assertInertia(fn (Assert $page) => $page
-                ->component('Auth/Register')
+                ->component('auth/Register')
                 ->where('oauthProviders.google', true)
                 ->where('invite.token', $inviteLink->token)
             );
@@ -60,7 +60,7 @@ class OAuthProviderAvailabilityTest extends TestCase
     public function test_unconfigured_providers_do_not_appear_and_redirect_is_refused(): void
     {
         $this->get(route('login'))->assertInertia(fn (Assert $page) => $page
-            ->component('Auth/Login')
+            ->component('auth/Login')
             ->where('oauthProviders', [])
         );
 

@@ -18,7 +18,8 @@ COPY database ./database
 COPY routes ./routes
 COPY artisan ./artisan
 RUN mkdir -p bootstrap/cache storage/framework/views \
-    && composer dump-autoload --no-dev --classmap-authoritative
+    && composer dump-autoload --no-dev --classmap-authoritative \
+    && php artisan wayfinder:generate --skip-database
 
 
 FROM --platform=$BUILDPLATFORM node:24-alpine AS assets
@@ -31,11 +32,11 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile --ignore-scripts
 
 COPY app ./app
-COPY --from=vendor /app/vendor/tightenco/ziggy ./vendor/tightenco/ziggy
 COPY resources ./resources
+COPY --from=vendor /app/resources/js ./resources/js
 COPY public ./public
-COPY components.json tailwind.config.js tsconfig.json vite.config.js ./
-RUN pnpm run build
+COPY components.json tsconfig.json vite.config.ts ./
+RUN WAYFINDER_COMMAND=true pnpm run build
 
 
 FROM dunglas/frankenphp:1-php8.5-alpine AS production

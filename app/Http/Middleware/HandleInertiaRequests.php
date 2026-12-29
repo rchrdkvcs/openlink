@@ -30,6 +30,7 @@ class HandleInertiaRequests extends Middleware
                 ] : null,
             ],
             'errorReporting' => app(BrowserErrorReporting::class)->forRequest($request),
+            'sidebarOpen' => $request->cookie('sidebar_state', 'true') === 'true',
             'domainEdge' => app(DomainEdgeMode::class)->value,
             ...app(WorkspaceShell::class, ['request' => $request])->props(),
         ];

@@ -37,7 +37,7 @@ class PublicResolutionTest extends TestCase
         $this->get('/missing-link')
             ->assertNotFound()
             ->assertInertia(fn ($page) => $page
-                ->component('Public/Unavailable')
+                ->component('public/Unavailable')
                 ->where('showBranding', true));
 
         app(InstanceSettings::class)->set('public_error_branding', false);
@@ -45,7 +45,7 @@ class PublicResolutionTest extends TestCase
         $this->get('/missing-link')
             ->assertNotFound()
             ->assertInertia(fn ($page) => $page
-                ->component('Public/Unavailable')
+                ->component('public/Unavailable')
                 ->where('showBranding', false));
     }
 
@@ -99,7 +99,7 @@ class PublicResolutionTest extends TestCase
 
         $this->post(route('public.password', $link), ['password' => 'wrong', 'qr_code_id' => $qrCode->id])
             ->assertStatus(403)
-            ->assertInertia(fn ($page) => $page->component('Public/Password')->where('qrCodeId', $qrCode->id));
+            ->assertInertia(fn ($page) => $page->component('public/Password')->where('qrCodeId', $qrCode->id));
         $this->post(route('public.password', $link), ['password' => 'opensesame', 'qr_code_id' => $qrCode->id])
             ->assertRedirect('https://example.com/secret');
 
@@ -160,7 +160,7 @@ class PublicResolutionTest extends TestCase
         $this->get('/missing-link')
             ->assertNotFound()
             ->assertInertia(fn ($page) => $page
-                ->component('Public/Unavailable')
+                ->component('public/Unavailable')
                 ->where('title', 'This link is unavailable')
                 ->where('message', 'The link cannot be opened right now.'));
     }

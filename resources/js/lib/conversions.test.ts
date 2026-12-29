@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import type { ConversionReport } from '@/lib/analytics';
 import { conversionRate, evidenceNote, hasRoutedConversions, pendingNote, windowNote } from '@/lib/conversions';

@@ -34,7 +34,7 @@ class PublicResolutionResponder
 
     private function passwordForm(Request $request, ResolutionResult $result): Response
     {
-        $response = Inertia::render('Public/Password', [
+        $response = Inertia::render('public/Password', [
             'shortLinkId' => $result->shortLink->id,
             'qrCodeId' => $result->qrCode?->id,
             'passwordUrl' => route('public.password', $result->shortLink, false),
@@ -48,7 +48,7 @@ class PublicResolutionResponder
     {
         $shortLink = $result->shortLink;
 
-        return Inertia::render('Public/Scheduled', [
+        return Inertia::render('public/Scheduled', [
             'shortUrl' => $shortLink->domain->hostname.'/'.$shortLink->slug,
             'activatesAt' => $shortLink->activates_at->toIso8601String(),
         ])->toResponse($request);
@@ -58,7 +58,7 @@ class PublicResolutionResponder
     {
         $qrCode = $result->qrCode;
 
-        return Inertia::render('Public/QrCodePayload', [
+        return Inertia::render('public/QrCodePayload', [
             'name' => $qrCode->name,
             'payloadType' => $qrCode->payload_type,
             'payloadTypeLabel' => QrCodeContent::types()[$qrCode->payload_type] ?? 'QR code',
@@ -68,7 +68,7 @@ class PublicResolutionResponder
 
     private function unavailable(Request $request): Response
     {
-        return Inertia::render('Public/Unavailable', [
+        return Inertia::render('public/Unavailable', [
             'showBranding' => (bool) $this->settings->get('public_error_branding'),
             'title' => 'This link is unavailable',
             'message' => 'The link cannot be opened right now.',

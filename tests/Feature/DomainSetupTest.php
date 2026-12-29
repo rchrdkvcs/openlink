@@ -120,7 +120,7 @@ class DomainSetupTest extends TestCase
             ->get(route('domains.setup', $domain))
             ->assertOk()
             ->assertInertia(fn ($page) => $page
-                ->component('Domains/Setup')
+                ->component('settings/domains/Setup')
                 ->where('domainEdge', 'direct')
                 ->where('domain.needs_dns_update', false)
                 ->where('domain.hostname', $domain->hostname)

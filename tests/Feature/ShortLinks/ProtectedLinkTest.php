@@ -35,7 +35,7 @@ class ProtectedLinkTest extends TestCase
         $this->get('http://'.$domain->hostname.'/host-bound-secret')
             ->assertOk()
             ->assertInertia(fn ($page) => $page
-                ->component('Public/Password')
+                ->component('public/Password')
                 ->where('passwordUrl', '/password/'.$link->id));
     }
 

@@ -49,8 +49,8 @@ class RegistrationModesTest extends TestCase
 
         $this->get(route('register'))->assertOk()
             ->assertInertia(fn (Assert $page) => $public
-                ? $page->component('Auth/Register')
-                : $page->component('Auth/RegistrationUnavailable')->where('mode', $mode));
+                ? $page->component('auth/Register')
+                : $page->component('auth/RegistrationUnavailable')->where('mode', $mode));
 
         $response = $this->post(route('register'), $this->registrationFields());
 
@@ -74,8 +74,8 @@ class RegistrationModesTest extends TestCase
 
         $this->get(route('register', ['invite' => $invite->token]))->assertOk()
             ->assertInertia(fn (Assert $page) => $invited
-                ? $page->component('Auth/Register')->where('invite.token', $invite->token)
-                : $page->component('Auth/RegistrationUnavailable')->where('mode', 'closed')->missing('invite'));
+                ? $page->component('auth/Register')->where('invite.token', $invite->token)
+                : $page->component('auth/RegistrationUnavailable')->where('mode', 'closed')->missing('invite'));
 
         $response = $this->post(route('register'), [
             ...$this->registrationFields(),
@@ -103,13 +103,13 @@ class RegistrationModesTest extends TestCase
             $invite->forceFill($attributes)->save();
 
             $this->get(route('register', ['invite' => $invite->token]))->assertOk()
-                ->assertInertia(fn (Assert $page) => $page->component('Auth/RegistrationUnavailable')->where('mode', 'invite_only'));
+                ->assertInertia(fn (Assert $page) => $page->component('auth/RegistrationUnavailable')->where('mode', 'invite_only'));
             $this->post(route('register'), [...$this->registrationFields(), 'invite_token' => $invite->token])
                 ->assertGone();
         }
 
         $this->get(route('register', ['invite' => 'unknown']))->assertOk()
-            ->assertInertia(fn (Assert $page) => $page->component('Auth/RegistrationUnavailable'));
+            ->assertInertia(fn (Assert $page) => $page->component('auth/RegistrationUnavailable'));
         $this->post(route('register'), [...$this->registrationFields(), 'invite_token' => 'unknown'])
             ->assertForbidden();
         $this->assertDatabaseMissing('users', ['email' => 'new@example.com']);
@@ -132,7 +132,7 @@ class RegistrationModesTest extends TestCase
         $this->get(route('login'))->assertOk()
             ->assertInertia(fn (Assert $page) => $page->where('canRegister', true));
         $this->get(route('register'))->assertOk()
-            ->assertInertia(fn (Assert $page) => $page->component('Auth/Register'));
+            ->assertInertia(fn (Assert $page) => $page->component('auth/Register'));
     }
 
     private function registrationFields(): array

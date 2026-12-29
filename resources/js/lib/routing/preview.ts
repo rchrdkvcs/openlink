@@ -160,10 +160,3 @@ export function availabilityReasons(availability: PreviewAvailability): string[]
 
   return reasons;
 }
-
-export function previewErrors(body: unknown): string[] {
-  const errors = (body as { errors?: Record<string, string[] | string> } | null)?.errors;
-  if (!errors) return [];
-
-  return Object.values(errors).flat();
-}

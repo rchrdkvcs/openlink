@@ -32,7 +32,7 @@ class QrCodeModuleTest extends TestCase
             ->get(route('qr-codes.index'))
             ->assertOk()
             ->assertInertia(fn ($page) => $page
-                ->component('QrCodes/Index')
+                ->component('qr-codes/Index')
                 ->where('qrCodes.0.token', $qrCode->token)
                 ->where('payloadTypes.wifi', 'Wi-Fi'));
     }
@@ -149,7 +149,7 @@ class QrCodeModuleTest extends TestCase
         $this->get('/qr/'.$qrCode->token)
             ->assertOk()
             ->assertInertia(fn ($page) => $page
-                ->component('Public/QrCodePayload')
+                ->component('public/QrCodePayload')
                 ->where('payloadType', 'wifi')
                 ->where('content', 'WIFI:T:WPA;S:Lobby;P:secret;H:false;;'));
     }

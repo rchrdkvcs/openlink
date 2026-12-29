@@ -1,5 +1,5 @@
 import { router } from '@inertiajs/vue3';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vite-plus/test';
 
 import { unarchiveLink } from './linkActions';
 import { toast } from './toast';
@@ -9,7 +9,6 @@ vi.mock('./toast', () => ({ toast: vi.fn() }));
 
 beforeEach(() => {
   vi.clearAllMocks();
-  vi.stubGlobal('route', (name: string, id: number) => `${name}/${id}`);
 });
 
 describe('unarchiveLink', () => {
@@ -19,7 +18,11 @@ describe('unarchiveLink', () => {
 
     unarchiveLink(link, onSuccess);
 
-    expect(router.post).toHaveBeenCalledWith('short-links.unarchive/7', { expected_revision: 3 }, expect.any(Object));
+    expect(router.post).toHaveBeenCalledWith(
+      { url: '/short-links/7/unarchive', method: 'post' },
+      { expected_revision: 3 },
+      expect.any(Object),
+    );
     expect(onSuccess).not.toHaveBeenCalled();
     expect(toast).not.toHaveBeenCalled();
     const options = vi.mocked(router.post).mock.calls[0][2]!;

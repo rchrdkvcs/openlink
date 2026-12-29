@@ -17,13 +17,17 @@ use App\Services\LinkPreviews\LinkPreviewImageCleanup;
 use App\Services\QrCodes\QrCodeLogoCleanup;
 use App\Services\ShortLinks\History\UrlRedaction;
 use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Console\Events\CommandStarting;
+use Illuminate\Foundation\DevCommands;
 use Illuminate\Http\Request;
 use Illuminate\Queue\Events\JobProcessed;
 use Illuminate\Queue\Events\JobProcessing;
 use Illuminate\Queue\Events\Looping;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Event;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Vite;
 use Illuminate\Support\ServiceProvider;
 use SocialiteProviders\Discord\Provider as DiscordProvider;
@@ -51,6 +55,8 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Vite::prefetch(concurrency: 3);
+
+        DevCommands::artisan('serve', 'server');
 
         Gate::define('administer-instance', fn (User $user): bool => (bool) $user->is_instance_admin);
 
@@ -88,6 +94,12 @@ class AppServiceProvider extends ServiceProvider
 
         Event::listen([Looping::class, JobProcessing::class, JobProcessed::class], fn (Looping|JobProcessing|JobProcessed $event) => $this->app->make(Heartbeats::class)->workerActive($event->connectionName));
 
+        Event::listen(function (CommandStarting $event): void {
+            if ($event->command === 'wayfinder:generate') {
+                $this->makeRouteUrlsRelative();
+            }
+        });
+
         Event::listen(function (SocialiteWasCalled $event): void {
             $event->extendSocialite('discord', DiscordProvider::class);
         });
@@ -95,5 +107,12 @@ class AppServiceProvider extends ServiceProvider
         Event::subscribe(QrCodeLogoCleanup::class);
         Event::subscribe(LinkPreviewImageCleanup::class);
         Event::subscribe(LinkPageLogoCleanup::class);
+    }
+
+    private function makeRouteUrlsRelative(): void
+    {
+        foreach (Route::getRoutes()->getRoutes() as $route) {
+            $route->setAction(Arr::except($route->getAction(), 'domain'));
+        }
     }
 }

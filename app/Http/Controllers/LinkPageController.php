@@ -31,7 +31,7 @@ class LinkPageController extends Controller
     {
         $workspace = $current->require();
 
-        return Inertia::render('LinkPages/Index', [
+        return Inertia::render('link-pages/Index', [
             'linkPages' => $workspace->linkPages()
                 ->withCount('items')
                 ->orderByDesc('created_at')->orderByDesc('id')
@@ -52,7 +52,7 @@ class LinkPageController extends Controller
         $workspace = $current->require();
         Gate::authorize('view', $linkPage);
 
-        return Inertia::render('LinkPages/Show', [
+        return Inertia::render('link-pages/Show', [
             'linkPage' => $this->payload->editor($linkPage),
             'shortLinks' => $this->entries->withAvailability($workspace, $options->for($workspace)),
             'pathPrefix' => $this->pathPrefix(),

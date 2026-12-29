@@ -13,7 +13,7 @@ class InstanceDiagnosticsController extends Controller
 {
     public function show(InstanceDiagnostics $diagnostics): Response
     {
-        return Inertia::render('Settings/Diagnostics', [
+        return Inertia::render('settings/Diagnostics', [
             ...$diagnostics->report(),
             'canSendTestMail' => $diagnostics->canSendTestMail(),
         ]);

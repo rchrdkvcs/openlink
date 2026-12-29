@@ -136,7 +136,7 @@ class ConversionReportTest extends TestCase
             ->get('/analytics')
             ->assertOk()
             ->assertInertia(fn ($page) => $page
-                ->component('Analytics/Index')
+                ->component('analytics/Index')
                 ->where('report.conversions.totals.conversions', 1)
                 ->where('report.conversions.links.0.insufficient_evidence', true));
     }

@@ -29,7 +29,7 @@ class RoutingEditorPageTest extends TestCase
             ->get(route('links.routing', $link))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
-                ->component('Links/Routing')
+                ->component('links/Routing')
                 ->where('link.id', $link->id)
                 ->where('link.routing_rules.0.name', 'France')
                 ->has('routingSchema.conditionTypes')

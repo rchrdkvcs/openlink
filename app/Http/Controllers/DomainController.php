@@ -21,14 +21,14 @@ class DomainController extends Controller
     {
         $current->require('manage');
 
-        return Inertia::render('Domains/Setup', ['domain' => null]);
+        return Inertia::render('settings/domains/Setup', ['domain' => null]);
     }
 
     public function setup(Domain $domain, DomainPayload $payload): Response
     {
         Gate::authorize('manage', $domain);
 
-        return Inertia::render('Domains/Setup', ['domain' => $payload->handle($domain)]);
+        return Inertia::render('settings/domains/Setup', ['domain' => $payload->handle($domain)]);
     }
 
     public function store(StoreDomainRequest $request, CurrentWorkspace $current, DomainLifecycle $domains): RedirectResponse

@@ -29,7 +29,7 @@ class InstanceDiagnosticsAccessTest extends TestCase
             ->get(route('settings.diagnostics'))
             ->assertOk()
             ->assertInertia(fn ($page) => $page
-                ->component('Settings/Diagnostics')
+                ->component('settings/Diagnostics')
                 ->has('checks.database')
                 ->has('checks.redis')
                 ->has('checks.worker')

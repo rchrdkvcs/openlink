@@ -8,7 +8,7 @@ No Link Page surface fetches a remote image or performs DNS resolution. These as
 
 ## Bundled assets
 
-The PNG files in `resources/js/Components/LinkPages/favicons` were obtained from the services' own favicon assets on 2026-10-22, decoded and re-encoded as 32 × 32 PNGs. Service names and marks belong to their respective owners and identify link services; they do not imply endorsement.
+The PNG files in `resources/js/components/link-pages/favicons` were obtained from the services' own favicon assets on 2026-10-22, decoded and re-encoded as 32 × 32 PNGs. Service names and marks belong to their respective owners and identify link services; they do not imply endorsement.
 
 | Service | Exact recognised hosts | Source asset |
 | --- | --- | --- |

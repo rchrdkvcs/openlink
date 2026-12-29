@@ -1,17 +1,6 @@
 import { PageProps as InertiaPageProps } from '@inertiajs/core';
-import { route as ziggyRoute } from 'ziggy-js';
 
-import { PageProps as AppPageProps } from './';
-
-declare global {
-  var route: typeof ziggyRoute;
-}
-
-declare module 'vue' {
-  interface ComponentCustomProperties {
-    route: typeof ziggyRoute;
-  }
-}
+import { PageProps as AppPageProps } from '.';
 
 declare module '@inertiajs/core' {
   interface PageProps extends InertiaPageProps, AppPageProps {}

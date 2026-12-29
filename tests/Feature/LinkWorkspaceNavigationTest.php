@@ -85,7 +85,7 @@ class LinkWorkspaceNavigationTest extends TestCase
         $this->get(route('settings.workspace'))
             ->assertOk()
             ->assertInertia(fn ($page) => $page
-                ->component('Settings/Workspace')
+                ->component('settings/Workspace')
                 ->where('currentWorkspace.id', $workspace->id)
                 ->where('canDelete', false));
 

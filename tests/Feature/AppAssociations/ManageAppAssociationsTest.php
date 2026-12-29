@@ -270,7 +270,7 @@ class ManageAppAssociationsTest extends TestCase
             ->get(route('domains.apps', $domain))
             ->assertOk()
             ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Domains/Apps')
+                ->component('settings/domains/Apps')
                 ->where('domain.hostname', 'go.shop.test')
                 ->where('domain.can_publish', true)
                 ->has('associations', 1)

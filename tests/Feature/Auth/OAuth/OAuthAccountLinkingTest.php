@@ -112,7 +112,7 @@ class OAuthAccountLinkingTest extends TestCase
 
         $this->actingAs($user->fresh())->get($response->headers->get('Location'))
             ->assertInertia(fn (Assert $page) => $page
-                ->component('Profile/Edit')
+                ->component('settings/profile/Edit')
                 ->has('connectedIdentities', 1)
                 ->where('connectedIdentities.0.email', 'profile@example.com')
                 ->where('connectedIdentities.0.is_valid', true)
@@ -145,7 +145,7 @@ class OAuthAccountLinkingTest extends TestCase
 
         $this->actingAs($user->fresh())->get($response->headers->get('Location'))
             ->assertInertia(fn (Assert $page) => $page
-                ->component('Profile/Edit')
+                ->component('settings/profile/Edit')
                 ->has('connectedIdentities', 1)
                 ->where('connectedIdentities.0.provider', $provider)
                 ->where('connectedIdentities.0.email', $user->email)

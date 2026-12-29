@@ -23,7 +23,7 @@ class OnboardingController extends Controller
         }
 
         if (! $hasWorkspace) {
-            return Inertia::render('Onboarding/Index', [
+            return Inertia::render('onboarding/Index', [
                 'workspace' => null,
                 'domains' => [],
                 'inviteLinks' => [],
@@ -34,7 +34,7 @@ class OnboardingController extends Controller
         $workspace = $current->require();
         $firstLink = $workspace->shortLinks()->whereHas('domain')->with('domain')->oldest()->first();
 
-        return Inertia::render('Onboarding/Index', [
+        return Inertia::render('onboarding/Index', [
             'workspace' => $workspace->only(['id', 'name', 'slug']),
             'domains' => $domains->forWorkspace($workspace),
             'inviteLinks' => InviteLinkPayload::active($workspace),

@@ -57,7 +57,7 @@ class WorkspaceSummaryTest extends TestCase
             ->get(route('settings.summaries'))
             ->assertOk()
             ->assertInertia(fn ($page) => $page
-                ->component('Settings/WorkspaceSummary')
+                ->component('settings/WorkspaceSummary')
                 ->where('schedule.is_enabled', true)
                 ->where('schedule.timezone', 'Europe/Paris')
                 ->has('schedule.recipients', 2)

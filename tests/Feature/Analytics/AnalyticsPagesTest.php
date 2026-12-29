@@ -47,7 +47,7 @@ class AnalyticsPagesTest extends TestCase
             ->get('/analytics?range=7d')
             ->assertOk()
             ->assertInertia(fn ($page) => $page
-                ->component('Analytics/Index')
+                ->component('analytics/Index')
                 ->where('report.range.preset', '7d')
                 ->has('report.summary')
                 ->has('report.timeseries')

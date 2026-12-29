@@ -1,54 +1,31 @@
-import { reactive } from 'vue';
+import { toast as sonner } from 'vue-sonner';
 
 type ToastTone = 'default' | 'success' | 'danger';
 
-type ToastAction = { label: string; run: () => void };
-
-export type Toast = {
-  id: number;
+type ToastInput = {
   title: string;
   description?: string;
-  tone: ToastTone;
-  action?: ToastAction;
+  tone?: ToastTone;
+  duration?: number;
+  action?: { label: string; run: () => void };
 };
 
-type ToastInput = Omit<Toast, 'id' | 'tone'> & { tone?: ToastTone; duration?: number };
-
-export const toasts = reactive<Toast[]>([]);
-
-let nextId = 1;
-const timers = new Map<number, ReturnType<typeof setTimeout>>();
-
-export function dismissToast(id: number) {
-  clearTimeout(timers.get(id));
-  timers.delete(id);
-  const index = toasts.findIndex((item) => item.id === id);
-  if (index !== -1) toasts.splice(index, 1);
-}
+const senders = { default: sonner, success: sonner.success, danger: sonner.error };
 
 export function toast(input: ToastInput | string) {
-  const { duration = 4000, tone = 'default', ...rest } = typeof input === 'string' ? { title: input } : input;
-  const id = nextId++;
+  const {
+    title,
+    description,
+    tone = 'default',
+    duration,
+    action,
+  }: ToastInput = typeof input === 'string' ? { title: input } : input;
 
-  toasts.push({ id, tone, ...rest });
-  if (toasts.length > 3) dismissToast(toasts[0].id);
-  timers.set(
-    id,
-    setTimeout(() => dismissToast(id), duration),
-  );
-
-  return id;
-}
-
-export function pauseToast(id: number) {
-  clearTimeout(timers.get(id));
-}
-
-export function resumeToast(id: number) {
-  timers.set(
-    id,
-    setTimeout(() => dismissToast(id), 2500),
-  );
+  return senders[tone](title, {
+    description,
+    duration,
+    action: action && { label: action.label, onClick: action.run },
+  });
 }
 
 function legacyCopy(value: string) {

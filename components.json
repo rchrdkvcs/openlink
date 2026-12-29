@@ -1,16 +1,19 @@
 {
   "$schema": "https://shadcn-vue.com/schema.json",
-  "style": "default",
+  "style": "new-york",
   "typescript": true,
   "tailwind": {
-    "config": "tailwind.config.js",
+    "config": "",
     "css": "resources/css/app.css",
     "baseColor": "slate",
     "cssVariables": true
   },
   "framework": "laravel",
   "aliases": {
-    "components": "@/Components",
+    "components": "@/components",
+    "composables": "@/composables",
+    "ui": "@/components/ui",
+    "lib": "@/lib",
     "utils": "@/lib/utils"
   }
 }

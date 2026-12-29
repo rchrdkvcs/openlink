@@ -24,7 +24,7 @@ class WebhookEndpointController extends Controller
             return redirect()->route('profile.edit');
         }
 
-        return Inertia::render('Webhooks/Index', [
+        return Inertia::render('settings/webhooks/Index', [
             'endpoints' => WebhookEndpointPayload::forWorkspace($workspace),
             'eventTypes' => WebhookEventType::options(),
             'historyLimit' => WebhookEndpointPayload::HISTORY_LIMIT,

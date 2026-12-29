@@ -45,10 +45,11 @@ Layering: `background` (sidebar) → `canvas` (inset content panel, `rounded-xl 
 
 | Need | Component |
 | --- | --- |
-| Page header | `ui/PageHeader` (or `SettingsLayout` title/description/actions) |
+| Page header | `ui/PageHeader` (or `settings/SettingsPage` title/description/actions) |
+| Page shell | The `layout` callback in `resources/js/app.ts` assigns `AppLayout`, `settings/Layout` or `AuthLayout` by page name; never render a layout in a page template, Inertia would remount it on every visit |
 | Settings form | `ui/SettingsGroup` + `ui/SettingsRow` (label + description left, control right; `stacked` for wide controls) |
 | Unsaved changes | `ui/SaveBar` (floating, appears only when dirty) |
-| Menu / row actions | `ui/Menu`, `ui/MenuItem`, `ui/MenuSeparator`, `ui/MenuLabel` (radix) — never hand-rolled popovers |
+| Menu / row actions | `ui/Menu`, `ui/MenuItem`, `ui/MenuSeparator`, `ui/MenuLabel` (reka-ui) — never hand-rolled popovers |
 | Confirmation | `confirmAction()` from `lib/confirm` — never `window.confirm` |
 | Feedback | `toast()` / `copyToClipboard()` from `lib/toast` |
 | Short dialog | `ui/Dialog` |
@@ -69,7 +70,7 @@ Layering: `background` (sidebar) → `canvas` (inset content panel, `rounded-xl 
 
 ## Conventions added after review
 
-- Everything that floats (menus, selects, date picker, icon picker, link filter) is portaled with radix so it is never clipped by a scroll container.
+- Everything that floats (menus, selects, date picker, icon picker, link filter) is portaled with reka-ui so it is never clipped by a scroll container.
 - The app shell is fixed on desktop; only the content panel scrolls, and split views (Links list and inspector) scroll each column independently with `overscroll-contain`.
 - Large editors do not live in the inspector: Smart routing opens in a wide dialog, and the inspector shows a compact summary.
 - Workspaces are identified by an icon only (no colour).

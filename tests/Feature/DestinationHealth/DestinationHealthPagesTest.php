@@ -255,7 +255,7 @@ class DestinationHealthPagesTest extends TestCase
             ->get(route('destination-issues.index'))
             ->assertOk()
             ->assertInertia(fn (Assert $page) => $page
-                ->component('Links/Issues')
+                ->component('links/Issues')
                 ->has('issues.open', 2)
                 ->where('issues.open.0.id', $busyCheck->id)
                 ->where('issues.open.0.status', 'http_failure')

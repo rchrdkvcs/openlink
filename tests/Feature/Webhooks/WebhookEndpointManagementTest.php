@@ -84,7 +84,7 @@ class WebhookEndpointManagementTest extends TestCase
             ->assertOk()
             ->assertDontSee($secret)
             ->assertInertia(fn (AssertableInertia $page) => $page
-                ->component('Webhooks/Index')
+                ->component('settings/webhooks/Index')
                 ->missingFlash('webhookSecret')
                 ->where('endpoints.0.id', $endpoint->id)
                 ->where('endpoints.0.url', 'https://hooks.example.com/openlink')

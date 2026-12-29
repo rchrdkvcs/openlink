@@ -21,7 +21,7 @@ class WorkspaceSummaryController extends Controller
         $workspace = $current->require('manage');
         $schedule = $workspace->analyticsSummarySchedule;
 
-        return Inertia::render('Settings/WorkspaceSummary', [
+        return Inertia::render('settings/WorkspaceSummary', [
             'schedule' => [
                 'is_enabled' => (bool) $schedule?->is_enabled,
                 'timezone' => $schedule?->timezone,

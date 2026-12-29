@@ -44,7 +44,7 @@ class QrCodeController extends Controller
             ->paginate(24, ['*'], 'page', $filters['page'] ?? 1)
             ->through(fn (QrCode $qrCode) => QrCodePayload::make($qrCode));
 
-        return Inertia::render('QrCodes/Index', [
+        return Inertia::render('qr-codes/Index', [
             'qrCodes' => $qrCodes->items(),
             'qrPagination' => [
                 'currentPage' => $qrCodes->currentPage(),
@@ -71,7 +71,7 @@ class QrCodeController extends Controller
         Gate::authorize('view', $qrCode);
         abort_unless($qrCode->workspace_id === $workspace->id, 403);
 
-        return Inertia::render('QrCodes/Show', [
+        return Inertia::render('qr-codes/Show', [
             'qr' => QrCodePayload::make($qrCode),
             'payloadTypes' => QrCodeContent::types(),
             'payloadDescriptors' => QrCodeContent::descriptors(),

@@ -60,11 +60,11 @@ const changesTarget = computed(() => originalWasDirect !== (props.form.target_ty
     <template v-else>
       <PayloadEditor :form="form" :payload-types="payloadTypes" :payload-descriptors="payloadDescriptors" />
       <details v-if="qr.is_direct && qr.content" class="group rounded-lg bg-surface">
-        <summary class="cursor-pointer select-none px-3 py-2 text-[13px] text-muted hover:text-foreground">
+        <summary class="cursor-pointer px-3 py-2 text-[13px] text-muted select-none hover:text-foreground">
           Encoded content
         </summary>
         <pre
-          class="max-h-60 overflow-auto whitespace-pre-wrap break-words border-t px-3 py-2.5 font-mono text-xs text-muted"
+          class="max-h-60 overflow-auto border-t px-3 py-2.5 font-mono text-xs break-words whitespace-pre-wrap text-muted"
           >{{ qr.content }}</pre>
       </details>
     </template>

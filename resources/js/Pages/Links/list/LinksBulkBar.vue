@@ -95,7 +95,7 @@ function submitTags() {
     aria-label="Bulk actions"
     class="sticky top-2 z-10 mt-3 flex flex-wrap items-center gap-1.5 rounded-xl border bg-overlay px-2 py-1.5 shadow-popover"
   >
-    <p class="px-1.5 text-[13px] font-medium tabular-nums text-foreground">
+    <p class="px-1.5 text-[13px] font-medium text-foreground tabular-nums">
       {{ selectionStatus(count) }}
     </p>
     <Button variant="ghost" size="sm" type="button" aria-label="Clear selection" @click="emit('clear')">
@@ -136,7 +136,7 @@ function submitTags() {
       title="Edit tags"
       :description="`Applies to ${countLabel(count)}. Tags not listed here stay as they are.`"
     >
-      <form class="space-y-3 px-5 pb-5 pt-3" @submit.prevent="submitTags">
+      <form class="space-y-3 px-5 pt-3 pb-5" @submit.prevent="submitTags">
         <SegmentedControl v-model="tagMode" :options="tagModes" size="sm" label="Tag change" />
         <TagInput
           v-model="tagDraft"

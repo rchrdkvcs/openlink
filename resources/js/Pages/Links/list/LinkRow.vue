@@ -55,7 +55,7 @@ function onDragStart(event: DragEvent) {
     :aria-current="selected || undefined"
     tabindex="-1"
     :data-link-id="link.id"
-    class="group/row relative flex items-center gap-3 rounded-lg px-3 py-2 outline-none transition-colors duration-100 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+    class="group/row relative flex items-center gap-3 rounded-lg px-3 py-2 transition-colors duration-100 outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-inset"
     :class="[
       selected || checked ? 'bg-elevated' : 'hover:bg-elevated/50',
       draggedLink?.id === link.id ? 'opacity-40' : '',
@@ -67,7 +67,7 @@ function onDragStart(event: DragEvent) {
   >
     <label
       v-if="selectable"
-      class="-my-2 -ml-3 flex shrink-0 cursor-pointer items-center self-stretch py-2 pl-3 pr-1"
+      class="-my-2 -ml-3 flex shrink-0 cursor-pointer items-center self-stretch py-2 pr-1 pl-3"
       @click.stop
     >
       <Checkbox
@@ -82,7 +82,7 @@ function onDragStart(event: DragEvent) {
       <div class="flex min-w-0 items-center gap-1.5">
         <button
           type="button"
-          class="group/copy -mx-1 inline-flex min-w-0 items-center gap-1.5 rounded-md px-1 text-left text-[13px] font-medium text-foreground transition-colors hover:bg-border-strong/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+          class="group/copy -mx-1 inline-flex min-w-0 items-center gap-1.5 rounded-md px-1 text-left text-[13px] font-medium text-foreground transition-colors hover:bg-border-strong/60 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none"
           title="Copy short link"
           @click.stop="copyToClipboard(link.short_url)"
         >
@@ -124,7 +124,7 @@ function onDragStart(event: DragEvent) {
       </span>
       <span
         v-if="countdown"
-        class="inline-flex items-center gap-1 text-xs tabular-nums text-accent"
+        class="inline-flex items-center gap-1 text-xs text-accent tabular-nums"
         :title="`Activates ${link.activates_at}`"
       >
         <Timer class="h-3 w-3" />{{ countdown }}
@@ -133,13 +133,13 @@ function onDragStart(event: DragEvent) {
         <span class="h-1.5 w-1.5 rounded-full" :class="linkStatusDot(link.status)" />{{ linkStatusLabel(link.status) }}
       </span>
       <span
-        class="w-16 text-right text-xs tabular-nums text-muted"
+        class="w-16 text-right text-xs text-muted tabular-nums"
         :title="`${link.visits} visits · ${link.scans} scans`"
       >
         <span class="font-medium text-foreground">{{ formatter.format(link.visits + link.scans) }}</span>
         <span class="text-faint"> clicks</span>
       </span>
-      <span v-if="!compact" class="hidden whitespace-nowrap text-right text-xs text-faint lg:block">{{
+      <span v-if="!compact" class="hidden text-right text-xs whitespace-nowrap text-faint lg:block">{{
         relativeTime(link.created_at)
       }}</span>
     </div>

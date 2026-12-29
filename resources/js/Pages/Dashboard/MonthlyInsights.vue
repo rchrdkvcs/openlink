@@ -43,7 +43,7 @@ const hasTraffic = computed(() => summary.value.visits + summary.value.scans > 0
 
     <div class="mt-3 grid gap-3 lg:grid-cols-[minmax(0,1.6fr)_minmax(280px,1fr)]">
       <SectionCard title="Traffic" description="Daily visits and scans">
-        <div v-if="hasTraffic" class="px-4 pb-3 pt-4">
+        <div v-if="hasTraffic" class="px-4 pt-4 pb-3">
           <TimeSeriesChart :points="analytics.timeseries" :bucket="analytics.range.bucket" />
         </div>
         <EmptyState
@@ -64,14 +64,14 @@ const hasTraffic = computed(() => summary.value.visits + summary.value.scans > 0
             class="flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition-colors hover:bg-elevated/50"
             @click="emit('open', link.id)"
           >
-            <span class="w-4 text-xs tabular-nums text-faint">{{ index + 1 }}</span>
+            <span class="w-4 text-xs text-faint tabular-nums">{{ index + 1 }}</span>
             <span class="min-w-0 flex-1">
               <span class="block truncate text-[13px] font-medium text-foreground">/{{ link.slug }}</span>
               <span class="block truncate text-xs text-faint">{{
                 link.destination_url ? displayUrl(link.destination_url) : ''
               }}</span>
             </span>
-            <span class="shrink-0 text-[13px] tabular-nums text-muted">{{ formatNumber(link.total) }}</span>
+            <span class="shrink-0 text-[13px] text-muted tabular-nums">{{ formatNumber(link.total) }}</span>
           </button>
           <p v-if="analytics.top_links.length === 0" class="px-2.5 py-10 text-center text-[13px] text-faint">
             No link traffic yet.

@@ -43,7 +43,7 @@ function submit() {
     :title="template ? `Edit ${template.name}` : 'New UTM template'"
     description="Members apply templates to a link's destination. Changing a template later does not update links that already use its values."
   >
-    <form class="space-y-4 px-5 pb-5 pt-4" @submit.prevent="submit">
+    <form class="space-y-4 px-5 pt-4 pb-5" @submit.prevent="submit">
       <Field label="Name" :error="form.errors.name">
         <Input v-model="form.name" placeholder="Weekly newsletter" />
       </Field>

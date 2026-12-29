@@ -114,7 +114,7 @@ async function destroy() {
     size="sm"
     @update:open="dialog = $event ? dialog : null"
   >
-    <form class="space-y-5 px-5 pb-5 pt-4" @submit.prevent="submit">
+    <form class="space-y-5 px-5 pt-4 pb-5" @submit.prevent="submit">
       <Field label="Name" :error="form.errors.name ?? Object.values(form.errors).find(Boolean)">
         <Input v-model="form.name" maxlength="80" placeholder="Launch campaign" autofocus />
       </Field>

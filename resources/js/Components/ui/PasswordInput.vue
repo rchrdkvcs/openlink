@@ -36,7 +36,7 @@ const show = ref(false);
     />
     <button
       type="button"
-      class="absolute right-1 top-1/2 grid -translate-y-1/2 place-items-center rounded-md text-faint transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/25"
+      class="absolute top-1/2 right-1 grid -translate-y-1/2 place-items-center rounded-md text-faint transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent/25 focus-visible:outline-none"
       :class="size === 'lg' ? 'h-8 w-8' : 'h-7 w-7'"
       :aria-label="show ? 'Hide password' : 'Show password'"
       :aria-pressed="show"

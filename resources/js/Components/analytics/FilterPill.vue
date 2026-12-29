@@ -25,12 +25,12 @@ const current = computed(() => props.options.find((option) => option.value === m
       <template #trigger>
         <button
           type="button"
-          class="inline-flex h-full min-w-0 items-center gap-1.5 rounded-lg pe-1.5 ps-2.5 outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+          class="inline-flex h-full min-w-0 items-center gap-1.5 rounded-lg ps-2.5 pe-1.5 outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
           :aria-label="`${label} filter: ${current}`"
         >
           <component :is="icon" v-if="icon" class="h-3.5 w-3.5 shrink-0 text-muted" />
           <span class="text-muted">{{ label }}</span>
-          <span class="min-w-0 max-w-48 truncate font-medium text-foreground">{{ current }}</span>
+          <span class="max-w-48 min-w-0 truncate font-medium text-foreground">{{ current }}</span>
           <ChevronDown class="h-3 w-3 shrink-0 text-faint" />
         </button>
       </template>
@@ -46,7 +46,7 @@ const current = computed(() => props.options.find((option) => option.value === m
     </Menu>
     <button
       type="button"
-      class="me-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md text-faint outline-none transition-colors hover:bg-border-strong hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent/40"
+      class="me-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md text-faint transition-colors outline-none hover:bg-border-strong hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent/40"
       :aria-label="`Remove ${label.toLowerCase()} filter`"
       @click="emit('remove')"
     >

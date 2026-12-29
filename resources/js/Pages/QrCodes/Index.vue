@@ -54,14 +54,14 @@ function clearSearch() {
 
     <div class="mt-6 flex items-center gap-2">
       <div class="relative min-w-0 flex-1 sm:max-w-xs">
-        <Search class="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" />
+        <Search class="pointer-events-none absolute top-1/2 left-2.5 h-4 w-4 -translate-y-1/2 text-faint" />
         <input
           ref="searchInput"
           v-model="search"
           type="search"
           aria-label="Search QR codes"
           placeholder="Search QR codes"
-          class="h-8 w-full rounded-lg border border-transparent bg-elevated/70 pl-8 pr-3 text-[13px] text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-faint hover:bg-elevated focus-visible:border-accent/70 focus-visible:ring-2 focus-visible:ring-accent/15"
+          class="h-8 w-full rounded-lg border border-transparent bg-elevated/70 pr-3 pl-8 text-[13px] text-foreground transition-[border-color,box-shadow] outline-none placeholder:text-faint hover:bg-elevated focus-visible:border-accent/70 focus-visible:ring-2 focus-visible:ring-accent/15"
           @keydown.escape="clearSearch"
         />
       </div>

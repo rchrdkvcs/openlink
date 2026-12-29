@@ -35,7 +35,7 @@ const description = computed(() =>
 
     <Link
       :href="route('login')"
-      class="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-foreground px-4 text-sm font-medium text-background transition-colors hover:bg-foreground/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+      class="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg bg-foreground px-4 text-sm font-medium text-background transition-colors hover:bg-foreground/90 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none"
     >
       Sign in to Openlink
       <ArrowRight class="h-3.5 w-3.5" />

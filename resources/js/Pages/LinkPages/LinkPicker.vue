@@ -35,7 +35,7 @@ const available = computed(() => options.value.filter((link) => !props.selectedI
 <template>
   <div class="grid gap-2">
     <div class="relative">
-      <Search class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" />
+      <Search class="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-faint" />
       <Input
         v-model="search"
         type="search"
@@ -49,7 +49,7 @@ const available = computed(() => options.value.filter((link) => !props.selectedI
         <button
           type="button"
           :disabled="disabled"
-          class="flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition-colors duration-100 hover:bg-elevated/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 disabled:opacity-50"
+          class="flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition-colors duration-100 hover:bg-elevated/50 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none disabled:opacity-50"
           :aria-label="`Add ${displayUrl(link.short_url)}`"
           @click="emit('add', link)"
         >

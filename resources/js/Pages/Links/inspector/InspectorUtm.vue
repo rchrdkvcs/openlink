@@ -118,7 +118,7 @@ const {
 
     <div class="grid gap-1">
       <span class="text-xs font-medium text-muted">Final URL</span>
-      <p class="break-all rounded-lg border bg-canvas px-3 py-2 font-mono text-xs text-foreground">
+      <p class="rounded-lg border bg-canvas px-3 py-2 font-mono text-xs break-all text-foreground">
         {{ finalUrl || 'Add a destination first.' }}
       </p>
       <p class="text-xs leading-relaxed text-faint">

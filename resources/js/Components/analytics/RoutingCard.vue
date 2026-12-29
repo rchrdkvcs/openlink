@@ -28,8 +28,8 @@ defineProps<{ rows: RoutingPerformanceRow[] }>();
               <span v-if="row.variant_name" class="block truncate text-xs text-faint">{{ row.variant_name }}</span>
             </td>
             <td class="px-3 py-2 text-end font-medium tabular-nums">{{ formatNumber(row.visits) }}</td>
-            <td class="px-3 py-2 text-end tabular-nums text-muted">{{ formatNumber(row.scans) }}</td>
-            <td class="px-5 py-2 text-end tabular-nums text-muted">{{ formatNumber(row.visitors) }}</td>
+            <td class="px-3 py-2 text-end text-muted tabular-nums">{{ formatNumber(row.scans) }}</td>
+            <td class="px-5 py-2 text-end text-muted tabular-nums">{{ formatNumber(row.visitors) }}</td>
           </tr>
         </tbody>
       </table>

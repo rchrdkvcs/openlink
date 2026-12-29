@@ -78,7 +78,7 @@ function setDate(key: 'from' | 'to', value: string | number | null | undefined) 
       </template>
     </div>
 
-    <div class="flex min-w-0 max-w-full flex-wrap items-center gap-2">
+    <div class="flex max-w-full min-w-0 flex-wrap items-center gap-2">
       <LinkFilter
         :model-value="state.link"
         @update:model-value="set({ link: $event })"

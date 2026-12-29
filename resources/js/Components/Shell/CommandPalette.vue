@@ -80,7 +80,7 @@ function move(delta: number) {
 
     <div ref="list" class="max-h-[min(420px,60vh)] overflow-y-auto p-1.5" role="listbox">
       <div v-for="[group, items] in grouped" :key="group" class="pb-1">
-        <p class="px-2.5 pb-1 pt-2 text-xs font-medium text-faint">{{ group }}</p>
+        <p class="px-2.5 pt-2 pb-1 text-xs font-medium text-faint">{{ group }}</p>
         <button
           v-for="{ command, index } in items"
           :key="command.id"

@@ -53,7 +53,7 @@ async function copyContent() {
         </div>
 
         <pre
-          class="max-h-[60vh] overflow-auto whitespace-pre-wrap break-words p-4 font-mono text-sm leading-relaxed text-muted"
+          class="max-h-[60vh] overflow-auto p-4 font-mono text-sm leading-relaxed break-words whitespace-pre-wrap text-muted"
           >{{ content }}</pre>
       </section>
 

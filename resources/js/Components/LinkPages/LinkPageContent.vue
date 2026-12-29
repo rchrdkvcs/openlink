@@ -24,12 +24,12 @@ const iconsOnly = computed(() => !props.page.display.show_labels && !props.page.
       width="80"
       height="80"
     />
-    <h1 class="max-w-full text-balance text-xl font-semibold text-foreground [overflow-wrap:anywhere]">
+    <h1 class="max-w-full text-xl font-semibold text-balance [overflow-wrap:anywhere] text-foreground">
       {{ page.title }}
     </h1>
     <p
       v-if="page.description"
-      class="mt-2 max-w-full text-pretty text-sm leading-relaxed text-muted [overflow-wrap:anywhere]"
+      class="mt-2 max-w-full text-sm leading-relaxed text-pretty [overflow-wrap:anywhere] text-muted"
     >
       {{ page.description }}
     </p>
@@ -48,7 +48,7 @@ const iconsOnly = computed(() => !props.page.display.show_labels && !props.page.
           "
           :title="iconsOnly ? link.label : undefined"
           rel="noopener"
-          class="group flex min-h-14 items-center gap-3 rounded-xl border bg-surface text-left text-[15px] font-medium text-foreground transition-colors duration-150 hover:bg-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+          class="group flex min-h-14 items-center gap-3 rounded-xl border bg-surface text-left text-[15px] font-medium text-foreground transition-colors duration-150 hover:bg-elevated focus-visible:ring-2 focus-visible:ring-accent/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
           :class="iconsOnly ? 'w-14 justify-center p-2' : 'w-full px-4 py-3'"
         >
           <LinkPageIcon v-if="page.display.show_icons || iconsOnly" :icon="link.icon" />

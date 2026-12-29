@@ -59,7 +59,7 @@ function remove() {
         type="button"
         title="Change icon"
         aria-label="Change icon"
-        class="grid place-items-center rounded-lg transition-[box-shadow] duration-150 hover:ring-2 hover:ring-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 data-[state=open]:ring-2 data-[state=open]:ring-accent/40"
+        class="grid place-items-center rounded-lg transition-[box-shadow] duration-150 hover:ring-2 hover:ring-accent/40 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none data-[state=open]:ring-2 data-[state=open]:ring-accent/40"
       >
         <WorkspaceAvatar :name="name" :icon="icon || null" size="lg" />
       </button>
@@ -69,12 +69,12 @@ function remove() {
         :align="align"
         :side-offset="6"
         :collision-padding="12"
-        class="z-[90] w-72 origin-[var(--radix-popover-content-transform-origin)] rounded-xl bg-overlay shadow-popover outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-[0.97] data-[state=open]:zoom-in-[0.97]"
+        class="z-[90] w-72 origin-[var(--radix-popover-content-transform-origin)] rounded-xl bg-overlay shadow-popover outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.97] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97]"
         @open-auto-focus="onOpenAutoFocus"
       >
         <div class="flex items-center gap-1.5 border-b p-2">
           <div class="relative min-w-0 flex-1">
-            <Search class="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-faint" />
+            <Search class="pointer-events-none absolute top-1/2 left-2.5 h-3.5 w-3.5 -translate-y-1/2 text-faint" />
             <Input ref="searchInput" v-model="query" type="search" size="sm" class="pl-8" placeholder="Search icons" />
           </div>
           <button

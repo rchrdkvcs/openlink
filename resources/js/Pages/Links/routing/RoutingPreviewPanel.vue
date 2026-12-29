@@ -128,14 +128,14 @@ async function run() {
     </p>
 
     <form class="grid gap-4" @submit.prevent="run">
-      <div class="@xl:grid-cols-3 grid grid-cols-2 gap-3">
+      <div class="grid grid-cols-2 gap-3 @xl:grid-cols-3">
         <Field v-for="field in textFields" :key="field.key" :label="field.label">
           <Input v-model="context[field.key]" size="sm" :placeholder="field.placeholder" spellcheck="false" />
         </Field>
         <Field label="Device">
           <Select v-model="context.device_type" size="sm" :options="deviceOptions" />
         </Field>
-        <Field label="Referrer URL" class="@xl:col-span-1 col-span-2">
+        <Field label="Referrer URL" class="col-span-2 @xl:col-span-1">
           <Input v-model="context.referrer" size="sm" placeholder="https://www.instagram.com/" spellcheck="false" />
         </Field>
         <Field v-for="field in utmFields" :key="field.key" :label="field.label">
@@ -143,14 +143,14 @@ async function run() {
         </Field>
       </div>
 
-      <div class="@xl:grid-cols-3 grid grid-cols-2 gap-3">
+      <div class="grid grid-cols-2 gap-3 @xl:grid-cols-3">
         <Field label="Date and time">
           <Input v-model="context.occurred_at" size="sm" type="datetime-local" />
         </Field>
         <Field label="In timezone">
           <Input v-model="context.timezone" size="sm" placeholder="Europe/Paris" spellcheck="false" />
         </Field>
-        <Field label="Visitor seed" class="@xl:col-span-1 col-span-2" hint="Stands in for the daily visitor hash.">
+        <Field label="Visitor seed" class="col-span-2 @xl:col-span-1" hint="Stands in for the daily visitor hash.">
           <span class="flex gap-1.5">
             <Input v-model="context.seed" size="sm" class="min-w-0 flex-1" spellcheck="false" />
             <Button
@@ -180,7 +180,7 @@ async function run() {
         <span v-if="shifted" class="text-xs text-warning">
           That time doesn’t exist in {{ result.context.timezone }} because of a clock change, so it was moved forward.
         </span>
-        <span class="break-all text-[13px] font-medium text-foreground">{{ result.decision.destination_url }}</span>
+        <span class="text-[13px] font-medium break-all text-foreground">{{ result.decision.destination_url }}</span>
         <span class="text-xs text-muted">
           <template v-if="result.decision.is_default">No rule matched. Default destination.</template>
           <template v-else
@@ -212,7 +212,7 @@ async function run() {
       <ol class="grid gap-2" aria-label="Rule results">
         <li v-for="rule in result.rules" :key="rule.index" class="grid gap-2 rounded-xl border px-3.5 py-2.5">
           <div class="flex min-w-0 items-center gap-2">
-            <span class="text-xs tabular-nums text-faint">{{ rule.index + 1 }}</span>
+            <span class="text-xs text-faint tabular-nums">{{ rule.index + 1 }}</span>
             <span class="min-w-0 flex-1 truncate text-[13px] font-medium text-foreground">{{ rule.name }}</span>
             <Badge :variant="ruleStatus(rule.status).tone">{{ ruleStatus(rule.status).label }}</Badge>
           </div>

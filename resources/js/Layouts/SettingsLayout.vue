@@ -132,7 +132,7 @@ const groups = computed(() => {
               :href="item.href"
               prefetch
               :aria-current="item.active ? 'page' : undefined"
-              class="group flex h-8 shrink-0 items-center gap-2.5 whitespace-nowrap rounded-lg px-2 text-[13px] font-medium transition-colors duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+              class="group flex h-8 shrink-0 items-center gap-2.5 rounded-lg px-2 text-[13px] font-medium whitespace-nowrap transition-colors duration-100 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none"
               :class="
                 item.active ? 'bg-elevated text-foreground' : 'text-muted hover:bg-elevated/50 hover:text-foreground'
               "

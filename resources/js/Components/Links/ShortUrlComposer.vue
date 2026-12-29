@@ -38,7 +38,7 @@ const domainOptions = computed(() => props.domains.map((domain) => ({ value: dom
       class="h-full w-auto max-w-[50%] rounded-l-lg rounded-r-none border-0 border-r bg-transparent text-[13px] font-medium hover:border-r-border focus-visible:ring-0"
       @update:model-value="emit('update:domainId', $event)"
     />
-    <span class="grid place-items-center pl-2 pr-1 font-mono text-[13px] text-faint">/</span>
+    <span class="grid place-items-center pr-1 pl-2 font-mono text-[13px] text-faint">/</span>
     <input
       :value="slug"
       :disabled="disabled"

@@ -61,7 +61,7 @@ function submit() {
     "
   >
     <form @submit.prevent="submit">
-      <div class="px-5 pb-5 pt-4">
+      <div class="px-5 pt-4 pb-5">
         <Field label="Template name" :error="form.errors.name || form.errors.qr_code">
           <Input v-model="form.name" maxlength="80" placeholder="Brand, event print, dark mode" />
         </Field>

@@ -13,7 +13,7 @@ const emit = defineEmits<{ remove: [] }>();
 
 <template>
   <div
-    class="@xl:grid-cols-[7rem_minmax(0,1fr)_4.5rem_4rem_2.25rem_1.75rem] grid grid-cols-[minmax(0,1fr)_4.5rem_4rem_2.25rem_1.75rem] items-center gap-x-2 gap-y-1.5"
+    class="grid grid-cols-[minmax(0,1fr)_4.5rem_4rem_2.25rem_1.75rem] items-center gap-x-2 gap-y-1.5 @xl:grid-cols-[7rem_minmax(0,1fr)_4.5rem_4rem_2.25rem_1.75rem]"
   >
     <Input
       v-model="variant.name"
@@ -24,7 +24,7 @@ const emit = defineEmits<{ remove: [] }>();
       v-model="variant.destination_url"
       type="url"
       spellcheck="false"
-      class="@xl:col-span-1 @xl:col-start-2 @xl:row-start-1 col-span-4 row-start-2"
+      class="col-span-4 row-start-2 @xl:col-span-1 @xl:col-start-2 @xl:row-start-1"
       :class="!variant.is_enabled && 'opacity-50'"
       placeholder="https://example.com/variant"
       :aria-label="`Variant ${variant.name} destination URL`"
@@ -39,7 +39,7 @@ const emit = defineEmits<{ remove: [] }>();
       :aria-label="`Variant ${variant.name} weight`"
     />
     <span
-      class="inline-flex h-6 items-center gap-1.5 justify-self-end rounded-full bg-elevated px-2 font-mono text-[11px] tabular-nums text-muted"
+      class="inline-flex h-6 items-center gap-1.5 justify-self-end rounded-full bg-elevated px-2 font-mono text-[11px] text-muted tabular-nums"
       :class="!variant.is_enabled && 'opacity-50'"
       :aria-label="`${share}% of matched traffic`"
     >

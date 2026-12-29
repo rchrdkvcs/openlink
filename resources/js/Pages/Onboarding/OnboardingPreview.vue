@@ -41,7 +41,7 @@ const tone = computed<StateTone>(() => (done.value ? 'success' : 'accent'));
   <div class="relative isolate flex overflow-hidden rounded-2xl border bg-canvas" aria-hidden="true">
     <PublicBackdrop :tone="tone" :anchor="art" />
 
-    <section class="m-auto w-full max-w-[400px] select-none px-8 py-16 text-center">
+    <section class="m-auto w-full max-w-[400px] px-8 py-16 text-center select-none">
       <div ref="art">
         <Transition
           mode="out-in"
@@ -70,18 +70,18 @@ const tone = computed<StateTone>(() => (done.value ? 'success' : 'accent'));
 
           <template v-if="step === 1">
             <h2
-              class="truncate text-[32px] font-semibold leading-[1.1] tracking-[-0.025em]"
+              class="truncate text-[32px] leading-[1.1] font-semibold tracking-[-0.025em]"
               :class="workspaceName ? 'text-foreground' : 'text-faint'"
             >
               {{ workspaceName || 'Your workspace' }}
             </h2>
-            <p class="mx-auto mt-3 max-w-[320px] text-pretty text-[15px] leading-relaxed text-muted">
+            <p class="mx-auto mt-3 max-w-[320px] text-[15px] leading-relaxed text-pretty text-muted">
               Links, domains and your team live here.
             </p>
           </template>
 
           <template v-else-if="step === 2">
-            <h2 class="truncate font-mono text-[22px] font-medium leading-[1.2] tracking-[-0.01em] text-foreground">
+            <h2 class="truncate font-mono text-[22px] leading-[1.2] font-medium tracking-[-0.01em] text-foreground">
               <template v-if="shortLabel">{{ shortLabel }}</template>
               <template v-else>{{ hostname ?? 'your.link' }}<span class="text-faint">/•••••</span></template>
             </h2>
@@ -95,10 +95,10 @@ const tone = computed<StateTone>(() => (done.value ? 'success' : 'accent'));
           </template>
 
           <template v-else>
-            <h2 class="truncate text-[32px] font-semibold leading-[1.1] tracking-[-0.025em] text-foreground">
+            <h2 class="truncate text-[32px] leading-[1.1] font-semibold tracking-[-0.025em] text-foreground">
               Join {{ workspaceName || 'your workspace' }}
             </h2>
-            <p class="mx-auto mt-3 max-w-[320px] text-pretty text-[15px] leading-relaxed text-muted">
+            <p class="mx-auto mt-3 max-w-[320px] text-[15px] leading-relaxed text-pretty text-muted">
               New members join as {{ roleLabel(inviteRole) }}.
             </p>
             <p v-if="inviteUrl" class="mx-auto mt-2 max-w-[320px] truncate font-mono text-xs text-faint">

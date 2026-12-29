@@ -25,7 +25,7 @@ watch(
     description="Your email address has been successfully verified. You're ready to use Openlink."
     size="sm"
   >
-    <div class="flex items-center justify-between gap-4 px-5 pb-5 pt-4">
+    <div class="flex items-center justify-between gap-4 px-5 pt-4 pb-5">
       <span class="grid h-10 w-10 place-items-center rounded-xl bg-success/10 text-success" aria-hidden="true">
         <MailCheck class="h-5 w-5" />
       </span>

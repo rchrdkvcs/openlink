@@ -61,7 +61,7 @@ function save() {
           :href="route('verification.send')"
           method="post"
           as="button"
-          class="rounded-md text-left font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+          class="rounded-md text-left font-medium text-accent underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none"
         >
           Resend verification email
         </Link>

@@ -52,7 +52,7 @@ function submit() {
     :title="domain ? `Transfer ${domain.hostname}` : 'Transfer domain'"
     description="Only domains without links can be moved to another workspace you manage."
   >
-    <form class="px-5 pb-5 pt-4" @submit.prevent="submit">
+    <form class="px-5 pt-4 pb-5" @submit.prevent="submit">
       <Field label="Workspace" :error="form.errors.workspace_id">
         <Select
           v-model="form.workspace_id"

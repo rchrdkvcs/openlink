@@ -58,7 +58,7 @@ const modifier = isMac() ? '⌘' : 'Ctrl';
 
       <button
         type="button"
-        class="flex h-8 w-full items-center gap-2 rounded-lg bg-elevated/60 pl-2.5 pr-1.5 text-left text-[13px] text-faint transition-colors hover:bg-elevated hover:text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 group-data-[collapsible=icon]:w-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0"
+        class="flex h-8 w-full items-center gap-2 rounded-lg bg-elevated/60 pr-1.5 pl-2.5 text-left text-[13px] text-faint transition-colors group-data-[collapsible=icon]:w-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0 hover:bg-elevated hover:text-muted focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none"
         aria-label="Search or paste a URL"
         title="Search or paste a URL"
         @click="search"
@@ -119,7 +119,7 @@ const modifier = isMac() ? '⌘' : 'Ctrl';
       </nav>
     </SidebarContent>
 
-    <SidebarFooter class="px-3 pb-3 pt-2">
+    <SidebarFooter class="px-3 pt-2 pb-3">
       <UserMenu />
     </SidebarFooter>
   </div>

@@ -19,22 +19,22 @@ defineProps<{
     <div class="mt-1.5 space-y-1">
       <div class="flex items-center gap-2 text-[13px]">
         <span class="h-0.5 w-3 rounded-full" :style="{ background: SERIES_COLORS.visits }" />
-        <span class="font-semibold tabular-nums text-foreground">{{ formatNumber(point.visits) }}</span>
+        <span class="font-semibold text-foreground tabular-nums">{{ formatNumber(point.visits) }}</span>
         <span class="text-muted">visits</span>
       </div>
       <div v-if="hasScans" class="flex items-center gap-2 text-[13px]">
         <span class="h-0.5 w-3 rounded-full" :style="{ background: SERIES_COLORS.scans }" />
-        <span class="font-semibold tabular-nums text-foreground">{{ formatNumber(point.scans) }}</span>
+        <span class="font-semibold text-foreground tabular-nums">{{ formatNumber(point.scans) }}</span>
         <span class="text-muted">scans</span>
       </div>
       <div class="flex items-center gap-2 text-[13px]">
         <span class="w-3" />
-        <span class="font-medium tabular-nums text-muted">{{ formatNumber(point.visitors) }}</span>
+        <span class="font-medium text-muted tabular-nums">{{ formatNumber(point.visitors) }}</span>
         <span class="text-faint">visitors</span>
       </div>
       <div v-if="point.blocked > 0" class="flex items-center gap-2 text-[13px]">
         <span class="w-3" />
-        <span class="font-medium tabular-nums text-muted">{{ formatNumber(point.blocked) }}</span>
+        <span class="font-medium text-muted tabular-nums">{{ formatNumber(point.blocked) }}</span>
         <span class="text-faint">blocked</span>
       </div>
     </div>

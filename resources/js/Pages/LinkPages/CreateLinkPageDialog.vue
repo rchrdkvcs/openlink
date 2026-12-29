@@ -53,7 +53,7 @@ function submit() {
     @update:open="onOpenChange"
   >
     <form @submit.prevent="submit">
-      <div class="grid gap-5 px-5 pb-5 pt-4">
+      <div class="grid gap-5 px-5 pt-4 pb-5">
         <Field label="Name" :error="form.errors.name">
           <Input :model-value="form.name" placeholder="Spring conference" autofocus @update:model-value="onName" />
         </Field>

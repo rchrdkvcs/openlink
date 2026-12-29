@@ -97,8 +97,8 @@ function timeLabel(value: string | null): string {
           <h3 class="text-sm font-medium text-foreground">{{ check.label }}</h3>
           <Badge :variant="stateVariant(check.state)" dot>{{ stateLabel(check.state) }}</Badge>
         </div>
-        <p class="mt-1 text-pretty text-[13px] leading-relaxed text-muted">{{ check.summary }}</p>
-        <p v-if="check.hint" class="mt-1.5 text-pretty text-[13px] leading-relaxed text-foreground">
+        <p class="mt-1 text-[13px] leading-relaxed text-pretty text-muted">{{ check.summary }}</p>
+        <p v-if="check.hint" class="mt-1.5 text-[13px] leading-relaxed text-pretty text-foreground">
           {{ check.hint }}
         </p>
         <dl class="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-xs text-faint">
@@ -121,15 +121,15 @@ function timeLabel(value: string | null): string {
           <h3 class="text-sm font-medium text-foreground">{{ mailCheck.label }}</h3>
           <Badge :variant="stateVariant(mailCheck.state)" dot>{{ stateLabel(mailCheck.state) }}</Badge>
         </div>
-        <p class="mt-1 text-pretty text-[13px] leading-relaxed text-muted">{{ mailCheck.summary }}</p>
-        <p v-if="mailCheck.hint" class="mt-1.5 text-pretty text-[13px] leading-relaxed text-foreground">
+        <p class="mt-1 text-[13px] leading-relaxed text-pretty text-muted">{{ mailCheck.summary }}</p>
+        <p v-if="mailCheck.hint" class="mt-1.5 text-[13px] leading-relaxed text-pretty text-foreground">
           {{ mailCheck.hint }}
         </p>
       </div>
       <div class="flex flex-col gap-3 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-5">
         <div class="min-w-0">
           <h3 class="text-sm font-medium text-foreground">Test email</h3>
-          <p class="mt-0.5 text-pretty text-[13px] leading-relaxed text-muted">
+          <p class="mt-0.5 text-[13px] leading-relaxed text-pretty text-muted">
             <template v-if="mailTest">{{ mailTest.summary }} Sent {{ timeLabel(mailTest.checkedAt) }}.</template>
             <template v-else>Send a message to {{ adminEmail }} to check that the mail server accepts it.</template>
           </p>

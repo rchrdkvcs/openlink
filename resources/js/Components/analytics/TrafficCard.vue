@@ -26,7 +26,7 @@ const VIEWS = [
       <SegmentedControl v-model="view" :options="VIEWS" size="sm" label="Traffic view" />
     </template>
 
-    <div v-if="view === 'chart'" class="px-4 pb-3 pt-4">
+    <div v-if="view === 'chart'" class="px-4 pt-4 pb-3">
       <TimeSeriesChart :points="points" :bucket="bucket" />
     </div>
 
@@ -48,8 +48,8 @@ const VIEWS = [
             </td>
             <td class="px-5 py-1.5 text-end tabular-nums">{{ formatNumber(point.visits) }}</td>
             <td class="px-5 py-1.5 text-end tabular-nums">{{ formatNumber(point.scans) }}</td>
-            <td class="px-5 py-1.5 text-end tabular-nums text-muted">{{ formatNumber(point.visitors) }}</td>
-            <td class="px-5 py-1.5 text-end tabular-nums text-muted">{{ formatNumber(point.blocked) }}</td>
+            <td class="px-5 py-1.5 text-end text-muted tabular-nums">{{ formatNumber(point.visitors) }}</td>
+            <td class="px-5 py-1.5 text-end text-muted tabular-nums">{{ formatNumber(point.blocked) }}</td>
           </tr>
         </tbody>
       </table>

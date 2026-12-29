@@ -104,7 +104,7 @@ async function remove(association: AppAssociation) {
               <p class="truncate font-mono text-[13px] text-foreground" :title="association.app_id">
                 {{ association.app_id }}
               </p>
-              <p v-if="association.paths" class="mt-0.5 break-all font-mono text-xs text-muted">
+              <p v-if="association.paths" class="mt-0.5 font-mono text-xs break-all text-muted">
                 {{ association.paths.join('  ') }}
               </p>
               <p v-else class="mt-0.5 text-xs text-muted">
@@ -116,7 +116,7 @@ async function remove(association: AppAssociation) {
             </div>
             <button
               type="button"
-              class="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-faint transition-colors duration-150 hover:bg-elevated hover:text-danger focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/25"
+              class="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-faint transition-colors duration-150 hover:bg-elevated hover:text-danger focus-visible:ring-2 focus-visible:ring-accent/25 focus-visible:outline-none"
               :aria-label="`Remove ${association.app_id}`"
               @click="remove(association)"
             >
@@ -212,7 +212,7 @@ async function remove(association: AppAssociation) {
                 >{{ formatAssociationFile(entry.file.content) }}</pre>
               <button
                 type="button"
-                class="absolute right-2 top-2 grid h-7 w-7 place-items-center rounded-md text-faint transition-colors duration-150 hover:bg-elevated hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/25"
+                class="absolute top-2 right-2 grid h-7 w-7 place-items-center rounded-md text-faint transition-colors duration-150 hover:bg-elevated hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent/25 focus-visible:outline-none"
                 :aria-label="`Copy ${entry.label} association file`"
                 @click="copyToClipboard(formatAssociationFile(entry.file.content), 'File copied')"
               >
@@ -224,7 +224,7 @@ async function remove(association: AppAssociation) {
       </SectionCard>
 
       <SectionCard title="What visitors get">
-        <ul class="list-disc space-y-1.5 py-4 pl-9 pr-5 text-[13px] leading-relaxed text-muted">
+        <ul class="list-disc space-y-1.5 py-4 pr-5 pl-9 text-[13px] leading-relaxed text-muted">
           <li>With the app installed and a matching link, the platform may open the app with the short URL.</li>
           <li>
             Without the app, in a browser, or when the platform declines, the short URL resolves as usual: schedule,

@@ -22,7 +22,7 @@ function account(tab: string) {
         type="button"
         :aria-label="user.name"
         :title="user.name"
-        class="flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors duration-150 hover:bg-elevated/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 data-[state=open]:bg-elevated/70 group-data-[collapsible=icon]:w-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0"
+        class="flex w-full items-center gap-2.5 rounded-lg px-2 py-1.5 text-left transition-colors duration-150 group-data-[collapsible=icon]:w-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0 hover:bg-elevated/70 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none data-[state=open]:bg-elevated/70"
       >
         <UserAvatar :name="user.name" :src="user.profile_avatar_url" size="sm" />
         <span class="min-w-0 flex-1 group-data-[collapsible=icon]:hidden">

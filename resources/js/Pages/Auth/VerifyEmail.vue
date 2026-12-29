@@ -45,7 +45,7 @@ const verificationLinkSent = computed(() => props.status === 'verification-link-
         :href="route('logout')"
         method="post"
         as="button"
-        class="rounded-sm font-medium text-foreground underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/25"
+        class="rounded-sm font-medium text-foreground underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-accent/25 focus-visible:outline-none"
       >
         Sign out
       </Link>

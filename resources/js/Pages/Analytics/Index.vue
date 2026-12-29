@@ -142,7 +142,7 @@ const unavailable = computed(() => unavailableMessage(props.unavailableFilters))
 
         <SectionCard title="Outcomes" class="flex flex-col md:col-span-2 lg:col-span-2">
           <template #header>
-            <span class="flex h-7 items-center text-xs tabular-nums text-faint">
+            <span class="flex h-7 items-center text-xs text-faint tabular-nums">
               {{ formatNumber(totalAttempts) }} {{ totalAttempts === 1 ? 'attempt' : 'attempts' }}
             </span>
           </template>

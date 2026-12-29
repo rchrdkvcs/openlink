@@ -44,12 +44,12 @@ const { dropKey, onDragOver, onDragLeave, onDrop } = useLinkDrop();
 
 <template>
   <div>
-    <div class="flex h-7 items-center justify-between pl-2 pr-1 group-data-[collapsible=icon]:hidden">
+    <div class="flex h-7 items-center justify-between pr-1 pl-2 group-data-[collapsible=icon]:hidden">
       <span class="text-xs font-medium text-faint">Folders</span>
       <button
         v-if="canManage"
         type="button"
-        class="grid h-6 w-6 place-items-center rounded-md text-faint transition-colors hover:bg-elevated hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+        class="grid h-6 w-6 place-items-center rounded-md text-faint transition-colors hover:bg-elevated hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none"
         title="New folder"
         aria-label="New folder"
         @click="
@@ -74,7 +74,7 @@ const { dropKey, onDragOver, onDragLeave, onDrop } = useLinkDrop();
           <input
             ref="renameInput"
             v-model="renameValue"
-            class="h-6 min-w-0 flex-1 rounded-md border border-accent/60 bg-background px-1.5 text-[13px] text-foreground outline-none ring-2 ring-accent/15"
+            class="h-6 min-w-0 flex-1 rounded-md border border-accent/60 bg-background px-1.5 text-[13px] text-foreground ring-2 ring-accent/15 outline-none"
             aria-label="Folder name"
             @keydown.enter.prevent="commitRename(folder)"
             @keydown.escape.prevent="renamingId = null"
@@ -119,7 +119,7 @@ const { dropKey, onDragOver, onDragLeave, onDrop } = useLinkDrop();
             v-model="newName"
             placeholder="Folder name"
             aria-label="New folder name"
-            class="h-6 min-w-0 flex-1 rounded-md border border-accent/60 bg-background px-1.5 text-[13px] text-foreground outline-none ring-2 ring-accent/15 placeholder:text-faint"
+            class="h-6 min-w-0 flex-1 rounded-md border border-accent/60 bg-background px-1.5 text-[13px] text-foreground ring-2 ring-accent/15 outline-none placeholder:text-faint"
             @keydown.escape.prevent="creating = false"
             @blur="commitCreate"
           />
@@ -131,7 +131,7 @@ const { dropKey, onDragOver, onDragLeave, onDrop } = useLinkDrop();
           type="button"
           aria-label="New folder"
           title="New folder"
-          class="flex h-8 w-full items-center gap-2.5 rounded-lg px-2 text-left text-[13px] text-faint transition-colors hover:bg-elevated/50 hover:text-muted group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0"
+          class="flex h-8 w-full items-center gap-2.5 rounded-lg px-2 text-left text-[13px] text-faint transition-colors group-data-[collapsible=icon]:size-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0 hover:bg-elevated/50 hover:text-muted"
           @click="
             expandFolders();
             startCreate();

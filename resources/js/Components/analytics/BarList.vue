@@ -25,14 +25,14 @@ withDefaults(
       <span class="relative z-10 min-w-0 flex-1 truncate text-[13px] text-foreground">
         <span v-if="row.prefix" class="me-1.5">{{ row.prefix }}</span>{{ row.display ?? row.label }}
       </span>
-      <span class="relative z-10 hidden w-12 text-end text-xs tabular-nums text-faint sm:block">{{ row.share }}%</span>
-      <span class="relative z-10 w-14 text-end text-[13px] font-medium tabular-nums text-foreground">{{
+      <span class="relative z-10 hidden w-12 text-end text-xs text-faint tabular-nums sm:block">{{ row.share }}%</span>
+      <span class="relative z-10 w-14 text-end text-[13px] font-medium text-foreground tabular-nums">{{
         formatCompact(row.count)
       }}</span>
     </div>
   </div>
 
   <div v-else class="flex h-full min-h-24 items-center justify-center px-6 py-4">
-    <p class="max-w-xs text-balance text-center text-[13px] text-faint">{{ empty }}</p>
+    <p class="max-w-xs text-center text-[13px] text-balance text-faint">{{ empty }}</p>
   </div>
 </template>

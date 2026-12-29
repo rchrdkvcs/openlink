@@ -63,7 +63,7 @@ async function destroy(template: QrCodeTemplate) {
     title="Templates"
     description="Workspace designs anyone who edits QR codes can apply."
   >
-    <ul v-if="templates.length" class="grid max-h-[min(50vh,420px)] gap-0.5 overflow-y-auto px-3 pb-3 pt-3">
+    <ul v-if="templates.length" class="grid max-h-[min(50vh,420px)] gap-0.5 overflow-y-auto px-3 pt-3 pb-3">
       <li v-for="template in templates" :key="template.id" class="flex items-center gap-3 rounded-lg px-2 py-1.5">
         <span
           class="h-5 w-5 shrink-0 rounded-md border"
@@ -96,6 +96,6 @@ async function destroy(template: QrCodeTemplate) {
         </Menu>
       </li>
     </ul>
-    <p v-else class="px-5 pb-5 pt-3 text-[13px] text-muted">No templates yet.</p>
+    <p v-else class="px-5 pt-3 pb-5 text-[13px] text-muted">No templates yet.</p>
   </Dialog>
 </template>

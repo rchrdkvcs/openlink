@@ -7,7 +7,7 @@ import { dismissToast, pauseToast, resumeToast, toasts } from '@/lib/toast';
 <template>
   <Teleport to="body">
     <div
-      class="pointer-events-none fixed bottom-4 right-4 z-[100] flex w-[min(380px,calc(100vw-2rem))] flex-col gap-2"
+      class="pointer-events-none fixed right-4 bottom-4 z-[100] flex w-[min(380px,calc(100vw-2rem))] flex-col gap-2"
       role="region"
       aria-label="Notifications"
       aria-live="polite"
@@ -24,7 +24,7 @@ import { dismissToast, pauseToast, resumeToast, toasts } from '@/lib/toast';
         <div
           v-for="item in toasts"
           :key="item.id"
-          class="material pointer-events-auto flex items-start gap-3 rounded-xl py-3 pl-3.5 pr-2 shadow-dialog"
+          class="material pointer-events-auto flex items-start gap-3 rounded-xl py-3 pr-2 pl-3.5 shadow-dialog"
           @mouseenter="pauseToast(item.id)"
           @mouseleave="resumeToast(item.id)"
         >

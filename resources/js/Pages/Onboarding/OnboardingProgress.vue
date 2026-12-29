@@ -6,7 +6,7 @@ defineProps<{ step: OnboardingStep; completed: boolean }>();
 
 <template>
   <div>
-    <p class="text-[11px] font-medium uppercase tabular-nums tracking-[0.08em] text-faint">
+    <p class="text-[11px] font-medium tracking-[0.08em] text-faint uppercase tabular-nums">
       Step {{ step }} of {{ onboardingStepCount }}
     </p>
     <ol class="mt-3 grid grid-cols-3 gap-1.5" aria-label="Setup progress">

@@ -89,7 +89,7 @@ function submit() {
     @update:open="onOpenChange"
   >
     <form @submit.prevent="submit">
-      <div class="grid max-h-[min(60vh,560px)] gap-5 overflow-y-auto px-5 pb-5 pt-4">
+      <div class="grid max-h-[min(60vh,560px)] gap-5 overflow-y-auto px-5 pt-4 pb-5">
         <div class="grid gap-2">
           <SegmentedControl v-model="targetType" :options="TARGET_OPTIONS" label="QR code target" class="w-full" />
           <p class="text-xs leading-relaxed text-faint">{{ hint }}</p>

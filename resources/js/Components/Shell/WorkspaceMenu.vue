@@ -43,7 +43,7 @@ function switchTo(id: number) {
         type="button"
         :aria-label="workspace?.name ?? 'Openlink'"
         :title="workspace?.name ?? 'Openlink'"
-        class="group flex h-10 w-full items-center gap-2.5 rounded-lg px-2 text-left transition-colors duration-150 hover:bg-elevated/70 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 data-[state=open]:bg-elevated/70 group-data-[collapsible=icon]:h-8 group-data-[collapsible=icon]:w-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0"
+        class="group flex h-10 w-full items-center gap-2.5 rounded-lg px-2 text-left transition-colors duration-150 group-data-[collapsible=icon]:h-8 group-data-[collapsible=icon]:w-8 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0 hover:bg-elevated/70 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none data-[state=open]:bg-elevated/70"
       >
         <WorkspaceAvatar :name="workspace?.name" :icon="workspace?.icon" />
         <span

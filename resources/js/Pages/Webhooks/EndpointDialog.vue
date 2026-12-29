@@ -57,7 +57,7 @@ function submit() {
     :title="editing ? 'Edit endpoint' : 'Add endpoint'"
     description="Openlink sends a signed POST request to this URL when a selected event happens."
   >
-    <form class="space-y-5 px-5 pb-5 pt-4" @submit.prevent="submit">
+    <form class="space-y-5 px-5 pt-4 pb-5" @submit.prevent="submit">
       <Field label="Endpoint URL" :error="form.errors.url" hint="Must use HTTPS and be reachable from the internet.">
         <Input
           v-model="form.url"

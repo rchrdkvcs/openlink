@@ -68,7 +68,7 @@ function linkCount(count: number) {
             <span class="block truncate text-sm font-medium text-foreground">{{ linkPage.name }}</span>
             <span class="block truncate text-xs text-faint">{{ displayUrl(linkPage.public_url) }}</span>
           </span>
-          <span class="hidden text-xs tabular-nums text-faint sm:block">{{ linkCount(linkPage.items_count) }}</span>
+          <span class="hidden text-xs text-faint tabular-nums sm:block">{{ linkCount(linkPage.items_count) }}</span>
           <Badge :variant="linkPage.is_published ? 'success' : 'default'" dot>
             {{ linkPage.is_published ? 'Published' : 'Draft' }}
           </Badge>

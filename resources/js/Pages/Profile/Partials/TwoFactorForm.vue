@@ -112,7 +112,7 @@ function disable() {
         <a
           v-if="twoFactor.otpauthUrl"
           :href="twoFactor.otpauthUrl"
-          class="mt-2 inline-flex items-center gap-1.5 rounded-md text-[13px] font-medium text-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+          class="mt-2 inline-flex items-center gap-1.5 rounded-md text-[13px] font-medium text-accent underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none"
         >
           <ExternalLink class="h-3.5 w-3.5" /> Open in authenticator app
         </a>
@@ -146,7 +146,7 @@ function disable() {
     title="Turn off two-factor authentication?"
     description="Your account will be protected by your password only. Enter your password to continue."
   >
-    <form class="px-5 pb-5 pt-4" @submit.prevent="disable">
+    <form class="px-5 pt-4 pb-5" @submit.prevent="disable">
       <Field label="Password" :error="disableForm.errors.password">
         <Input
           id="disable_two_factor_password"

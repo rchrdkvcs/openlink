@@ -32,7 +32,7 @@ function submit() {
     title="Add a domain"
     description="Use a domain or subdomain you own, like go.yourcompany.com. You will add DNS records next."
   >
-    <form class="px-5 pb-5 pt-4" @submit.prevent="submit">
+    <form class="px-5 pt-4 pb-5" @submit.prevent="submit">
       <Field label="Hostname" :error="form.errors.hostname">
         <Input
           v-model="form.hostname"

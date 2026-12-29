@@ -12,7 +12,7 @@ defineProps<{
     </div>
 
     <div v-if="title" class="mb-8">
-      <h1 class="text-[28px] font-semibold leading-tight tracking-[-0.02em] text-foreground">{{ title }}</h1>
+      <h1 class="text-[28px] leading-tight font-semibold tracking-[-0.02em] text-foreground">{{ title }}</h1>
       <p v-if="description || $slots.description" class="mt-2 text-sm leading-relaxed text-muted">
         <slot name="description">{{ description }}</slot>
       </p>

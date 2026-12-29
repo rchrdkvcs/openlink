@@ -38,15 +38,15 @@ watch(showQrRanking, (visible) => {
       <table v-if="view === 'links' && links.length > 0" class="w-full text-[13px]">
         <thead class="sticky top-0 z-10 bg-surface text-xs text-faint">
           <tr>
-            <th class="py-2 pe-3 ps-4 text-start font-medium">Link</th>
+            <th class="py-2 ps-4 pe-3 text-start font-medium">Link</th>
             <th class="px-2 py-2 text-end font-medium">Visits</th>
             <th class="px-2 py-2 text-end font-medium">Scans</th>
-            <th class="py-2 pe-4 ps-2 text-end font-medium">Visitors</th>
+            <th class="py-2 ps-2 pe-4 text-end font-medium">Visitors</th>
           </tr>
         </thead>
         <tbody>
           <tr v-for="link in links" :key="link.id" class="group border-t">
-            <td class="max-w-0 py-1.5 pe-3 ps-4">
+            <td class="max-w-0 py-1.5 ps-4 pe-3">
               <div class="flex items-center gap-2.5">
                 <Favicon :url="link.destination_url ?? ''" size="sm" />
                 <div class="min-w-0 flex-1">
@@ -67,7 +67,7 @@ watch(showQrRanking, (visible) => {
                   :href="link.short_url"
                   target="_blank"
                   rel="noopener"
-                  class="grid h-6 w-6 shrink-0 place-items-center rounded-md text-faint opacity-0 transition-opacity hover:bg-elevated hover:text-foreground focus-visible:opacity-100 group-hover:opacity-100"
+                  class="grid h-6 w-6 shrink-0 place-items-center rounded-md text-faint opacity-0 transition-opacity group-hover:opacity-100 hover:bg-elevated hover:text-foreground focus-visible:opacity-100"
                   :aria-label="`Open /${link.slug}`"
                 >
                   <ExternalLink class="h-3.5 w-3.5" />
@@ -75,8 +75,8 @@ watch(showQrRanking, (visible) => {
               </div>
             </td>
             <td class="px-2 py-1.5 text-end font-medium tabular-nums">{{ formatNumber(link.visits) }}</td>
-            <td class="px-2 py-1.5 text-end tabular-nums text-muted">{{ formatNumber(link.scans) }}</td>
-            <td class="py-1.5 pe-4 ps-2 text-end tabular-nums text-muted">{{ formatNumber(link.visitors) }}</td>
+            <td class="px-2 py-1.5 text-end text-muted tabular-nums">{{ formatNumber(link.scans) }}</td>
+            <td class="py-1.5 ps-2 pe-4 text-end text-muted tabular-nums">{{ formatNumber(link.visitors) }}</td>
           </tr>
         </tbody>
       </table>
@@ -86,7 +86,7 @@ watch(showQrRanking, (visible) => {
           v-for="qr in qrCodes"
           :key="qr.id"
           type="button"
-          class="flex w-full items-center gap-3 rounded-lg px-2.5 py-1.5 text-start text-[13px] outline-none transition-colors hover:bg-elevated focus-visible:ring-2 focus-visible:ring-accent/40"
+          class="flex w-full items-center gap-3 rounded-lg px-2.5 py-1.5 text-start text-[13px] transition-colors outline-none hover:bg-elevated focus-visible:ring-2 focus-visible:ring-accent/40"
           :title="`Filter by ${qr.name}`"
           @click="emit('selectQr', String(qr.id))"
         >
@@ -95,7 +95,7 @@ watch(showQrRanking, (visible) => {
             <span class="block truncate font-medium text-foreground">{{ qr.name }}</span>
             <span v-if="qr.link_slug" class="block truncate text-xs text-faint">/{{ qr.link_slug }}</span>
           </span>
-          <span class="tabular-nums text-muted">{{ formatNumber(qr.scans) }}</span>
+          <span class="text-muted tabular-nums">{{ formatNumber(qr.scans) }}</span>
         </button>
       </div>
 

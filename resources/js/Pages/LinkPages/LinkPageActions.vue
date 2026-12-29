@@ -48,7 +48,7 @@ async function destroy() {
       :href="linkPage.public_url"
       target="_blank"
       rel="noopener"
-      class="inline-flex h-7 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium text-muted transition-colors hover:bg-elevated hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 [&_svg]:h-3.5 [&_svg]:w-3.5"
+      class="inline-flex h-7 items-center gap-1.5 rounded-lg px-2.5 text-[13px] font-medium text-muted transition-colors hover:bg-elevated hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none [&_svg]:h-3.5 [&_svg]:w-3.5"
     >
       <ExternalLink /> Open
     </a>

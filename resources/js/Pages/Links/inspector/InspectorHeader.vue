@@ -18,7 +18,7 @@ const { canEdit } = useShell();
 </script>
 
 <template>
-  <header class="flex items-center gap-3 px-5 pb-4 pt-5">
+  <header class="flex items-center gap-3 px-5 pt-5 pb-4">
     <Favicon :url="previewUrl || link.destination_url" />
     <div class="min-w-0 flex-1">
       <a

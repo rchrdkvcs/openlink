@@ -117,7 +117,7 @@ function badge(row: ImportRow): { variant: 'success' | 'danger' | 'default'; lab
     title="Import links from CSV"
     description="Check the preview before anything is created. Imports only add new links and never change existing ones."
   >
-    <div class="space-y-4 px-5 pb-5 pt-4">
+    <div class="space-y-4 px-5 pt-4 pb-5">
       <div v-if="!result" class="flex flex-wrap items-end gap-3">
         <div class="grid gap-1.5">
           <span class="text-[13px] font-medium text-foreground">File</span>
@@ -196,7 +196,7 @@ function badge(row: ImportRow): { variant: 'success' | 'danger' | 'default'; lab
         </p>
         <ol class="max-h-72 divide-y overflow-y-auto rounded-xl border text-[13px]">
           <li v-for="row in rows" :key="row.row" class="flex gap-3 px-3 py-2">
-            <span class="w-10 shrink-0 tabular-nums text-faint">{{ row.row }}</span>
+            <span class="w-10 shrink-0 text-faint tabular-nums">{{ row.row }}</span>
             <div class="min-w-0 flex-1">
               <p class="truncate text-foreground">
                 {{ row.short_url ?? (row.domain ? `${row.domain}/…` : 'Generated slug') }}

@@ -17,7 +17,7 @@ const open = computed(() => pendingConfirm.value !== null);
     :description="pendingConfirm?.message"
     @update:open="!$event && settleConfirm(false)"
   >
-    <div class="flex justify-end gap-2 px-5 pb-5 pt-4">
+    <div class="flex justify-end gap-2 px-5 pt-4 pb-5">
       <Button variant="secondary" type="button" @click="settleConfirm(false)">Cancel</Button>
       <Button :variant="pendingConfirm?.destructive ? 'danger' : 'primary'" type="button" @click="settleConfirm(true)">
         {{ pendingConfirm?.confirmLabel ?? 'Confirm' }}

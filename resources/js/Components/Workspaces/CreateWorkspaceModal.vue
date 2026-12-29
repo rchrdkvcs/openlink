@@ -105,7 +105,7 @@ function onOpenChange(value: boolean) {
 <template>
   <Dialog :open="show" :title="title" :description="description" @update:open="onOpenChange">
     <form v-if="step === 'details'" @submit.prevent="submit">
-      <div class="grid gap-5 px-5 pb-5 pt-4">
+      <div class="grid gap-5 px-5 pt-4 pb-5">
         <div class="flex items-end gap-3">
           <WorkspaceIconPicker v-model:icon="form.icon" :name="form.name" />
           <Field label="Name" :error="form.errors.name" class="min-w-0 flex-1">
@@ -122,7 +122,7 @@ function onOpenChange(value: boolean) {
     </form>
 
     <template v-else>
-      <div class="grid gap-3 px-5 pb-5 pt-4">
+      <div class="grid gap-3 px-5 pt-4 pb-5">
         <div class="flex items-end gap-2">
           <Field label="Role" class="min-w-0 flex-1">
             <Select v-model="inviteRole" :options="roleOptions" />
@@ -136,7 +136,7 @@ function onOpenChange(value: boolean) {
 
         <div
           v-if="inviteUrl"
-          class="flex items-center gap-2 rounded-lg border border-transparent bg-elevated/70 py-1 pl-3 pr-1"
+          class="flex items-center gap-2 rounded-lg border border-transparent bg-elevated/70 py-1 pr-1 pl-3"
         >
           <code class="block min-w-0 flex-1 truncate font-mono text-xs text-muted">{{ inviteUrl }}</code>
           <IconButton title="Copy invite link" @click="copyInviteUrl">

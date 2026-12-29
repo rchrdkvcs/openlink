@@ -43,7 +43,7 @@ function openShortUrl() {
     <template #trigger>
       <button
         type="button"
-        class="grid h-7 w-7 place-items-center rounded-md text-faint opacity-0 transition-[opacity,color,background-color] hover:bg-border-strong/50 hover:text-foreground focus-visible:opacity-100 group-hover/row:opacity-100 data-[state=open]:bg-border-strong/50 data-[state=open]:opacity-100"
+        class="grid h-7 w-7 place-items-center rounded-md text-faint opacity-0 transition-[opacity,color,background-color] group-hover/row:opacity-100 hover:bg-border-strong/50 hover:text-foreground focus-visible:opacity-100 data-[state=open]:bg-border-strong/50 data-[state=open]:opacity-100"
         :class="selected ? 'opacity-100' : ''"
         aria-label="More actions"
       >
@@ -58,7 +58,7 @@ function openShortUrl() {
       <MenuSeparator />
       <DropdownMenuSub v-if="folders.length">
         <DropdownMenuSubTrigger
-          class="flex h-8 select-none items-center gap-2.5 rounded-lg px-2.5 text-[13px] text-foreground outline-none data-[highlighted]:bg-elevated data-[state=open]:bg-elevated"
+          class="flex h-8 items-center gap-2.5 rounded-lg px-2.5 text-[13px] text-foreground outline-none select-none data-[highlighted]:bg-elevated data-[state=open]:bg-elevated"
         >
           <FolderInput class="h-4 w-4 text-muted" />
           <span class="flex-1">Move to</span>

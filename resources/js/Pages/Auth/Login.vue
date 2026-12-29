@@ -66,7 +66,7 @@ const submit = () => {
           <Link
             v-if="canResetPassword"
             :href="route('password.request')"
-            class="rounded-sm text-xs text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/25"
+            class="rounded-sm text-xs text-muted transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent/25 focus-visible:outline-none"
           >
             Forgot password?
           </Link>

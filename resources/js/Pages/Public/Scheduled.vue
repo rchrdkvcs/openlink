@@ -85,16 +85,16 @@ const activationLabel = new Date(props.activatesAt).toLocaleString(undefined, {
 
     <div v-if="!done" class="flex items-start justify-center gap-2 sm:gap-4" role="timer" aria-live="off">
       <template v-for="(unit, index) in units" :key="unit.label">
-        <span v-if="index" class="pt-1 text-4xl font-light leading-none text-faint/50 sm:text-5xl" aria-hidden="true"
+        <span v-if="index" class="pt-1 text-4xl leading-none font-light text-faint/50 sm:text-5xl" aria-hidden="true"
           >:</span
         >
         <div class="w-16 sm:w-20">
           <span
-            class="block overflow-hidden text-5xl font-semibold tabular-nums leading-none tracking-[-0.04em] text-foreground sm:text-6xl"
+            class="block overflow-hidden text-5xl leading-none font-semibold tracking-[-0.04em] text-foreground tabular-nums sm:text-6xl"
           >
             <span :key="unit.value" class="digit block">{{ pad(unit.value) }}</span>
           </span>
-          <span class="mt-3 block text-[11px] font-medium uppercase tracking-[0.14em] text-faint">{{
+          <span class="mt-3 block text-[11px] font-medium tracking-[0.14em] text-faint uppercase">{{
             unit.label
           }}</span>
         </div>

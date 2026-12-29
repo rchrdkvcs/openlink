@@ -34,10 +34,10 @@ const art = ref<HTMLElement | null>(null);
           <div v-if="$slots.badge" class="mb-4 flex justify-center">
             <slot name="badge" />
           </div>
-          <h1 class="text-[32px] font-semibold leading-[1.1] tracking-[-0.025em] text-foreground">{{ title }}</h1>
+          <h1 class="text-[32px] leading-[1.1] font-semibold tracking-[-0.025em] text-foreground">{{ title }}</h1>
           <p
             v-if="description || $slots.description"
-            class="mx-auto mt-3 max-w-[360px] text-pretty text-[15px] leading-relaxed text-muted"
+            class="mx-auto mt-3 max-w-[360px] text-[15px] leading-relaxed text-pretty text-muted"
           >
             <slot name="description">{{ description }}</slot>
           </p>
@@ -52,7 +52,7 @@ const art = ref<HTMLElement | null>(null);
         </div>
       </section>
     </div>
-    <footer v-if="showBranding" class="relative px-6 pb-6 pt-2">
+    <footer v-if="showBranding" class="relative px-6 pt-2 pb-6">
       <PoweredBy />
     </footer>
   </main>

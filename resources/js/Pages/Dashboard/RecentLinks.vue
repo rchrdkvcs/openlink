@@ -36,7 +36,7 @@ const emit = defineEmits<{ open: [id: number] }>();
       >
         <button
           type="button"
-          class="absolute inset-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+          class="absolute inset-0 focus-visible:ring-2 focus-visible:ring-accent focus-visible:outline-none focus-visible:ring-inset"
           :aria-label="`Open ${displayUrl(link.short_url)}`"
           @click="emit('open', link.id)"
         />
@@ -44,7 +44,7 @@ const emit = defineEmits<{ open: [id: number] }>();
         <div class="min-w-0 flex-1">
           <button
             type="button"
-            class="group/copy relative z-10 -mx-1 inline-flex max-w-full items-center gap-1.5 rounded-md px-1 text-left text-[13px] font-medium text-foreground transition-colors hover:bg-border-strong/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+            class="group/copy relative z-10 -mx-1 inline-flex max-w-full items-center gap-1.5 rounded-md px-1 text-left text-[13px] font-medium text-foreground transition-colors hover:bg-border-strong/60 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none"
             title="Copy short link"
             :aria-label="`Copy ${displayUrl(link.short_url)}`"
             @click.stop="copyToClipboard(link.short_url)"
@@ -56,10 +56,10 @@ const emit = defineEmits<{ open: [id: number] }>();
           </button>
           <p class="truncate text-xs text-faint">{{ displayUrl(link.destination_url) }}</p>
         </div>
-        <span class="hidden whitespace-nowrap text-right text-xs text-faint sm:block">{{
+        <span class="hidden text-right text-xs whitespace-nowrap text-faint sm:block">{{
           relativeTime(link.created_at)
         }}</span>
-        <span class="w-16 text-right text-xs tabular-nums text-muted">
+        <span class="w-16 text-right text-xs text-muted tabular-nums">
           <span class="font-medium text-foreground">{{ formatCompact(link.visits + link.scans) }}</span> clicks
         </span>
       </div>

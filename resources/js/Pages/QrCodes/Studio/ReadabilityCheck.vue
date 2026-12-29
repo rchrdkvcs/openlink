@@ -33,7 +33,7 @@ const hasRun = computed(() => ['ready', 'stale', 'failed'].includes(props.state.
 
 <template>
   <section class="min-w-0 rounded-xl border bg-surface" aria-labelledby="readability-heading">
-    <header class="flex flex-wrap items-start gap-3 px-4 pb-3 pt-4">
+    <header class="flex flex-wrap items-start gap-3 px-4 pt-4 pb-3">
       <div class="min-w-0 basis-full">
         <h2 id="readability-heading" class="text-sm font-medium text-foreground">Readability check</h2>
         <p class="text-xs text-faint">Decodes the PNG export at {{ exportSize }} px. The SVG draws the same design.</p>
@@ -73,7 +73,7 @@ const hasRun = computed(() => ['ready', 'stale', 'failed'].includes(props.state.
       <div v-else-if="result" class="grid gap-4">
         <ul class="grid gap-1.5">
           <li v-for="format in FORMATS" :key="format" class="flex flex-wrap items-center gap-3">
-            <span class="w-10 text-xs font-medium uppercase text-faint">{{ format }}</span>
+            <span class="w-10 text-xs font-medium text-faint uppercase">{{ format }}</span>
             <Badge :variant="DECODE_LABELS[result.formats[format].status].tone" dot>
               {{ DECODE_LABELS[result.formats[format].status].label }}
             </Badge>
@@ -83,7 +83,7 @@ const hasRun = computed(() => ['ready', 'stale', 'failed'].includes(props.state.
           </li>
         </ul>
         <template v-for="format in FORMATS" :key="`${format}-detail`">
-          <p v-if="result.formats[format].status === 'mismatch'" class="break-words text-xs text-danger">
+          <p v-if="result.formats[format].status === 'mismatch'" class="text-xs break-words text-danger">
             {{ format.toUpperCase() }} decodes to “{{ result.formats[format].decoded }}”.
           </p>
           <p v-else-if="result.formats[format].reason" class="text-xs text-faint">
@@ -110,7 +110,7 @@ const hasRun = computed(() => ['ready', 'stale', 'failed'].includes(props.state.
 
         <dl class="grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1.5 text-xs">
           <dt class="text-faint">Encodes</dt>
-          <dd class="whitespace-pre-wrap break-all font-mono text-foreground">{{ result.summary.encoded_content }}</dd>
+          <dd class="font-mono break-all whitespace-pre-wrap text-foreground">{{ result.summary.encoded_content }}</dd>
           <template v-if="result.summary.short_link">
             <dt class="text-faint">Short link</dt>
             <dd class="break-all text-foreground">
@@ -118,12 +118,12 @@ const hasRun = computed(() => ['ready', 'stale', 'failed'].includes(props.state.
             </dd>
           </template>
           <dt class="text-faint">Output</dt>
-          <dd class="tabular-nums text-foreground">
+          <dd class="text-foreground tabular-nums">
             {{ result.summary.size }} px · {{ result.summary.modules }} modules · {{ result.summary.module_pixels }} px
             per module
           </dd>
           <dt class="text-faint">Print</dt>
-          <dd class="tabular-nums text-foreground">
+          <dd class="text-foreground tabular-nums">
             <template v-if="result.summary.module_mm !== null">
               {{ result.summary.print_width_mm }} mm wide · {{ result.summary.module_mm }} mm per module.
             </template>
@@ -131,11 +131,11 @@ const hasRun = computed(() => ['ready', 'stale', 'failed'].includes(props.state.
             module), more for scanning from a distance.
           </dd>
           <dt class="text-faint">Quiet zone</dt>
-          <dd class="tabular-nums text-foreground">{{ result.summary.quiet_zone }} modules</dd>
+          <dd class="text-foreground tabular-nums">{{ result.summary.quiet_zone }} modules</dd>
           <dt class="text-faint">Error correction</dt>
-          <dd class="capitalize text-foreground">{{ result.summary.error_correction }}</dd>
+          <dd class="text-foreground capitalize">{{ result.summary.error_correction }}</dd>
           <dt class="text-faint">Contrast</dt>
-          <dd class="tabular-nums text-foreground">
+          <dd class="text-foreground tabular-nums">
             {{ result.summary.contrast === null ? 'Depends on the printing surface' : `${result.summary.contrast}:1` }}
           </dd>
         </dl>

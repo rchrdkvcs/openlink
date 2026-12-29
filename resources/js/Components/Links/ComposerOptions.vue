@@ -36,7 +36,7 @@ const folderOptions = computed(() => [
       :options="folderOptions"
       size="sm"
       aria-label="Folder"
-      class="w-auto min-w-32 max-w-48"
+      class="w-auto max-w-48 min-w-32"
     />
     <p v-if="error" class="basis-full px-1 text-xs text-danger">{{ error }}</p>
     <p v-else-if="domains.length === 0" class="basis-full px-1 text-xs text-warning">

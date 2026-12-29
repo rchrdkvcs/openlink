@@ -21,7 +21,7 @@ withDefaults(
     class="group/item relative flex h-8 items-center rounded-lg transition-colors duration-100 group-data-[collapsible=icon]:size-8"
     :class="[
       active ? 'bg-elevated text-foreground' : 'text-muted hover:bg-elevated/50 hover:text-foreground',
-      dropActive ? 'bg-accent/15 text-foreground ring-1 ring-inset ring-accent/60' : '',
+      dropActive ? 'bg-accent/15 text-foreground ring-1 ring-accent/60 ring-inset' : '',
     ]"
   >
     <SidebarMenuButton
@@ -34,7 +34,7 @@ withDefaults(
         :href="href"
         prefetch
         :aria-label="label"
-        class="flex h-full min-w-0 flex-1 items-center gap-2.5 rounded-lg px-2 text-[13px] font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+        class="flex h-full min-w-0 flex-1 items-center gap-2.5 rounded-lg px-2 text-[13px] font-medium focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none"
         :aria-current="active ? 'page' : undefined"
       >
         <component
@@ -47,7 +47,7 @@ withDefaults(
         <span class="min-w-0 flex-1 truncate group-data-[collapsible=icon]:hidden">{{ label }}</span>
         <span
           v-if="count !== null"
-          class="text-xs tabular-nums text-faint transition-opacity group-data-[collapsible=icon]:hidden"
+          class="text-xs text-faint tabular-nums transition-opacity group-data-[collapsible=icon]:hidden"
           :class="$slots.actions ? 'group-focus-within/item:opacity-0 group-hover/item:opacity-0' : ''"
           >{{ count }}</span
         >
@@ -55,7 +55,7 @@ withDefaults(
     </SidebarMenuButton>
     <div
       v-if="$slots.actions"
-      class="absolute right-1 opacity-0 transition-opacity focus-within:opacity-100 group-hover/item:opacity-100 has-[[data-state=open]]:opacity-100 group-data-[collapsible=icon]:hidden"
+      class="absolute right-1 opacity-0 transition-opacity group-hover/item:opacity-100 group-data-[collapsible=icon]:hidden focus-within:opacity-100 has-[[data-state=open]]:opacity-100"
     >
       <slot name="actions" />
     </div>

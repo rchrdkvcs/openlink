@@ -61,7 +61,7 @@ const memberIsOwner = computed(() => isOwnerRole(props.member.role));
         <template #trigger>
           <button
             type="button"
-            class="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-muted transition-colors duration-150 hover:bg-elevated hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/25 data-[state=open]:bg-elevated data-[state=open]:text-foreground"
+            class="grid h-8 w-8 shrink-0 place-items-center rounded-lg text-muted transition-colors duration-150 hover:bg-elevated hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent/25 focus-visible:outline-none data-[state=open]:bg-elevated data-[state=open]:text-foreground"
             :aria-label="`Actions for ${member.user.name}`"
           >
             <MoreHorizontal class="h-4 w-4" />

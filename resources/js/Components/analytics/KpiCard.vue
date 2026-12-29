@@ -41,7 +41,7 @@ const deltaClass = computed(() => {
         {{ Math.abs(change) }}%
       </span>
     </div>
-    <p class="mt-1.5 text-[22px] font-semibold tabular-nums tracking-[-0.02em] text-foreground" :title="exact">
+    <p class="mt-1.5 text-[22px] font-semibold tracking-[-0.02em] text-foreground tabular-nums" :title="exact">
       {{ display }}
     </p>
     <p v-if="detail" class="mt-1 truncate text-[13px] text-muted">{{ detail }}</p>

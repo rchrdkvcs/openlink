@@ -38,7 +38,7 @@ function tone(variant: RoutingVariantDraft) {
     </div>
 
     <div
-      class="@xl:grid hidden grid-cols-[7rem_minmax(0,1fr)_4.5rem_4rem_2.25rem_1.75rem] gap-x-2 pt-1 text-xs text-faint"
+      class="hidden grid-cols-[7rem_minmax(0,1fr)_4.5rem_4rem_2.25rem_1.75rem] gap-x-2 pt-1 text-xs text-faint @xl:grid"
       aria-hidden="true"
     >
       <span class="px-2.5">Variant</span>

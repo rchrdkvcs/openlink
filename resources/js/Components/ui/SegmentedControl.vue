@@ -24,7 +24,7 @@ const model = defineModel<T>({ required: true });
       type="button"
       role="radio"
       :aria-checked="model === option.value"
-      class="inline-flex flex-1 items-center justify-center gap-1.5 whitespace-nowrap rounded-md px-2.5 text-[13px] font-medium transition-[color,background-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+      class="inline-flex flex-1 items-center justify-center gap-1.5 rounded-md px-2.5 text-[13px] font-medium whitespace-nowrap transition-[color,background-color,box-shadow] duration-150 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none"
       :class="model === option.value ? 'bg-border-strong text-foreground' : 'text-muted hover:text-foreground'"
       @click="model = option.value"
     >

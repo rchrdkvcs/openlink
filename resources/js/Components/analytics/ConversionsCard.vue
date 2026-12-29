@@ -63,7 +63,7 @@ const showRouting = computed(() => hasRoutedConversions(props.report));
                 <span v-if="pendingNote(row.pending)" class="shrink-0">· {{ pendingNote(row.pending) }}</span>
               </span>
             </td>
-            <td class="px-3 py-2 text-end tabular-nums text-muted">{{ formatNumber(row.attributed_visits) }}</td>
+            <td class="px-3 py-2 text-end text-muted tabular-nums">{{ formatNumber(row.attributed_visits) }}</td>
             <td class="px-3 py-2 text-end font-medium tabular-nums">{{ formatNumber(row.conversions) }}</td>
             <td class="px-5 py-2 text-end">
               <span class="block tabular-nums">{{ conversionRate(row) }}</span>
@@ -104,7 +104,7 @@ const showRouting = computed(() => hasRoutedConversions(props.report));
               </span>
               <span class="block truncate text-xs text-faint">/{{ row.slug ?? 'deleted link' }}</span>
             </td>
-            <td class="px-3 py-2 text-end tabular-nums text-muted">{{ formatNumber(row.attributed_visits) }}</td>
+            <td class="px-3 py-2 text-end text-muted tabular-nums">{{ formatNumber(row.attributed_visits) }}</td>
             <td class="px-3 py-2 text-end font-medium tabular-nums">{{ formatNumber(row.conversions) }}</td>
             <td class="px-5 py-2 text-end">
               <span class="block tabular-nums">{{ conversionRate(row) }}</span>

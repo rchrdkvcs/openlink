@@ -36,17 +36,17 @@ defineExpose({ focusSearch: () => searchInput.value?.focus() });
 <template>
   <div class="mt-6 flex flex-wrap items-center gap-2">
     <div class="relative min-w-0 flex-1 sm:max-w-xs">
-      <Search class="pointer-events-none absolute left-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" />
+      <Search class="pointer-events-none absolute top-1/2 left-2.5 h-4 w-4 -translate-y-1/2 text-faint" />
       <input
         ref="searchInput"
         v-model="filters.search"
         type="search"
         aria-label="Search links"
         placeholder="Search links"
-        class="h-8 w-full rounded-lg border border-transparent bg-elevated/70 pl-8 pr-8 text-[13px] text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-faint hover:bg-elevated focus-visible:border-accent/70 focus-visible:ring-2 focus-visible:ring-accent/15"
+        class="h-8 w-full rounded-lg border border-transparent bg-elevated/70 pr-8 pl-8 text-[13px] text-foreground transition-[border-color,box-shadow] outline-none placeholder:text-faint hover:bg-elevated focus-visible:border-accent/70 focus-visible:ring-2 focus-visible:ring-accent/15"
         @keydown.escape="clearSearch"
       />
-      <Kbd v-if="!filters.search" class="pointer-events-none absolute right-1.5 top-1/2 -translate-y-1/2">/</Kbd>
+      <Kbd v-if="!filters.search" class="pointer-events-none absolute top-1/2 right-1.5 -translate-y-1/2">/</Kbd>
     </div>
     <Select
       v-if="showStatus"
@@ -67,7 +67,7 @@ defineExpose({ focusSearch: () => searchInput.value?.focus() });
     <Button v-if="searching" variant="ghost" size="sm" type="button" @click="emit('clear')">
       <X class="h-3.5 w-3.5" /> Clear
     </Button>
-    <span v-if="searching" class="ml-auto text-[13px] tabular-nums text-faint">
+    <span v-if="searching" class="ml-auto text-[13px] text-faint tabular-nums">
       {{ total }} result{{ total === 1 ? '' : 's' }}
     </span>
   </div>

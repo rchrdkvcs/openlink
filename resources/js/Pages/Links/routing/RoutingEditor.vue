@@ -319,7 +319,7 @@ defineExpose({ requestClose });
       </div>
       <div
         v-if="preview"
-        class="absolute left-3 top-3 flex max-w-[calc(100%-1.5rem)] items-center gap-2 rounded-lg border bg-surface px-3 py-2 text-xs shadow-sm"
+        class="absolute top-3 left-3 flex max-w-[calc(100%-1.5rem)] items-center gap-2 rounded-lg border bg-surface px-3 py-2 text-xs shadow-sm"
         role="status"
       >
         <span class="min-w-0 truncate"

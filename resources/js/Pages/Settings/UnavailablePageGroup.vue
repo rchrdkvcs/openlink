@@ -35,8 +35,8 @@ defineProps<{ form: InstanceSettingsForm }>();
             <div class="mx-auto mb-3 grid h-9 w-9 place-items-center rounded-lg border bg-elevated text-warning">
               <CircleAlert class="h-4 w-4" />
             </div>
-            <p class="break-words text-sm font-semibold text-foreground">This link is unavailable</p>
-            <p class="mt-1.5 break-words text-[13px] text-muted">The link cannot be opened right now.</p>
+            <p class="text-sm font-semibold break-words text-foreground">This link is unavailable</p>
+            <p class="mt-1.5 text-[13px] break-words text-muted">The link cannot be opened right now.</p>
           </div>
         </div>
         <PoweredBy v-if="form.public_error_branding" class="px-6 pb-5" />

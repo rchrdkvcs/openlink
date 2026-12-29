@@ -107,7 +107,7 @@ function discard() {
             <span class="block truncate text-sm font-medium text-foreground">{{ member.name }}</span>
             <span class="block truncate text-[13px] text-muted">{{ member.email }}</span>
           </span>
-          <span class="text-xs capitalize text-faint">{{ member.role }}</span>
+          <span class="text-xs text-faint capitalize">{{ member.role }}</span>
         </label>
       </SettingsGroup>
 

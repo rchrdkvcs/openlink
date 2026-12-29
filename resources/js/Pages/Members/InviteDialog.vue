@@ -63,7 +63,7 @@ function submit() {
     :title="`Invite people to ${workspaceName}`"
     description="Create a link and share it. People who open it join with the role you pick."
   >
-    <form class="space-y-5 px-5 pb-5 pt-4" @submit.prevent="submit">
+    <form class="space-y-5 px-5 pt-4 pb-5" @submit.prevent="submit">
       <fieldset>
         <legend class="mb-2 text-[13px] font-medium text-foreground">Join as</legend>
         <div class="grid gap-1.5" role="radiogroup">

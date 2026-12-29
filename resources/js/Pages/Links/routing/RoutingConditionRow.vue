@@ -32,7 +32,7 @@ function setValue(value: unknown) {
 
 <template>
   <div
-    class="@xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.4fr)_1.75rem] grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_1.75rem] items-center gap-2"
+    class="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_1.75rem] items-center gap-2 @xl:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.4fr)_1.75rem]"
   >
     <Select
       :model-value="condition.type"
@@ -47,7 +47,7 @@ function setValue(value: unknown) {
       @update:model-value="changeOperator(condition, $event)"
     />
     <template v-if="hasValueInput(condition)">
-      <div v-if="condition.operator === 'between'" class="@xl:col-span-3 col-span-2 grid min-w-0 grid-cols-2 gap-2">
+      <div v-if="condition.operator === 'between'" class="col-span-2 grid min-w-0 grid-cols-2 gap-2 @xl:col-span-3">
         <Input
           v-model="rangeValue(condition).from"
           :type="rangeInputType(condition.type)"
@@ -57,7 +57,7 @@ function setValue(value: unknown) {
       </div>
       <Select
         v-else-if="valueOptions"
-        class="@xl:col-span-1 col-span-2"
+        class="col-span-2 @xl:col-span-1"
         :model-value="scalarValue(condition)"
         :options="valueOptions"
         :aria-label="label('value')"
@@ -66,17 +66,17 @@ function setValue(value: unknown) {
       <Input
         v-else
         :model-value="scalarValue(condition)"
-        class="@xl:col-span-1 col-span-2"
+        class="col-span-2 @xl:col-span-1"
         :type="valueInputType(condition.type)"
         :placeholder="valuePlaceholder(condition.type)"
         :aria-label="label('value')"
         @update:model-value="setValue"
       />
     </template>
-    <span v-else class="@xl:col-span-1 col-span-2 px-2.5 text-xs text-faint">No value needed</span>
+    <span v-else class="col-span-2 px-2.5 text-xs text-faint @xl:col-span-1">No value needed</span>
     <label
       v-if="isZoned(routing.schema, condition.type)"
-      class="@xl:col-span-3 col-span-2 flex min-w-0 items-center gap-2 text-xs text-muted"
+      class="col-span-2 flex min-w-0 items-center gap-2 text-xs text-muted @xl:col-span-3"
     >
       <CalendarClock class="h-3.5 w-3.5 shrink-0 text-faint" />
       Timezone
@@ -86,7 +86,7 @@ function setValue(value: unknown) {
       type="button"
       variant="ghost"
       size="sm"
-      class="@xl:col-start-4 col-start-3 row-start-1 w-7 px-0 text-faint hover:text-danger"
+      class="col-start-3 row-start-1 w-7 px-0 text-faint hover:text-danger @xl:col-start-4"
       :aria-label="`Remove condition ${position}`"
       @click="emit('remove')"
       ><X

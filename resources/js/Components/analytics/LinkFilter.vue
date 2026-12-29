@@ -89,7 +89,7 @@ function onKeydown(event: KeyboardEvent) {
         align="start"
         :side-offset="6"
         :collision-padding="12"
-        class="z-[90] w-[22rem] max-w-[calc(100vw-2rem)] origin-[var(--radix-popover-content-transform-origin)] overflow-hidden rounded-xl bg-overlay shadow-popover outline-none data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-[0.97] data-[state=open]:zoom-in-[0.97]"
+        class="z-[90] w-[22rem] max-w-[calc(100vw-2rem)] origin-[var(--radix-popover-content-transform-origin)] overflow-hidden rounded-xl bg-overlay shadow-popover outline-none data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-[0.97] data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-[0.97]"
         @open-auto-focus.prevent
       >
         <div class="flex items-center gap-2 border-b px-3">
@@ -114,7 +114,7 @@ function onKeydown(event: KeyboardEvent) {
 
         <div :id="listId" ref="list" role="listbox" aria-label="Links" class="max-h-80 overflow-y-auto p-1">
           <div v-for="(group, groupIndex) in groups" :key="group.label ?? `group-${groupIndex}`" role="group">
-            <p v-if="group.label" class="px-2.5 pb-1 pt-2 text-xs font-medium text-faint" role="presentation">
+            <p v-if="group.label" class="px-2.5 pt-2 pb-1 text-xs font-medium text-faint" role="presentation">
               {{ group.label }}
             </p>
             <div
@@ -123,7 +123,7 @@ function onKeydown(event: KeyboardEvent) {
               :key="entry.key"
               role="option"
               :aria-selected="entryValue(entry) === model"
-              class="flex select-none items-center gap-2.5 rounded-lg px-2.5 text-[13px]"
+              class="flex items-center gap-2.5 rounded-lg px-2.5 text-[13px] select-none"
               :class="[
                 entry.link?.destination_url ? 'py-1.5' : 'h-8',
                 offsets[groupIndex] + entryIndex === activeIndex ? 'bg-elevated' : '',

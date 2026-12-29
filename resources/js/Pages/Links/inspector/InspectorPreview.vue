@@ -95,7 +95,7 @@ function removeImage() {
         <img :src="card.imageUrl" alt="" class="h-full w-full object-cover" />
       </div>
       <figcaption class="grid gap-0.5 px-3 py-2.5">
-        <span class="truncate text-[11px] uppercase tracking-wide text-faint">{{ card.host }}</span>
+        <span class="truncate text-[11px] tracking-wide text-faint uppercase">{{ card.host }}</span>
         <span class="truncate text-[13px] font-semibold text-foreground">{{ card.title }}</span>
         <span v-if="card.description" class="line-clamp-2 text-xs text-muted">{{ card.description }}</span>
       </figcaption>

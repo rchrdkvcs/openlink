@@ -63,7 +63,7 @@ function copy(field: 'name' | 'value', message: string) {
         </dd>
         <button
           type="button"
-          class="grid h-8 w-8 place-items-center rounded-lg text-faint transition-colors duration-150 hover:bg-elevated hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/25"
+          class="grid h-8 w-8 place-items-center rounded-lg text-faint transition-colors duration-150 hover:bg-elevated hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent/25 focus-visible:outline-none"
           :aria-label="`Copy ${record.type} record ${row.field}`"
           @click="copy(row.field, row.copied)"
         >

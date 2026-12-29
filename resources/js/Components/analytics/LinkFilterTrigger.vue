@@ -33,7 +33,7 @@ const emit = defineEmits<{ clear: [] }>();
       <button
         v-if="selected"
         type="button"
-        class="me-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md text-faint outline-none transition-colors hover:bg-border-strong hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent/40"
+        class="me-0.5 grid h-6 w-6 shrink-0 place-items-center rounded-md text-faint transition-colors outline-none hover:bg-border-strong hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent/40"
         aria-label="Clear link filter"
         @click="emit('clear')"
       >

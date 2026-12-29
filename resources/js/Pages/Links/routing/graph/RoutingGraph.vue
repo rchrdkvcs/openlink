@@ -227,7 +227,7 @@ function onDragStop(event: NodeDragEvent) {
         @click="zoomOut()"
         ><Minus
       /></Button>
-      <span class="w-10 text-center text-xs tabular-nums text-muted" aria-live="polite"
+      <span class="w-10 text-center text-xs text-muted tabular-nums" aria-live="polite"
         >{{ Math.round(viewport.zoom * 100) }}%</span
       >
       <Button

@@ -42,7 +42,7 @@ function retry() {
       <Button v-if="state.canRetry" size="lg" type="button" @click="retry"><RotateCw /> Try again</Button>
       <a
         href="/"
-        class="inline-flex h-10 select-none items-center justify-center gap-1.5 whitespace-nowrap rounded-lg px-4 text-sm font-medium transition-[color,background-color,transform] duration-150 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 active:scale-[0.96] [&_svg]:h-3.5 [&_svg]:w-3.5"
+        class="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg px-4 text-sm font-medium whitespace-nowrap transition-[color,background-color,transform] duration-150 ease-out select-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none active:scale-[0.96] [&_svg]:h-3.5 [&_svg]:w-3.5"
         :class="
           state.canRetry
             ? 'bg-elevated text-foreground hover:bg-border-strong'

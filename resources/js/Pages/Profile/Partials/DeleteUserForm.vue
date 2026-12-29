@@ -60,7 +60,7 @@ function deleteUser() {
     description="Your account and its data are deleted permanently. Enter your password to confirm."
     @update:open="setOpen"
   >
-    <form class="px-5 pb-5 pt-4" @submit.prevent="deleteUser">
+    <form class="px-5 pt-4 pb-5" @submit.prevent="deleteUser">
       <Field label="Password" :error="form.errors.password">
         <Input
           id="password"

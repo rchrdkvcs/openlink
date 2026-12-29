@@ -18,7 +18,7 @@ const search = defineModel<string>('search', { required: true });
 <template>
   <div class="grid gap-2">
     <div class="relative">
-      <Search class="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-faint" />
+      <Search class="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-faint" />
       <Input
         v-model="search"
         type="search"
@@ -39,7 +39,7 @@ const search = defineModel<string>('search', { required: true });
         type="button"
         role="radio"
         :aria-checked="Number(selected) === link.id"
-        class="flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition-colors duration-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
+        class="flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left transition-colors duration-100 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none"
         :class="Number(selected) === link.id ? 'bg-elevated' : 'hover:bg-elevated/50'"
         @click="selected = link.id"
       >

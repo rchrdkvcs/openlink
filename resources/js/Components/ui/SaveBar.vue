@@ -20,7 +20,7 @@ const emit = defineEmits<{ discard: []; save: [] }>();
     >
       <div
         v-if="dirty || processing"
-        class="material pointer-events-auto mx-auto flex w-full max-w-lg items-center justify-between gap-3 rounded-xl py-2 pl-4 pr-2 shadow-dialog"
+        class="material pointer-events-auto mx-auto flex w-full max-w-lg items-center justify-between gap-3 rounded-xl py-2 pr-2 pl-4 shadow-dialog"
       >
         <p class="truncate text-[13px]" :class="hasErrors ? 'text-danger' : 'text-muted'">
           {{ hasErrors ? 'Some fields need attention.' : 'You have unsaved changes.' }}

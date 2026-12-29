@@ -29,7 +29,7 @@ defineProps<{
         loading="lazy"
       />
     </div>
-    <div class="flex items-start gap-2 px-2 pb-1.5 pt-2.5">
+    <div class="flex items-start gap-2 px-2 pt-2.5 pb-1.5">
       <div class="min-w-0 flex-1">
         <Link
           :href="route('qr-codes.show', qr.token)"
@@ -43,7 +43,7 @@ defineProps<{
           <span class="truncate">{{ cardSubtitle(qr, payloadTypes) }}</span>
         </p>
         <p v-if="qr.is_direct" class="mt-1.5 text-xs text-faint">Scans not tracked</p>
-        <p v-else class="mt-1.5 text-xs tabular-nums text-muted">
+        <p v-else class="mt-1.5 text-xs text-muted tabular-nums">
           <span class="font-medium text-foreground">{{ compactCount(qr.scans ?? 0) }}</span>
           {{ pluralizeScans(qr.scans) }}
         </p>
@@ -52,7 +52,7 @@ defineProps<{
         <template #trigger>
           <button
             type="button"
-            class="relative z-10 -mr-1 grid h-7 w-7 shrink-0 place-items-center rounded-lg text-faint transition-colors hover:bg-elevated hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/25 data-[state=open]:bg-elevated data-[state=open]:text-foreground"
+            class="relative z-10 -mr-1 grid h-7 w-7 shrink-0 place-items-center rounded-lg text-faint transition-colors hover:bg-elevated hover:text-foreground focus-visible:ring-2 focus-visible:ring-accent/25 focus-visible:outline-none data-[state=open]:bg-elevated data-[state=open]:text-foreground"
             :aria-label="`Actions for ${qr.name}`"
           >
             <MoreHorizontal class="h-4 w-4" />

@@ -162,7 +162,7 @@ async function restore(number: number) {
           />
           <div class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
             <span class="font-medium text-foreground">{{ actionLabel(revision) }}</span>
-            <span class="text-xs tabular-nums text-faint"
+            <span class="text-xs text-faint tabular-nums"
               >Revision {{ revision.number }}{{ revision.number === link.revision ? ' · Current' : '' }}</span
             >
           </div>

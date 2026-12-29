@@ -32,7 +32,7 @@ function restoreFocus() {
         v-bind="description ? {} : { 'aria-describedby': undefined }"
         @close-auto-focus.prevent="restoreFocus"
       >
-        <div class="shrink-0 px-5 pb-1 pt-5">
+        <div class="shrink-0 px-5 pt-5 pb-1">
           <DialogTitle class="text-[15px] font-semibold">{{ title }}</DialogTitle>
           <DialogDescription v-if="description" class="mt-1 text-[13px] leading-relaxed text-muted">{{
             description

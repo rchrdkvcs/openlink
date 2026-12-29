@@ -51,7 +51,7 @@ const frame = computed(() => [
     <Handle id="top" type="target" :position="Position.Top" :connectable="false" />
     <div class="flex items-center gap-2 border-b px-3 py-2">
       <span
-        class="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-md bg-elevated px-1 font-mono text-[11px] tabular-nums text-muted"
+        class="flex h-5 min-w-5 shrink-0 items-center justify-center rounded-md bg-elevated px-1 font-mono text-[11px] text-muted tabular-nums"
         aria-hidden="true"
         >{{ rule.priority }}</span
       >
@@ -94,7 +94,7 @@ const frame = computed(() => [
         >{{ destination.url ? displayUrl(destination.url) : (destination.hint ?? 'No destination yet') }}</span
       >
     </span>
-    <span v-if="destination.share !== null" class="shrink-0 text-xs tabular-nums text-muted"
+    <span v-if="destination.share !== null" class="shrink-0 text-xs text-muted tabular-nums"
       >{{ destination.share }}%</span
     >
   </div>

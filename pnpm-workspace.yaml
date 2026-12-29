@@ -6,3 +6,4 @@ allowBuilds:
 
 overrides:
   brace-expansion: ^2.1.4
+  vite: npm:@voidzero-dev/vite-plus-core@8.4.5000

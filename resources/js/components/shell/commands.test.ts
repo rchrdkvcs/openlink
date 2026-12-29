@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
 
 import { cycleIndex, groupCommands, queryCommands } from '@/components/shell/commandQuery';
 import { type CommandActions, type CommandContext, navigationCommands } from '@/components/shell/commands';

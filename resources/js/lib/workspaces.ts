@@ -22,7 +22,5 @@ export function workspaceIconComponent(key?: string | null): Component | null {
 }
 
 export function workspaceInitial(name?: string | null): string {
-  return String(name ?? 'O')
-    .slice(0, 1)
-    .toUpperCase();
+  return (name ?? 'O').slice(0, 1).toUpperCase();
 }

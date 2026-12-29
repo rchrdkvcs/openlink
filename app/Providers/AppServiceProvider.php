@@ -18,6 +18,7 @@ use App\Services\QrCodes\QrCodeLogoCleanup;
 use App\Services\ShortLinks\History\UrlRedaction;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Console\Events\CommandStarting;
+use Illuminate\Foundation\DevCommands;
 use Illuminate\Http\Request;
 use Illuminate\Queue\Events\JobProcessed;
 use Illuminate\Queue\Events\JobProcessing;
@@ -54,6 +55,8 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         Vite::prefetch(concurrency: 3);
+
+        DevCommands::artisan('serve', 'server');
 
         Gate::define('administer-instance', fn (User $user): bool => (bool) $user->is_instance_admin);
 

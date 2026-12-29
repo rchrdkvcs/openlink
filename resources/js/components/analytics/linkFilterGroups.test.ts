@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { groupOffsets, linkGroups, listboxIndex, matchRank } from '@/components/analytics/linkFilterGroups';
 import type { LinkOption } from '@/lib/analytics';

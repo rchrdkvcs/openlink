@@ -40,7 +40,7 @@ function isPayloadErrorKey(key: string): boolean {
 }
 
 export function applyPayloadType(state: TargetState, type: unknown, descriptors: PayloadDescriptors): boolean {
-  const next = String(type ?? DEFAULT_PAYLOAD_TYPE);
+  const next = typeof type === 'string' ? type : DEFAULT_PAYLOAD_TYPE;
   if (state.target_type === 'direct' && next === state.payload_type) return false;
 
   state.target_type = 'direct';

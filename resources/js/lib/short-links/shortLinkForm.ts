@@ -54,7 +54,7 @@ export function folderField(folderId: number | null | undefined): string {
 }
 
 function dateField(value: string | null | undefined): string {
-  return value ? String(value).slice(0, 16) : '';
+  return value ? value.slice(0, 16) : '';
 }
 
 export function selectableDomains<T extends Pick<Domain, 'status'>>(domains: T[]): T[] {
@@ -119,16 +119,13 @@ export function linkPreviewCard(
   };
 }
 
-export function toPayload<
-  T extends {
-    destination_url: string;
-    password?: string;
-    preview_image?: File | null;
-  },
->(form: T, options: PayloadOptions = {}): Record<string, unknown> {
+export function toPayload(
+  form: { destination_url: string; password?: string; preview_image?: File | null; remove_preview_image?: boolean },
+  options: PayloadOptions = {},
+): Record<string, unknown> {
   const payload = withPreviewImage({ ...form, destination_url: normalizeUrl(form.destination_url) });
   if (options.hasPassword && form.password === PASSWORD_MASK) {
-    const { password: _password, ...rest } = payload as T;
+    const { password: _password, ...rest } = payload;
     return rest;
   }
 

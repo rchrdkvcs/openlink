@@ -35,7 +35,7 @@ COPY app ./app
 COPY resources ./resources
 COPY --from=vendor /app/resources/js ./resources/js
 COPY public ./public
-COPY components.json tsconfig.json vite.config.js ./
+COPY components.json tsconfig.json vite.config.ts ./
 RUN WAYFINDER_COMMAND=true pnpm run build
 
 

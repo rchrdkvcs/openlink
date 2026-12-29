@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import type { Domain } from '@/types/payloads';
 import type { ShortLink } from '@/types/shortLinks';

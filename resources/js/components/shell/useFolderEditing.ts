@@ -19,7 +19,7 @@ export function useFolderEditing(activeFolder: Ref<string | null>) {
   function startCreate() {
     creating.value = true;
     newName.value = '';
-    nextTick(() => newInput.value?.focus());
+    void nextTick(() => newInput.value?.focus());
   }
 
   function commitCreate() {
@@ -42,7 +42,7 @@ export function useFolderEditing(activeFolder: Ref<string | null>) {
   function startRename(folder: NavigationFolder) {
     renamingId.value = folder.id;
     renameValue.value = folder.name;
-    nextTick(() => {
+    void nextTick(() => {
       renameInput.value[0]?.focus();
       renameInput.value[0]?.select();
     });

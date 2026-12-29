@@ -33,7 +33,7 @@ composer run setup
 
 This creates `.env` and an application key if needed, then starts PostgreSQL
 and Redis with Docker Compose. It preserves an existing `.env` and application
-key. Start the application, queue worker, and Vite development server with:
+key. Start the application, queue worker, logs, and Vite development server with:
 
 ```bash
 composer run dev
@@ -76,14 +76,16 @@ Run all checks before opening a pull request:
 
 ```bash
 composer validate --strict
-composer run lint
-composer run test
-pnpm run check
 pnpm run build
+composer run ci:check
 ```
 
-PHP formatting can be applied with `composer run format`; frontend formatting
-can be applied with `pnpm run format`.
+The build generates the typed routes in `resources/js/{actions,routes,wayfinder}`
+that the frontend checks need. `composer run ci:check` runs Pint, the PHP suite,
+and the frontend format, lint, type, and test checks.
+
+PHP formatting can be applied with `composer run lint`; frontend formatting and
+lint fixes can be applied with `pnpm run check:fix`.
 
 ## Commits and pull requests
 

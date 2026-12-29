@@ -117,9 +117,6 @@ jobs:
           cp .env.example .env
           php artisan key:generate --ansi
 
-      - name: Check PHP formatting
-        run: composer run lint
-
       - name: Run backend test suite
         run: composer run test
 
@@ -171,5 +168,11 @@ jobs:
       - name: Build frontend assets
         run: pnpm run build
 
-      - name: Check frontend code
+      - name: Check formatting and lint
         run: pnpm run check
+
+      - name: Check types
+        run: pnpm run types:check
+
+      - name: Run frontend test suite
+        run: pnpm run test

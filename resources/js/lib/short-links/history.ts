@@ -19,7 +19,7 @@ const CHANNELS: Record<MutationChannel, string> = {
   system: 'System',
 };
 
-const orNone = (value: unknown) => (value === null || value === undefined || value === '' ? 'None' : String(value));
+const orNone = (value: unknown) => (typeof value === 'string' && value !== '' ? value : 'None');
 
 const names = (value: unknown): string[] => (Array.isArray(value) ? value.map((item: Named) => item.name ?? '') : []);
 
@@ -51,7 +51,10 @@ const FIELDS: Record<string, { label: string; format: (value: unknown) => string
   is_archived: { label: 'Archive', format: (value) => (value ? 'Archived' : 'Not archived') },
   activates_at: { label: 'Starts', format: (value) => shortDate(value as string) || 'Immediately' },
   expires_at: { label: 'Ends', format: (value) => shortDate(value as string) || 'Never' },
-  visit_limit: { label: 'Visit limit', format: (value) => (value ? String(value) : 'Unlimited') },
+  visit_limit: {
+    label: 'Visit limit',
+    format: (value) => (typeof value === 'number' ? value.toString() : 'Unlimited'),
+  },
   has_password: { label: 'Password', format: (value) => (value ? 'Protected' : 'Not protected') },
   folder: { label: 'Folder', format: (value) => (value as Named | null)?.name ?? 'No folder' },
   tags: { label: 'Tags', format: (value) => names(value).join(', ') || 'No tags' },

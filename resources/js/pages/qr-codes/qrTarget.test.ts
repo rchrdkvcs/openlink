@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { applyPayloadType, blankTarget, initialTarget, setPayloadType, toTargetPayload } from './qrTarget';
 import type { PayloadDescriptors, TargetState } from './types';

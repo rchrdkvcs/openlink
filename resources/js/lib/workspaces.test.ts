@@ -1,5 +1,5 @@
 import { Rocket } from '@lucide/vue';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { WORKSPACE_ICON_CATEGORIES, WORKSPACE_ICONS, workspaceIconComponent, workspaceInitial } from '@/lib/workspaces';
 

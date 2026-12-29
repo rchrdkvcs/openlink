@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { buildRoutingGraph } from '@/lib/routing/graph';
 import { routing, schema } from '@/lib/routing/testRouting';

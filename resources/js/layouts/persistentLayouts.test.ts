@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 const pages = import.meta.glob<string>('../pages/**/*.vue', { eager: true, import: 'default', query: '?raw' });
 

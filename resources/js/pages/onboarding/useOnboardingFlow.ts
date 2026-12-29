@@ -1,7 +1,7 @@
 import { router, useForm } from '@inertiajs/vue3';
 import { computed, ref, watch } from 'vue';
 
-import { type AssignableRole, defaultInviteRole } from '@/lib/permissions';
+import { defaultInviteRole } from '@/lib/permissions';
 import { copyToClipboard } from '@/lib/toast';
 import { store as inviteLinksStore } from '@/routes/invite-links';
 import { complete as onboardingComplete, workspace as onboardingWorkspace } from '@/routes/onboarding';
@@ -48,7 +48,7 @@ export function useOnboardingFlow(props: OnboardingProps) {
   const workspaceForm = useForm({ name: '' });
   const linkForm = useForm({ domain_id: firstDomainId(), destination_url: '', slug: '' });
   const inviteForm = useForm({
-    role: defaultInviteRole as AssignableRole,
+    role: defaultInviteRole,
     expires_in_days: null,
     max_uses: null,
   });

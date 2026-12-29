@@ -59,7 +59,7 @@ export function moveItem(items: EditableItem[], index: number, offset: -1 | 1): 
   if (index < 0 || index >= items.length || target < 0 || target >= items.length) return items;
 
   const next = [...items];
-  [next[index], next[target]] = [next[target]!, next[index]!];
+  [next[index], next[target]] = [next[target], next[index]];
 
   return next;
 }

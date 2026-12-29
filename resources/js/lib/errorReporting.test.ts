@@ -1,5 +1,4 @@
-import type { ErrorEvent } from '@sentry/vue';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi } from 'vite-plus/test';
 import type { App } from 'vue';
 
 import { scrubEvent, startErrorReporting } from '@/lib/errorReporting';
@@ -79,7 +78,7 @@ describe('scrubEvent', () => {
         data: { password: 'secret' },
       },
       user: { id: '1', email: 'someone@example.test', ip_address: '203.0.113.9' },
-    } as ErrorEvent);
+    });
 
     expect(event.request).toEqual({ url: 'https://app.example.test/links' });
     expect(event.user).toBeUndefined();

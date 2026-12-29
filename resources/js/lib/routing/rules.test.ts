@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vite-plus/test';
 
 import { cloneRules, remapRuleErrors, ruleErrors } from './index';
 import { conditional, routing } from './testRouting';
